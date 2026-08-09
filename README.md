@@ -206,9 +206,6 @@ GitHub Pages sunuyor. Alan adını ileride değiştirirsen şu 4 yerde adresi g�
 
 `assets/og-image.png` görselinin alt köşesinde de alan adı yazılı, onu da yenilemen gerekir.
 
-> **Dikkat:** `js/data.js` içindeki "Canlı demo" bağlantısı (`Password_Check_JS`)
-> ayrı bir deponun GitHub Pages adresidir, `github.io` olarak kalmalı.
-
 ---
 
 ## Güvenlik
@@ -253,15 +250,11 @@ Site tamamen statik olduğu için GitHub Pages'e olduğu gibi yüklenir.
 
 **Git deposu zaten kuruldu ve ilk commit atıldı.** Kalan adımlar:
 
-1. **Önce şunu yap:** `Password_Check_JS` deposunun Pages'ini aç
-   (Settings → Pages → Deploy from a branch → `main` / `(root)` → Save).
-   Projeler bölümündeki "Canlı demo" bağlantısı oraya gidiyor; açılmazsa kırık link olur.
-
-2. GitHub'da **`harunresit44.github.io`** adında yeni ve **public** bir depo oluştur.
+1. GitHub'da **`harunresit44.github.io`** adında yeni ve **public** bir depo oluştur.
    Depo adı tam olarak bu olmalı (kullanıcı adın + `.github.io`).
    **README, .gitignore veya lisans ekleme** — depo boş olmalı.
 
-3. Bu klasörde terminal açıp sırayla çalıştır:
+2. Bu klasörde terminal açıp sırayla çalıştır:
 
 ```bash
 git remote add origin https://github.com/harunresit44/harunresit44.github.io.git
@@ -274,7 +267,7 @@ git push -u origin main
    İlk push'ta tarayıcıda GitHub giriş penceresi açılır, hesabınla giriş yap.
    Kimlik bir kez kaydedilir, sonraki push'larda sormaz.
 
-4. Bir iki dakika sonra site yayında olur.
+3. Bir iki dakika sonra site yayında olur.
 
 ### Alan adını GitHub Pages'e bağlama
 

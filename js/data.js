@@ -19,8 +19,8 @@ const DATA = {
       en: "Computer Engineer",
     },
     subtitle: {
-      tr: "Web ve Mobil Geliştirici · Yapay Zeka Yüksek Lisans Öğrencisi",
-      en: "Web & Mobile Developer · AI Master's Student",
+      tr: "Web ve Mobil Geliştirici · Arduino & Gömülü Sistemler",
+      en: "Web & Mobile Developer · Arduino & Embedded Systems",
     },
     tagline: {
       tr: "Web siteleri ve mobil uygulamalar geliştiriyorum; Arduino ile sensör tabanlı gömülü sistem projeleri üzerine çalışıyorum.",
@@ -81,13 +81,13 @@ const DATA = {
      ilk paragraf görünür, diğerleri gizlenir. */
   about: {
     tr: [
-      "2023'te Konya Gıda ve Tarım Üniversitesi'nin %100 İngilizce Bilgisayar Mühendisliği bölümünden mezun oldum. Web siteleri, mobil uygulamalar ve Arduino tabanlı gömülü sistem projeleri geliştiriyorum.",
+      "Web siteleri, mobil uygulamalar ve Arduino tabanlı gömülü sistem projeleri geliştiren bir bilgisayar mühendisiyim. 2023'te Konya Gıda ve Tarım Üniversitesi'nin %100 İngilizce Bilgisayar Mühendisliği bölümünden mezun oldum.",
       "Üniversite boyunca birçok projede yer aldım ve farklı dillerle çalışma imkânı buldum. AXA Sigorta'da fullstack geliştirici olarak C#, ASP.NET, JavaScript ve PL/SQL ile MVC projelerinde çalıştım; bir yazılımın baştan sona nasıl ilerlediğini ve kurumsal bir ekip içinde sorumluluk almanın ne demek olduğunu bu dönemde öğrendim.",
       "Şu anda Turgut Özal Üniversitesi'nde Yapay Zeka alanında tezli yüksek lisans yapıyorum. Çalışmam pekiştirmeli öğrenme ile robot kolu kontrolü ve enerji tasarrufu üzerine. Aynı zamanda Doğa Koleji'nde okul öncesinden ortaokula kadar robotik kodlama ve satranç dersleri veriyorum.",
       "Arduino, sensörler ve devre kurulumu tarafındaki pratiğim, yazılım tarafındaki işlerimi donanımla birleştirebilmemi sağlıyor. Hızlı öğrenmeye ve çözüm odaklı çalışmaya güveniyorum.",
     ],
     en: [
-      "I graduated in 2023 from the fully English-taught Computer Engineering program at Konya Food and Agriculture University. I build websites, mobile applications and Arduino-based embedded system projects.",
+      "I'm a computer engineer who builds websites, mobile applications and Arduino-based embedded system projects. I graduated in 2023 from the fully English-taught Computer Engineering program at Konya Food and Agriculture University.",
       "Throughout my studies I took part in many projects and worked with a wide range of languages. At AXA Insurance I worked as a fullstack developer on MVC projects using C#, ASP.NET, JavaScript and PL/SQL; that period taught me how software moves from start to finish and what it means to carry responsibility inside a corporate team.",
       "I am currently doing a thesis-based master's degree in Artificial Intelligence at Turgut Özal University. My work focuses on optimal robot arm control and energy saving through reinforcement learning. Alongside that, I teach robotics coding and chess at Doğa College, from preschool through middle school.",
       "My hands-on practice with Arduino, sensors and circuit building lets me connect the software side of my work to hardware. I rely on learning quickly and working solution-first.",
@@ -250,47 +250,6 @@ const DATA = {
       repo: "https://github.com/harunresit44/robotic_arm_final",
     },
     {
-      name: { tr: "Duck API", en: "Duck API" },
-      description: {
-        tr: "Swift ile geliştirdiğim, dış bir API'den veri çekip arayüzde gösteren iOS uygulaması. Ağ katmanı kurulumu, asenkron veri çekme ve gelen veriyi arayüze bağlama üzerine bir çalışma.",
-        en: "An iOS app built with Swift that fetches data from an external API and renders it in the interface — an exercise in setting up a network layer, asynchronous fetching and binding responses to the UI.",
-      },
-      tags: ["Swift", "iOS", "REST API"],
-      repo: "https://github.com/harunresit44/Duck_api",
-    },
-    {
-      name: { tr: "Sosyal Medya Uygulaması", en: "Social Media App" },
-      description: {
-        tr: "Swift ile geliştirdiğim sosyal medya arayüzü. Çoklu ekran gezinme ve liste tabanlı içerik gösterimi üzerine bir iOS çalışması.",
-        en: "A social media interface built with Swift — an iOS project focused on multi-screen navigation and list-based content presentation.",
-      },
-      tags: ["Swift", "iOS"],
-      repo: "https://github.com/harunresit44/SocialMediaApp",
-    },
-    {
-      name: { tr: "Hava Durumu Uygulaması", en: "Weather App" },
-      description: {
-        tr: "Swift ile yazdığım, hava durumu verisini API üzerinden çekip kullanıcıya gösteren iOS uygulaması.",
-        en: "An iOS app written in Swift that pulls weather data over an API and presents it to the user.",
-      },
-      tags: ["Swift", "iOS", "REST API"],
-      repo: "https://github.com/harunresit44/WeatherApp",
-    },
-    {
-      name: { tr: "Şifre Kontrol Yapısı", en: "Password Validation UI" },
-      description: {
-        tr: "HTML, CSS ve JavaScript ile yazdığım; girilen şifrenin belirlenen güvenlik kurallarını karşılayıp karşılamadığını anlık olarak kontrol eden arayüz.",
-        en: "A front-end interface written in HTML, CSS and JavaScript that checks in real time whether an entered password satisfies the defined security rules.",
-      },
-      tags: ["HTML", "CSS", "JavaScript"],
-      repo: "https://github.com/harunresit44/Password_Check_JS",
-      /* ÖNEMLİ: Bu bağlantı, deponun GitHub Pages'i açılana kadar 404 verir.
-         Açmak için: github.com/harunresit44/Password_Check_JS →
-         Settings → Pages → Source: "Deploy from a branch" → main / (root) → Save
-         Siteyi yayına almadan önce bunu yap, yoksa ziyaretçi kırık link görür. */
-      demo: "https://harunresit44.github.io/Password_Check_JS/",
-    },
-    {
       name: {
         tr: "Agilion — Gerçek Zamanlı Backend",
         en: "Agilion — Real-Time Backend",
@@ -308,8 +267,8 @@ const DATA = {
         en: "Library Management System",
       },
       description: {
-        tr: "Veritabanı dersi kapsamında ASP.NET ve C# ile geliştirdiğim kütüphane otomasyonu. Veritabanı tasarımından arayüze kadar kayıtların uçtan uca yönetimi üzerine çalıştım.",
-        en: "A library automation system built with ASP.NET and C# for a database course. I worked on managing records end to end, from database design through to the interface.",
+        tr: "ASP.NET ve C# ile geliştirdiğim uçtan uca bir kütüphane otomasyonu: veritabanı tasarımından arayüze kadar kayıt yönetimini kapsıyor.",
+        en: "An end-to-end library automation system built with ASP.NET and C#, covering record management from database design through to the interface.",
       },
       tags: ["C#", "ASP.NET", ".NET", "MySQL"],
       repo: "https://github.com/harunresit44/Library_Management_Otomation",
