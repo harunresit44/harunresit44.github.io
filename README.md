@@ -1,9 +1,14 @@
 # Kişisel Site — Harun Reşit Karaca
 
-CV, projeler ve yetenekleri tek sayfada toplayan, Türkçe/İngilizce çalışan kişisel web sitesi.
+Malatya'da web sitesi, mobil uygulama ve Arduino projeleri için hizmet sitesi.
+Türkçe/İngilizce çalışır, koyu temayla açılır, açık tema düğmeyle seçilir.
 
 Sade HTML + CSS + JavaScript ile yazıldı. **Kurulum yok, npm yok, build adımı yok.**
 `index.html` dosyasına çift tıklayınca tarayıcıda açılır.
+
+Tasarım ilkesi: az ama iyi. Tek yazı tipi (Inter), geniş boşluk, ince çizgiler, kart ve
+gölge yok. Vurgu rengi (pirinç) yalnızca odak halkasında ve üzerine gelinen bağlantılarda.
+Sayfadaki tek hareket, giriş metninin açılışta bir kez yumuşakça belirmesi.
 
 ---
 
@@ -11,305 +16,149 @@ Sade HTML + CSS + JavaScript ile yazıldı. **Kurulum yok, npm yok, build adım�
 
 ```
 benimsite/
-├─ index.html          Sayfanın iskeleti + SEO etiketleri + yapılandırılmış veri
-├─ css/styles.css      Tüm tasarım (renkler, yerleşim, açık/koyu tema, yazdırma)
-├─ js/data.js          ⭐ TÜM İÇERİK BURADA — güncelleyeceğin tek dosya
-├─ js/i18n.js          Sabit metinlerin (menü, başlıklar, butonlar) İngilizcesi
+├─ index.html          İskelet + SEO etiketleri + yapılandırılmış veri (JSON-LD)
+├─ 404.html            Bulunamayan adresler için sayfa
+├─ css/styles.css      Tüm tasarım (renkler, yerleşim, açık/koyu tema)
+├─ js/data.js          ⭐ İÇERİK BURADA: hizmetler, çalışmalar, hakkımda, iletişim
+├─ js/i18n.js          Sabit metinlerin İngilizcesi
 ├─ js/boot.js          Sayfa boyanmadan tema/dil tercihini uygular
 ├─ js/main.js          Sayfa mantığı: içerik basma, dil, tema, menü
-├─ assets/favicon.svg  Sekmede görünen "HK" simgesi
-├─ robots.txt          Arama motorlarına tarama izni + sitemap adresi
-├─ sitemap.xml         Site haritası
-└─ README.md           Bu dosya
+├─ assets/             favicon.svg, og-image.png, fonts/ (Inter)
+├─ robots.txt          Tarama izni + sitemap adresi
+└─ sitemap.xml         Site haritası
 ```
 
 ---
 
 ## İçeriği nasıl güncellerim?
 
-**Neredeyse her şey `js/data.js` içinde.** Dosyayı Not Defteri veya VS Code ile aç,
-düzenle, kaydet, tarayıcıda sayfayı yenile (F5). Başka hiçbir yere dokunmana gerek yok.
-
-Her metin iki dilli yazılıyor:
+Hizmetler, çalışmalar, "Hakkımda" ve iletişim bilgileri **`js/data.js`** içinde.
+Dosyayı düzenle, kaydet, tarayıcıda yenile. Her metin iki dilli yazılır:
 
 ```js
-role: { tr: "Fullstack Geliştirici", en: "Fullstack Developer" },
+title: { tr: "Mobil Uygulama Geliştirme", en: "Mobile App Development" },
 ```
 
-### Yeni iş deneyimi eklemek
-
-`experience` listesinin **en üstüne** (en yeni en üstte) şunu ekle:
-
-```js
-{
-  company: "Şirket Adı",
-  role: { tr: "Görevin", en: "Your Role" },
-  period: { tr: "Ocak 2027 – Halen", en: "January 2027 – Present" },
-  current: true,        // devam ediyorsa: yanında "Devam ediyor" etiketi çıkar
-  highlight: true,      // öne çıkarmak istersen kart vurgulu görünür
-  summary: { tr: "Ne yaptığın.", en: "What you did." },
-  tags: ["C#", ".NET"],
-},
-```
+Çevrilmesi gerekmeyen şeyler (ör. `"C#"`) düz metin olarak yazılır.
 
 ### Hizmetleri düzenlemek
 
-`services` listesi, Malatya'da iş arayan birinin seni bulması için var. Teklif etmek
-istemediğin bir hizmeti listeden sil, kapsam ifadelerini kendine göre değiştir.
-Bu bölüm CV çıktısında görünmez (CV'de satış metni istemezsin).
-
+`services` listesi, Malatya'da web sitesi arayan birinin seni bulması için var.
 Bir hizmeti tamamen kaldırırsan `index.html` sonundaki JSON-LD içindeki
 `hasOfferCatalog` listesinden de sil ki arama motoruna yanlış bilgi gitmesin.
 
-### Yeni proje eklemek
+### Yeni çalışma eklemek
 
-`projects` listesine ekle. **Listedeki ilk proje** tüm satırı kaplayan büyük vitrin
-kartı olarak çıkar, en iyi projeni oraya koy. Sıralama tamamen bu listedeki sıraya bağlı.
-
-> CV çıktısı 2 sayfaya göre ayarlandı. Listeye çok sayıda uzun açıklamalı proje eklersen
-> çıktı 3. sayfaya taşabilir; o durumda ya açıklamaları kısalt ya da
-> `css/styles.css` içindeki `@media print` bloğunda yazı boyutlarını biraz küçült.
+`projects` listesinin **başına** ekle (sıra, ekrandaki sıradır):
 
 ```js
 {
   name: { tr: "Proje Adı", en: "Project Name" },
-  description: { tr: "Ne yaptığı.", en: "What it does." },
+  description: { tr: "Ne yaptığı, bir iki cümle.", en: "What it does." },
   tags: ["Python", "PostgreSQL"],
-  repo: "https://github.com/harunresit44/depo-adi",
+  repo: "https://github.com/harunresit44/depo-adi",   // isteğe bağlı
+  demo: "https://ornek.com",                          // isteğe bağlı, "Canlı demo" çıkar
 },
 ```
 
-### Yetenek eklemek
+Gerçek bir müşteri işi eklerken müşteriden **yazılı izin** al; işletme adını
+izinsiz yayınlama.
 
-`skills` listesinde ilgili grubu bul, `items` dizisine yaz.
-Çevrilmesi gerekmeyenler düz metin, çevrilmesi gerekenler nesne olarak yazılır:
+### "Hakkımda" metni
 
-```js
-items: ["Docker", { tr: "Görüntü İşleme", en: "Computer Vision" }],
-```
+`about` listesinde ilk paragraf büyük puntoyla çıkar, onu tek cümle tut.
 
-### Profil fotoğrafı eklemek
+### Eski bölümler nereye gitti?
 
-Şu an yer tutucu "HK" monogramı görünüyor. Fotoğrafını `assets/` klasörüne kopyala,
-sonra `js/data.js` içinde:
+Deneyim, eğitim, sertifika, dil ve yetenek listeleri, site özgeçmiş değil hizmet sitesi
+olsun diye kaldırıldı. Eski halleri git geçmişinde duruyor:
+`git log -- js/data.js` ile bul, `git show <commit>:js/data.js` ile oku.
 
-```js
-photo: "assets/profile.jpg",
-```
+### Sabit metinleri değiştirmek
 
-Kare (1:1) ve en az 400×400 piksel bir fotoğraf iyi sonuç verir.
+Menü, başlıklar ve butonların Türkçesi `index.html` içinde, İngilizcesi `js/i18n.js`
+içinde. Yeni bir sabit metin eklerken etikete `data-i18n="anahtar"` yaz, Türkçesini
+etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
 
-### "Yeni fırsatlara açık" etiketi
+### Renkler
 
-İsminin üstünde küçük bir etiket çıkarmak istersen `js/data.js` içinde:
+`css/styles.css` en başındaki `:root` (açık tema) ve `:root[data-theme="dark"]` blokları:
 
-```js
-status: { tr: "Yeni fırsatlara açık", en: "Open to new opportunities" },
-```
+- `--bg`, `--text`, `--muted` → zemin, ana metin, ikincil metin
+- `--accent` → vurgu rengi
+- `--btn-bg`, `--btn-text` → düğme
 
-`null` bırakırsan etiket hiç görünmez (şu anki hâli).
-
-### Renkleri ve yazı tiplerini değiştirmek
-
-Hepsi `css/styles.css` dosyasının en başındaki `:root` bloğunda:
-
-- `--accent` → vurgu rengi (koyu yeşil). Tek satır değiştirince tüm site değişir.
-- `--bg` → sıcak kâğıt zemin tonu
-- `--font-display` → başlıkların serif yazı tipi
-- `--font` → gövde metninin sans yazı tipi
-
-Koyu tema renkleri hemen altındaki `:root[data-theme="dark"]` bloğunda.
-
-> `--text-faint` rengini açarken dikkat: küçük punto etiketlerde (tarih, bölüm numarası)
-> kullanılıyor, zeminle kontrastı 4.5'in altına düşerse okunabilirlik standardını (WCAG AA)
-> ihlal eder. Şu anki değerler 4.87 (aydınlık) ve 4.97 (koyu).
-
-### Tasarım kararları
-
-Sayfanın "hazır şablon" gibi durmaması için:
-
-- **Serif başlık + sans gövde + mono etiket** — üç ayrı yazı tipi sesi. Hiçbiri
-  indirilmiyor, üçü de işletim sisteminde hazır.
-- **Her şey kart değil** — bilgi satırları ve yetenekler çizgiyle ayrılmış liste,
-  hizmetler soldan çizgili, sadece projeler kart. Böylece bölümler birbirinden ayrışıyor.
-- **Asimetrik bölüm başlıkları** — 900px üstünde başlık solda dar sütunda,
-  açıklama sağda geniş sütunda (`.section__head:has(.section__lead)`).
-- **Arka planda nokta ızgarası** — CSS ile çiziliyor, görsel dosya yok, aşağı doğru soluyor.
-- **Ölçülü hareket** — hero'da kademeli belirme, kaydırdıkça dolan zaman çizelgesi,
-  hover'da yumuşak tepkiler. `prefers-reduced-motion` açıksa hepsi kapanır.
+> Renk değiştirirken küçük metinlerin kontrastını kontrol et (WCAG AA: en az 4.5:1).
+> Şu anki değerler: ikincil metin 5.6 (açık) / 6.9 (koyu), vurgu 4.8 / 8.0.
 
 ---
 
-## Sitedeki özellikler
+## Özellikler
 
-- **TR / EN**: Sağ üstteki düğme. Seçim tarayıcıda hatırlanır. İngilizce sürümün
-  paylaşılabilir adresi: `site-adresin/?lang=en`
-- **Açık / koyu tema**: Yanındaki düğme. **Site her zaman aydınlık temayla açılır**
-  (işletim sistemin koyu modda olsa bile); ziyaretçi koyuya geçerse o seçim hatırlanır.
-- **"CV'yi PDF Kaydet"**: Tarayıcının yazdırma penceresini açar, hedef olarak
-  "PDF olarak kaydet"i seçince **2 sayfalık** temiz bir CV çıktısı oluşur.
-  Bu çıktıda menü, butonlar, arka planlar, profil fotoğrafı, "Hakkımda"nın ilk paragraf
-  dışındaki kısmı ve İletişim bölümü gizlenir; e-posta adresin en üstteki bilgi satırına
-  eklenir. Çıktı A4'e göre ayarlıdır.
-- **Mobil uyumlu**: 900px altında hamburger menüye geçer.
-- Klavyeyle gezilebilir, ekran okuyucu etiketleri mevcut.
+- **TR / EN**: Sağ üstteki düğme. Seçim hatırlanır. İngilizce sürümün adresi: `/?lang=en`
+- **Koyu / açık tema**: Site her zaman koyu açılır; ziyaretçi açığa geçerse hatırlanır.
+- **WhatsApp**: Numara sayfa kaynağında bütün halde **yok**; `data.js`'te parçalı durur,
+  bağlantı tarayıcıda birleştirilir. Numara toplayan botların çoğunu eler (JS çalıştıran
+  birine karşı kesin koruma değildir).
+- **Mobil uyumlu**: 760 px altında hamburger menü. 320 px'e kadar yatay taşma yok.
+- Klavyeyle gezilebilir, görünür odak halkası, `prefers-reduced-motion` desteklenir.
 
 ---
 
-## SEO — Malatya'da seni nasıl bulacaklar?
+## SEO
 
-### Sitede hazır olanlar
+- Başlık ve açıklama hedef aramaya göre yazıldı: "Malatya Web Sitesi ve Mobil Uygulama
+  Geliştirme | Harun Reşit Karaca".
+- Giriş başlığı ve alt metni HTML'de sabit; hizmet metinleri `data.js`'ten basılıyor.
+- JSON-LD (`Person` + `ProfessionalService` + `WebSite`), canonical, hreflang, Open Graph,
+  `robots.txt`, `sitemap.xml`.
+- Google Search Console doğrulama etiketi `index.html` başında; **silme**.
 
-- **Başlık ve açıklama** hedef aramaya göre yazıldı:
-  "Malatya Web Sitesi ve Mobil Uygulama Geliştirme | Harun Reşit Karaca"
-- **Hizmetler bölümü** — asıl işi bu yapıyor. Arama motorları meta etiketine değil
-  sayfadaki gerçek metne bakar; "Malatya", "web sitesi", "mobil uygulama" kelimeleri
-  gerçek cümleler içinde geçiyor. İçeriği `js/data.js` → `services` listesinde.
-- **Yapılandırılmış veri (JSON-LD)** — `index.html`'in sonunda. Google'a
-  "bu kişi Malatya'da, şu hizmetleri veriyor, e-postası bu" bilgisini doğrudan söyler.
-  Türü: `Person` + `ProfessionalService` + `WebSite`.
-- **canonical, hreflang, robots** etiketleri, `robots.txt` ve `sitemap.xml`
-- **İngilizce sürümün ayrı adresi var:** `?lang=en` — paylaşılabilir ve ayrı indekslenebilir
-- Tek `<h1>`, sıralı `<h2>` başlıkları, mobil uyum, hızlı yükleme (harici font/kütüphane yok)
+### Senin yapman gerekenler
 
-### Yayına aldıktan sonra senin yapman gerekenler
+1. **Search Console**: siteyi ekle, `sitemap.xml` gönder (alan adı taşınırsa yeniden).
+2. **Google İşletme Profili**: yerel aramada en büyük etken. Hizmet alanı Malatya.
+3. **Bing Webmaster Tools**'a da ekle.
+4. LinkedIn ve GitHub profillerine site adresini koy.
 
-Bunlar olmadan yukarıdakiler tek başına yetmez:
-
-1. **Google Search Console**'a siteyi ekle → https://search.google.com/search-console
-   Site sahipliğini doğrula, ardından `sitemap.xml` adresini gönder.
-   Bu, Google'ın siteyi bulmasını haftalar yerine günlere indirir.
-2. **Google İşletme Profili** aç → https://business.google.com
-   **Yerel aramada en büyük etken budur.** "Malatya web sitesi yapan" gibi
-   aramalarda haritada ve sağ panelde çıkmanı sağlar. Ücretsiz.
-   Hizmet alanını Malatya seç, hizmetlerini ve iletişim bilgini gir.
-3. **Bing Webmaster Tools**'a da ekle (5 dakika, ekstra trafik).
-4. **LinkedIn ve GitHub profillerine site adresini koy.** Bu bağlantılar
-   Google'a sitenin gerçek olduğunu gösterir.
-
-### Gerçekçi beklenti
-
-Yeni bir sitenin aramalarda görünmesi genelde **1–3 ay** sürer. "Malatya web tasarım"
-gibi rekabetli aramalarda ajanslarla yarışırsın; asıl işini Google İşletme Profili ve
-zamanla biriken gerçek referanslar yapar. Meta etiketleri gerekli ama tek başına yeterli değil.
+Yeni bir sitenin aramalarda görünmesi genelde 1–3 ay sürer. Asıl farkı zamanla biriken
+gerçek referanslar yapar.
 
 ### Alan adı
 
-Site `harunresitkaraca.com.tr` adresinde yayınlanıyor; dosyalar GitHub'da duruyor,
-GitHub Pages sunuyor. Alan adını ileride değiştirirsen şu 4 yerde adresi güncelle:
-
-- `CNAME` → tek satır, sadece alan adı (protokol ve eğik çizgi yok)
-- `index.html` → canonical, og:url, og:image, twitter:image, üç hreflang satırı
-  ve sayfa sonundaki JSON-LD içindeki bütün adresler
-- `sitemap.xml` → `<loc>`
-- `robots.txt` → `Sitemap:` satırı
-
-`assets/og-image.png` görselinin alt köşesinde de alan adı yazılı, onu da yenilemen gerekir.
+Adres: `https://harunresitkaraca.com.tr/`. Değişirse şurada güncelle: `index.html`
+(canonical, og:url, og:image, twitter:image, hreflang'lar, JSON-LD), `sitemap.xml`, `robots.txt`.
 
 ---
 
 ## Güvenlik
 
-Bu statik bir site: veri tabanı, form, giriş sistemi, çerez ve üçüncü taraf script yok.
-Yine de yapılan sertleştirmeler:
+Statik site: veri tabanı, form, giriş, çerez ve üçüncü taraf script yok.
 
-- **Sayfaya basılan tüm metinler kaçırılıyor** (`esc()` — `js/main.js`). `data.js`'e
-  yanlışlıkla HTML/script yapıştırsan bile kod olarak çalışmaz, düz metin olarak görünür.
-- **Bağlantı adresleri denetleniyor** (`safeUrl()`). Sadece `http`, `https`, `mailto`
-  ve site içi adreslere izin veriliyor; `javascript:` gibi adresler yok sayılıyor.
-- **Dış bağlantılarda `rel="noopener noreferrer"`** var — açılan sekmenin senin
-  sayfanı yönlendirmesini (tabnabbing) engeller.
-- **Satır içi script ve style yok.** Açılış kodu `js/boot.js`'e taşındı.
-- **localStorage'dan okunan tema/dil değerleri doğrulanıyor**; beklenen değerler
-  dışındaki hiçbir veri sayfaya yazılmıyor.
-
-Not: İçerik Güvenliği Politikası (CSP) eklenmedi, çünkü meta etiketiyle eklenen bir CSP
-sayfadaki JSON-LD yapılandırılmış verisiyle çakışma riski taşıyor ve bu sitede
-korunacak bir saldırı yüzeyi (kullanıcı girdisi, oturum, ödeme) yok. İleride form veya
-üçüncü taraf script eklersen CSP'yi sunucu başlığı olarak eklemek gerekir.
+- Sayfaya basılan her metin `esc()` ile kaçırılır (`js/main.js`).
+- Bağlantılar `safeUrl()` ile yalnızca `http`, `https`, `mailto` ve site içi adreslere izin verir.
+- Dış bağlantılarda `rel="noopener noreferrer"`.
+- Satır içi script ve style yok; açılış kodu `js/boot.js`'te.
+- localStorage'dan okunan tema/dil değerleri doğrulanır.
+- Dış istek yok: font ve her şey kendi klasöründen gelir.
 
 ---
 
-## Gizlilik notu — bilerek siteye konmayan bilgiler
+## Yayın
 
-Aşağıdakiler PDF CV'nde var ama **siteye kasten eklenmedi**:
+Site statik dosyalardan oluşur; bir statik sunucu (nginx vb.) bu klasörü olduğu gibi
+sunabilir. Depo: `harunresit44/harunresit44.github.io`, dal: `main`.
 
-- **Telefon numarası** — halka açık sayfalardan otomatik toplanıp spam listelerine düşüyor.
-- **Referansların isim ve e-postaları** — bu bilgiler onlara ait; izinleri olmadan
-  yayınlanmamalı. Görüşmede talep üzerine paylaşılır.
+> Not: Yayın sunucusu Aralık 2026'da değişti. Yeni sunucudaki kurulum (otomatik dağıtım,
+> HTTPS, önbellek başlıkları) bu dosyada henüz belgelenmedi; kurulum bitince buraya ekle.
 
-Bu yüzden "CV'yi PDF Kaydet" düğmesi mevcut PDF dosyanı indirmek yerine **siteden temiz
-bir çıktı üretiyor**. Eğer ileride PDF CV'ni doğrudan indirtmek istersen, önce telefon ve
-referans bilgisi çıkarılmış bir "web sürümü" hazırla.
-
----
-
-## Nasıl yayınlarım? (GitHub Pages, ücretsiz)
-
-Site tamamen statik olduğu için GitHub Pages'e olduğu gibi yüklenir.
-
-**Git deposu zaten kuruldu ve ilk commit atıldı.** Kalan adımlar:
-
-1. GitHub'da **`harunresit44.github.io`** adında yeni ve **public** bir depo oluştur.
-   Depo adı tam olarak bu olmalı (kullanıcı adın + `.github.io`).
-   **README, .gitignore veya lisans ekleme** — depo boş olmalı.
-
-2. Bu klasörde terminal açıp sırayla çalıştır:
-
-```bash
-git remote add origin https://github.com/harunresit44/harunresit44.github.io.git
-```
-
-```bash
-git push -u origin main
-```
-
-   İlk push'ta tarayıcıda GitHub giriş penceresi açılır, hesabınla giriş yap.
-   Kimlik bir kez kaydedilir, sonraki push'larda sormaz.
-
-3. Bir iki dakika sonra site yayında olur.
-
-### Alan adını GitHub Pages'e bağlama
-
-Depodaki `CNAME` dosyası alan adını GitHub'a bildiriyor. Karşılığında alan adının
-DNS panelinde şu kayıtların olması gerekir:
-
-| Tip | Ad | Değer |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | harunresit44.github.io. |
-
-Kayıtlar yayıldıktan sonra depo → **Settings → Pages → Enforce HTTPS** kutusunu işaretle.
-Sertifika hazır olana kadar bu kutu pasif kalabilir (24 saate kadar sürebiliyor).
-
-> **Sıralama önemli:** Önce DNS kayıtlarını gir, sonra `CNAME` dosyasını depoya at.
-> Ters yaparsan GitHub `github.io` adresini henüz çözülmeyen alan adına yönlendirir
-> ve site erişilemez hale gelir.
-
-### Sonraki güncellemeler
+Yerelde denemek için klasörde `index.html`'i çift tıklaman yeterli. Güncelleme:
 
 ```bash
 git add . ; git commit -m "içerik güncellendi" ; git push
 ```
-
-Sonraki güncellemelerde sadece şunlar yeterli:
-
-```bash
-git add . ; git commit -m "içerik güncellendi" ; git push
-```
-
-### Kendi alan adını bağlamak (isteğe bağlı)
-
-Bir alan adı aldıysan (örn. `harunkaraca.dev`), depo ayarlarından
-**Settings → Pages → Custom domain** kısmına yaz ve alan adı sağlayıcında
-GitHub'ın verdiği DNS kayıtlarını gir. Ücretsiz HTTPS otomatik gelir.
-
----
 
 ## Bilinen sınır
 
-Site içeriği JavaScript ile basılıyor. Tarayıcıda JavaScript kapalıysa bölümler boş
-görünür — pratikte bu neredeyse hiç karşılaşılmayan bir durum, ama bilmen için not.
+İçerik JavaScript ile basılıyor. Tarayıcıda JavaScript kapalıysa hizmet, çalışma ve
+hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine görünür).

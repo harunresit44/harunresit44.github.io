@@ -1,19 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HK">
-  <!-- Zemin: kesik köşe, espresso ton -->
-  <path d="M10 2H64V54L54 64H0V10Z" fill="#1f1712" />
-  <!-- HK baş harfleri, geniş/iddialı görünüm -->
+  <!-- Sade: koyu zemin, açık baş harfler -->
+  <rect width="64" height="64" rx="12" fill="#15120f" />
   <text
-    x="30"
-    y="40"
+    x="32"
+    y="42"
     text-anchor="middle"
-    font-family="Arial, Helvetica, sans-serif"
-    font-size="27"
-    font-weight="800"
+    font-family="Inter, Arial, Helvetica, sans-serif"
+    font-size="28"
+    font-weight="600"
     letter-spacing="-1"
-    fill="#f7f2ea"
+    fill="#ece5d9"
   >HK</text>
-  <!-- İmza üçlü şerit -->
-  <rect x="0" y="50" width="21.3" height="6" fill="#8c6239" />
-  <rect x="21.3" y="50" width="21.3" height="6" fill="#a8541f" />
-  <rect x="42.6" y="50" width="21.4" height="6" fill="#4a2a14" />
 </svg>
