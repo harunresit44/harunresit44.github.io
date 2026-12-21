@@ -169,7 +169,9 @@
     grid.innerHTML = DATA.services
       .map(function (service) {
         return (
-          '<article class="service">' +
+          '<article class="service" data-obj="' +
+          esc(service.obj || "esp") +
+          '">' +
           '<h3 class="service__title">' +
           esc(t(service.title)) +
           "</h3>" +

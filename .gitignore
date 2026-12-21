@@ -24,3 +24,6 @@ TASARIM-PLANI.md
 # açık depoda durmasına gerek yok. Kırpmayı yenilemek istersen
 # dosya yerinde duruyor, sadece depoya gitmiyor.
 assets/Ben_profil.jpeg
+
+# Sahne icin ham video/kaynaklar (kareler assets/img/sahne altina cikarilir)
+kaynak/

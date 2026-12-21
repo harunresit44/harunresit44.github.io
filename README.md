@@ -23,7 +23,10 @@ benimsite/
 ├─ js/i18n.js          Sabit metinlerin İngilizcesi
 ├─ js/boot.js          Sayfa boyanmadan tema/dil tercihini uygular
 ├─ js/main.js          Sayfa mantığı: içerik basma, dil, tema, menü
-├─ assets/             favicon.svg, og-image.png, fonts/ (Inter)
+├─ css/sahne.css       Arka plan sahnesinin stili (dönen devre kartı)
+├─ js/sahne.js         Arka plan sahnesinin mantığı (kaydırmayla dönen kare dizisi)
+├─ scripts/            sahne-kare-cikar.ps1: videodan sahne karelerini çıkarır
+├─ assets/             favicon.svg, og-image.png, fonts/ (Inter), img/sahne/ (kare dizileri)
 ├─ robots.txt          Tarama izni + sitemap adresi
 └─ sitemap.xml         Site haritası
 ```
@@ -102,6 +105,29 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
   birine karşı kesin koruma değildir).
 - **Mobil uyumlu**: 760 px altında hamburger menü. 320 px'e kadar yatay taşma yok.
 - Klavyeyle gezilebilir, görünür odak halkası, `prefers-reduced-motion` desteklenir.
+- **Arka plan sahnesi**: Sayfanın arkasında sabit bir devre kartı. Girişte ESP32 yavaşça döner,
+  hizmetlere inince sola kayar ve kaydırdıkça döner; "Arduino" satırı gelince parlama ile Arduino'ya
+  dönüşür. Açık temada soluk bir çizim olarak durur. Mobilde küçük ve soluk. "Hareketi azalt"
+  açık olan ziyaretçide kart sabit durur. Hangi satırda hangi kart görüneceği `data.js`
+  içinde hizmetin `obj` alanıdır (`"esp"` ya da `"ard"`).
+
+---
+
+## Arka plan sahnesi (sahne.js)
+
+Kare dizileri `assets/img/sahne/` altında: `esp32-01..60.webp`, `arduino-01..60.webp`.
+
+**Karelerin yenilenmesi** (yapay zekâ ile üretilmiş, siyah zeminli, 10 sn, 360° dönen video):
+
+1. Videoları `kaynak\video\esp32.mp4` ve `arduino.mp4` olarak koy (`kaynak/` git'e girmez).
+2. `powershell -File scripts\sahne-kare-cikar.ps1` (ffmpeg gerekir).
+3. Yerelde bak, sonra commit + push. Kare sayısı değişirse `js/sahne.js` içindeki `N` ve
+   `scripts/sahne-kare-cikar.ps1` içindeki `-frames:v` değişmeli.
+
+**Güvenli düşüş:** İlk ESP32 karesi yüklenemezse sahne kendini siler; site sahnesiz, olduğu gibi çalışır.
+
+**Kapatmak için:** `index.html`'den `css/sahne.css` ve `js/sahne.js` satırlarını sil (isteğe bağlı
+olarak `assets/img/sahne/` klasörünü de). Başka bir şeye dokunmak gerekmez.
 
 ---
 
