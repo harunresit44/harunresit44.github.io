@@ -1,7 +1,7 @@
 # Kişisel Site — Harun Reşit Karaca
 
 Malatya'da web sitesi, mobil uygulama ve Arduino projeleri için hizmet sitesi.
-Türkçe/İngilizce çalışır, koyu temayla açılır, açık tema düğmeyle seçilir.
+Türkçe/İngilizce çalışır, açık temayla açılır, koyu tema düğmeyle seçilir.
 
 Sade HTML + CSS + JavaScript ile yazıldı. **Kurulum yok, npm yok, build adımı yok.**
 `index.html` dosyasına çift tıklayınca tarayıcıda açılır.
@@ -99,7 +99,7 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
 ## Özellikler
 
 - **TR / EN**: Sağ üstteki düğme. Seçim hatırlanır. İngilizce sürümün adresi: `/?lang=en`
-- **Koyu / açık tema**: Site her zaman koyu açılır; ziyaretçi açığa geçerse hatırlanır.
+- **Koyu / açık tema**: Site her zaman açık açılır; ziyaretçi koyuya geçerse hatırlanır.
 - **WhatsApp**: Numara sayfa kaynağında bütün halde **yok**; `data.js`'te parçalı durur,
   bağlantı tarayıcıda birleştirilir. Numara toplayan botların çoğunu eler (JS çalıştıran
   birine karşı kesin koruma değildir).

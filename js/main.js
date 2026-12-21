@@ -282,10 +282,10 @@
   }
 
   function initTheme() {
-    // Varsayılan koyu tema. boot.js bunu zaten sayfa boyanmadan yazıyor;
+    // Varsayılan açık tema. boot.js bunu zaten sayfa boyanmadan yazıyor;
     // burası yalnızca boot.js bir sebeple çalışmadıysa devreye giren emniyet.
     if (root.getAttribute("data-theme") !== "light" && root.getAttribute("data-theme") !== "dark") {
-      root.setAttribute("data-theme", "dark");
+      root.setAttribute("data-theme", "light");
     }
 
     // boot.js yalnızca data-theme'i yazıyor; meta etiketini burada

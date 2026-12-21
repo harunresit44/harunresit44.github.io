@@ -31,10 +31,10 @@
   try {
     var theme = window.localStorage.getItem("tema");
     // Sadece beklenen iki değer kabul ediliyor, gelen veri
-    // doğrudan etikete yazılmıyor. Kayıtlı tercih yoksa koyu tema
+    // doğrudan etikete yazılmıyor. Kayıtlı tercih yoksa açık tema
     // (sitenin varsayılanı) yazılıyor — burası sayfa boyanmadan
-    // çalıştığı için aydınlık bir parlama olmuyor.
-    root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    // çalıştığı için tema değişirken yanıp sönme olmuyor.
+    root.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
 
     if (!lang) {
       var stored = window.localStorage.getItem("dil");
