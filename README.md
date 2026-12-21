@@ -146,17 +146,32 @@ Statik site: veri tabanı, form, giriş, çerez ve üçüncü taraf script yok.
 
 ## Yayın
 
-Site statik dosyalardan oluşur; bir statik sunucu (nginx vb.) bu klasörü olduğu gibi
-sunabilir. Depo: `harunresit44/harunresit44.github.io`, dal: `main`.
-
-> Not: Yayın sunucusu Aralık 2026'da değişti. Yeni sunucudaki kurulum (otomatik dağıtım,
-> HTTPS, önbellek başlıkları) bu dosyada henüz belgelenmedi; kurulum bitince buraya ekle.
-
-Yerelde denemek için klasörde `index.html`'i çift tıklaman yeterli. Güncelleme:
+Site statik dosyalardan oluşur. Depo: `harunresit44/harunresit44.github.io`, dal: `main`.
+`main`'e push edince site **en geç 1 dakika içinde** yayına girer:
 
 ```bash
 git add . ; git commit -m "içerik güncellendi" ; git push
 ```
+
+Yerelde denemek için klasörde `index.html`'i çift tıklaman yeterli.
+
+### Sunucu (Aralık 2026'dan beri)
+
+Site, `zombanza.com` (zombi-oyun) ile **aynı sunucuda** çalışır (Ubuntu 24.04, Caddy).
+İki iş birbirinden ayrı tutuldu:
+
+- **Caddy giriş dosyası:** `/etc/caddy/Caddyfile.root` hem zombi-oyun'un `/etc/caddy/Caddyfile`'ını
+  (onu `kurulum.sh` yazar, ona dokunulmaz) hem de `/etc/caddy/sites/*.caddy` dosyalarını yükler.
+  Bu, `/etc/systemd/system/caddy.service.d/benimsite.conf` ile bağlıdır.
+- **Bu sitenin ayarı:** `/etc/caddy/sites/harunresitkaraca.caddy` (HTTPS sertifikası otomatik,
+  `www` → apex yönlendirmesi, HSTS 1 yıl, önbellek başlıkları, özel 404). Dosyanın sonuna `.off`
+  eklenirse site Caddy'den çıkar. Değişiklikten sonra: `caddy validate --config
+  /etc/caddy/Caddyfile.root --adapter caddyfile && systemctl reload caddy`.
+- **Yayın:** `benimsite-deploy.timer` dakikada bir GitHub'ı kontrol eder, yeni commit varsa
+  `/opt/benimsite/deploy.sh` yalnızca site dosyalarını `/var/www/harunresitkaraca` altına
+  kopyalar (README, `.git`, tasarım notları yayına gitmez). Kendi kullanıcısıyla (`benimsite`)
+  çalışır. Bakmak için: `journalctl -t benimsite -n 5`.
+- DNS: Vulut panelinde `@` ve `www` A kayıtları `164.37.236.180`.
 
 ## Bilinen sınır
 
