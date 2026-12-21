@@ -105,8 +105,8 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
   birine karşı kesin koruma değildir).
 - **Mobil uyumlu**: 760 px altında hamburger menü. 320 px'e kadar yatay taşma yok.
 - Klavyeyle gezilebilir, görünür odak halkası, `prefers-reduced-motion` desteklenir.
-- **Arka plan sahnesi**: Sayfanın arkasında sabit bir devre kartı. Girişte ESP32 yavaşça döner,
-  hizmetlere inince sola kayar ve kaydırdıkça döner; "Arduino" satırı gelince parlama ile Arduino'ya
+- **Arka plan sahnesi**: Sayfanın arkasında sabit bir devre kartı. Girişte ESP32, saydam bir videoyla
+  (`esp32-hero.webm`, saniyede 24 kare) akıcı döner; hizmetlere inince sola kayar ve kaydırdıkça döner; "Arduino" satırı gelince parlama ile Arduino'ya
   dönüşür. Açık temada soluk bir çizim olarak durur. Mobilde küçük ve soluk. "Hareketi azalt"
   açık olan ziyaretçide kart sabit durur. Hangi satırda hangi kart görüneceği `data.js`
   içinde hizmetin `obj` alanıdır (`"esp"` ya da `"ard"`).
@@ -116,6 +116,10 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
 ## Arka plan sahnesi (sahne.js)
 
 Kare dizileri `assets/img/sahne/` altında: `esp32-01..60.webp`, `arduino-01..60.webp`.
+Girişteki akıcı dönüş `esp32-hero.webm` (saydam VP9, ~1,3 MB): aynı videodan, tüm kareler (236) anahtarlanarak
+yazılır. Yalnızca masaüstünde, giriş bölümündeyken oynar; kaydırmayla çıkınca kartın o anki pozu kare
+dizisine devredilir, poz atlamaz. Tarayıcı WebM saydamlığını desteklemiyorsa (Safari, iPhone), video
+yüklenemezse, mobilde ya da "hareketi azalt" açıkken video hiç kullanılmaz: kare dizisi gösterilir.
 
 **Karelerin yenilenmesi** (yapay zekâ ile üretilmiş, düz beyaz zeminli, 10 sn dönen video):
 
@@ -123,8 +127,8 @@ Kare dizileri `assets/img/sahne/` altında: `esp32-01..60.webp`, `arduino-01..60
 2. `python scripts/sahne-kare-cikar.py --esp kaynak/video/ESP.mp4 --ard kaynak/video/ARDUINO.mp4`
    (ffmpeg + `pip install numpy pillow` gerekir). `--onizleme levha.png` ekle, siyah ve beyaz
    zeminde kontrol levhası çıkar.
-3. Script kartı bulur, döngünün kapandığı kareyi bulur, 60 kareye böler, **beyaz zemini kaldırıp**
-   saydam webp yazar: tek set hem açık hem koyu temada çalışır, ikinci video gerekmez.
+3. Script kartı bulur, döngünün kapandığı kareyi bulur, 60 kareye böler (ESP32 için ayrıca tüm kareleri
+   `esp32-hero.webm` yapar, `--webm-yok` ile atlanır), **beyaz zemini kaldırıp** saydam webp yazar: tek set hem açık hem koyu temada çalışır, ikinci video gerekmez.
 4. Video baştan sona temiz dönmüyorsa (kesme ya da iki pozun karıştığı hayalet kareler varsa)
    `--ard-aralik 64 122` gibi temiz bir kare aralığı ver. Şu an Arduino videosu böyle: yalnız
    64–122 arası kullanılıyor, kart tam tur değil yaklaşık 45° döner.

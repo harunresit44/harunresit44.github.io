@@ -254,10 +254,27 @@ main,
   opacity: 1;
 }
 
-.sahne__obj canvas {
+.sahne__obj canvas,
+.sahne__obj video {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Girişte saydam video oynar; başka yerde kare dizisinin kanvası görünür */
+.sahne__obj video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sahne.has-vid .sahne__obj video {
+  opacity: 1;
+}
+
+.sahne.has-vid .sahne__obj--esp canvas {
+  opacity: 0;
 }
 
 /* --- Kıvılcımlar (girişten hizmetlere geçerken) --- */
@@ -326,7 +343,8 @@ main,
   display: none;
 }
 
-:root:not([data-theme="dark"]) .sahne__obj canvas {
+:root:not([data-theme="dark"]) .sahne__obj canvas,
+:root:not([data-theme="dark"]) .sahne__obj video {
   filter: drop-shadow(0 26px 22px rgba(28, 24, 21, 0.2));
 }
 

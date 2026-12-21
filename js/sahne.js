@@ -69,6 +69,74 @@
   }
   document.body.insertBefore(scene, document.body.firstChild);
 
+  /* ---- Girişte akıcı dönüş: saydam WebM (kare dizisi saniyede 3 kare kalıyordu) ---- */
+  var hv = null; // <video>
+  var hvReady = false;
+  var hvActive = false;
+
+  function canVideo() {
+    if (still || lite.matches) return false;
+    var ua = navigator.userAgent;
+    // Safari ve iOS tarayıcıları WebM saydamlığını göstermez (siyah zemin çıkar): kare dizisiyle devam
+    if (/iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua))) return false;
+    var v = document.createElement("video");
+    return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"'));
+  }
+
+  function initVideo() {
+    if (hv || !canVideo()) return;
+    hv = document.createElement("video");
+    hv.className = "sahne__vid";
+    hv.muted = true;
+    hv.loop = true;
+    hv.playsInline = true;
+    hv.preload = "auto";
+    hv.setAttribute("muted", "");
+    hv.setAttribute("playsinline", "");
+    hv.setAttribute("aria-hidden", "true");
+    hv.tabIndex = -1;
+    hv.addEventListener("canplay", function () {
+      hvReady = true;
+      schedule();
+    });
+    hv.addEventListener("error", dropVideo);
+    hv.src = IMG + "esp32-hero.webm";
+    SETS.esp.box.appendChild(hv);
+  }
+
+  function dropVideo() {
+    if (hvActive) stopVideo();
+    hvReady = false;
+    if (hv && hv.parentNode) hv.parentNode.removeChild(hv);
+    hv = null;
+  }
+
+  function stopVideo() {
+    // Çıkışta kartın o anki pozu kare dizisine devredilir (poz atlamasın)
+    if (hv && hv.duration) {
+      SETS.esp.cur = ((hv.currentTime / hv.duration) * N) % N;
+      SETS.esp.drawn = -1;
+    }
+    if (hv) hv.pause();
+    scene.classList.remove("has-vid");
+    hvActive = false;
+    draw("esp");
+  }
+
+  function syncVideo() {
+    if (!hv || !hvReady) return;
+    var want = phase === "hero" && key === "esp" && !still && !lite.matches && !document.hidden;
+    if (want && !hvActive) {
+      if (hv.duration) hv.currentTime = ((SETS.esp.cur % N) / N) * hv.duration;
+      var pr = hv.play();
+      if (pr && pr.catch) pr.catch(dropVideo); // otomatik oynatma engellenirse kare dizisine dön
+      scene.classList.add("has-vid");
+      hvActive = true;
+    } else if (!want && hvActive) {
+      stopVideo();
+    }
+  }
+
   var dead = false;
   function kill() {
     dead = true;
@@ -138,6 +206,7 @@
               document.documentElement.classList.add("has-sahne");
               espReady = true;
               if (ardWanted) startLoading("ard");
+              initVideo();
             }
             set.drawn = -1;
             draw(k);
@@ -338,6 +407,7 @@
     else if (p === "svc") k = act ? objOf(act) : "esp";
     else k = objOf(rows[rows.length - 1] || scene); // hizmetler bitti: son satırın kartı (hızlı atlamada da aynı sonuç)
     setKey(k);
+    syncVideo();
 
     if (!still) {
       if (p === "svc" && act) {
@@ -374,7 +444,7 @@
 
   /* ---- Kare animasyonu: giriş kendi döner, Arduino kaydırmayı yumuşakça izler ---- */
   function heroSpinning() {
-    return key === "esp" && phase === "hero" && !still && !document.hidden;
+    return key === "esp" && phase === "hero" && !still && !document.hidden && !hvActive;
   }
 
   function tick(t) {
@@ -387,13 +457,14 @@
       SETS.esp.cur = 12;
       SETS.ard.cur = 16;
     } else {
+      if (hvActive && hv && hv.duration) SETS.esp.cur = ((hv.currentTime / hv.duration) * N) % N; // poz senkron
       if (heroSpinning()) {
         SETS.esp.cur = ((t / ROT_MS) * N) % N;
         busy = true;
       }
       Object.keys(SETS).forEach(function (k) {
         var s = SETS[k];
-        if (k === "esp" && heroSpinning()) return;
+        if (k === "esp" && (heroSpinning() || hvActive)) return;
         var d = s.target - s.cur;
         if (Math.abs(d) > 0.02) {
           s.cur += d * 0.14;
@@ -415,12 +486,16 @@
 
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
-  document.addEventListener("visibilitychange", ensureLoop);
+  document.addEventListener("visibilitychange", function () {
+    schedule();
+    ensureLoop();
+  });
   if (lite.addEventListener) lite.addEventListener("change", schedule);
   if (reducedMq.addEventListener) {
     reducedMq.addEventListener("change", function () {
       still = reducedMq.matches;
       scene.classList.toggle("is-still", still);
+      if (still && hvActive) stopVideo();
       schedule();
     });
   }

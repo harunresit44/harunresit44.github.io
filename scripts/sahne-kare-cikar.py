@@ -29,6 +29,7 @@ import numpy as np
 from PIL import Image
 
 OUT_SIZE = 600
+WEBM_CRF = 38
 N_FRAMES = 60
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -121,6 +122,7 @@ def key_frame(f, T_BG=46, T0=40, T1=100):
     interior = erode(obj, 3)
     soft = np.clip((d - T0) / (T1 - T0), 0, 1)
     alpha = np.where(interior, 1.0, np.where(obj, soft, 0.0)).astype(np.float32)
+    alpha[alpha < 0.12] = 0  # silik kırıntılar hem görüntüyü kirletir hem dosyayı şişirir
     # kenar bandında zemin rengini çıkar (beyaz halka olmasın)
     a = np.maximum(alpha, 1e-3)[..., None]
     col = (f.astype(np.float32) - (1 - a) * bg) / a
@@ -160,7 +162,7 @@ def analyse(path, seg=None):
     return dict(w=w, h=h, n=n, loop_end=loop_end, loop_diff=float(diff[loop_end]), neighbour=float(diff[1]), crop=(side, x, y))
 
 
-def process(path, name, outdir, preview_rows, seg=None):
+def process(path, name, outdir, preview_rows, seg=None, webm=False):
     print(f"[{name}] {path}")
     info = analyse(path, seg)
     side, x, y = info["crop"]
@@ -191,14 +193,38 @@ def process(path, name, outdir, preview_rows, seg=None):
             rgba = key_frame(f)
             for k in want[i]:  # aralık kısaysa aynı kare birden çok sıraya yazılabilir
                 Image.fromarray(rgba, "RGBA").save(
-                    os.path.join(outdir, f"{name}-{k + 1:02d}.webp"), quality=72, alpha_quality=90, method=5
+                    os.path.join(outdir, f"{name}-{k + 1:02d}.webp"), quality=66, alpha_quality=75, method=5
                 )
                 done[k] = rgba
         if i > L:
             break
-    total = sum(os.path.getsize(os.path.join(outdir, f)) for f in os.listdir(outdir) if f.startswith(name + "-"))
+    total = sum(os.path.getsize(os.path.join(outdir, f)) for f in os.listdir(outdir) if f.startswith(name + "-") and f.endswith(".webp"))
     print(f"  {len(done)} kare yazıldı, {total / 1024:.0f} KB")
     preview_rows.append([done[k] for k in range(0, N_FRAMES, 6)])
+    if webm and not seg:
+        make_webm(path, info, os.path.join(outdir, f"{name}-hero.webm"))
+
+
+def make_webm(path, info, outfile):
+    """Girişte oynayan akıcı döngü: tüm kareleri anahtarlayıp saydam VP9 WebM yazar (kareler 24 fps)."""
+    side, x, y = info["crop"]
+    L = info["loop_end"]
+    vf = f"crop={side}:{side}:{x}:{y},scale={OUT_SIZE}:{OUT_SIZE}:flags=lanczos"
+    enc = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{OUT_SIZE}x{OUT_SIZE}", "-r", "24", "-i", "-",
+         "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", str(WEBM_CRF), "-deadline", "good", "-cpu-used", "2",
+         "-auto-alt-ref", "0", "-an", outfile],
+        stdin=subprocess.PIPE,
+    )
+    n = 0
+    for i, f in enumerate(read_frames(path, OUT_SIZE, OUT_SIZE, vf)):
+        if i >= L:
+            break
+        enc.stdin.write(key_frame(f).tobytes())
+        n += 1
+    enc.stdin.close()
+    enc.wait()
+    print(f"  {os.path.basename(outfile)}: {n} kare, {os.path.getsize(outfile) / 1024:.0f} KB")
 
 
 def contact_sheet(rows, path):
@@ -224,6 +250,7 @@ def main():
     ap.add_argument("--esp-aralik", nargs=2, type=int, metavar=("BAS", "SON"), default=None,
                     help="videonun yalnız bu kare aralığını kullan (kesme/hayalet olan videolar için)")
     ap.add_argument("--ard-aralik", nargs=2, type=int, metavar=("BAS", "SON"), default=None)
+    ap.add_argument("--webm-yok", action="store_true", help="girişteki akıcı WebM döngüsünü üretme")
     ap.add_argument("--onizleme", default=None, help="kontrol levhası yolu (png)")
     a = ap.parse_args()
     out = os.path.join(ROOT, "assets", "img", "sahne")
@@ -233,7 +260,7 @@ def main():
         if not os.path.exists(p):
             print(f"{p} yok, atlandı")
             continue
-        process(p, name, out, rows, seg)
+        process(p, name, out, rows, seg, webm=(name == "esp32" and not a.webm_yok))
     if a.onizleme and rows:
         contact_sheet(rows, a.onizleme)
 
