@@ -120,14 +120,17 @@
     var set = SETS[k];
     var queue = order();
     var active = 0;
+    // ESP32: önce yalnız ilk kare istenir; gelirse kalanı akar, gelmezse tek istekle bırakılır
+    var limit = k === "esp" ? 1 : 3;
     (function next() {
-      while (active < 3 && queue.length && !dead) {
+      while (active < limit && queue.length && !dead) {
         (function (i) {
           active++;
           var im = new Image();
           im.decoding = "async";
           im.onload = function () {
             active--;
+            limit = 3;
             set.frames[i] = im;
             if (k === "esp" && i === 0) {
               // ilk kare gelince sahne belirir ve hizmetler sahneye göre dizilir
@@ -333,6 +336,7 @@
     var k = key || "esp";
     if (p === "hero") k = "esp";
     else if (p === "svc") k = act ? objOf(act) : "esp";
+    else k = objOf(rows[rows.length - 1] || scene); // hizmetler bitti: son satırın kartı (hızlı atlamada da aynı sonuç)
     setKey(k);
 
     if (!still) {

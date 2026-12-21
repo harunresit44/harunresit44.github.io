@@ -13,6 +13,20 @@ main,
   z-index: 1;
 }
 
+/* Giriş ekranı sahne için: tam boy, başlık biraz küçük ve dar (kartla çakışmasın).
+   Bilerek has-sahne'e bağlı değil: o sınıf yüklemeden sonra gelir, düzen kayardı.
+   Bu dosyayı kaldırmak aşağıdakilerin hepsini eski haline döndürür. */
+.hero__title {
+  max-width: 9em;
+  font-size: clamp(2.1rem, 5.6vw, 5rem);
+}
+
+@media (min-width: 761px) {
+  .hero {
+    min-height: calc(100svh - 72px);
+  }
+}
+
 .sahne {
   --S: min(46vw, 80vh, 720px);
   --dir: 1;
@@ -385,6 +399,19 @@ main,
   .sahne[data-p="about"] .sahne__stage {
     filter: blur(6px);
     opacity: 0.6;
+  }
+
+  /* Açık tema kuralları daha özgül olduğu için mobil değerleri burada yeniden yazılır */
+  :root:not([data-theme="dark"]) .sahne[data-p="hero"] .sahne__rig {
+    --op: 0.22;
+  }
+
+  :root:not([data-theme="dark"]) .sahne[data-p="svc"] .sahne__rig {
+    --op: 0.16;
+  }
+
+  :root:not([data-theme="dark"]) .sahne[data-p="about"] .sahne__rig {
+    --op: 0.1;
   }
 
   .sahne.is-turn .sahne__tilt {
