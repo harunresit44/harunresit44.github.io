@@ -1,9 +1,9 @@
 /* =============================================================
    SAHNE (js/sahne.js): sabit arka plan + kaydırdıkça dönen devre kartı
    -------------------------------------------------------------
-   Koyu temada kart ışık gibi eklenir (mix-blend-mode: screen; kareler
-   saf siyah zeminli olduğu için kenar görünmez). Açık temada kart
-   tersine çevrilip multiply ile soluk bir "teknik çizim" olarak durur.
+   Kareler zemini kaldırılmış (saydam) webp: tek set hem açık hem koyu temada
+   olduğu gibi durur. Koyu temada kartın arkasında sıcak bir hale, açık temada
+   altında yumuşak bir gölge vardır.
    Sahne yüklenemezse html'e has-sahne sınıfı eklenmez, sayfa olduğu gibi kalır.
    ============================================================= */
 
@@ -28,7 +28,7 @@ main,
 }
 
 .sahne {
-  --S: min(46vw, 80vh, 720px);
+  --S: min(42vw, 76vh, 660px);
   --dir: 1;
   position: fixed;
   inset: 0;
@@ -116,7 +116,6 @@ main,
   margin-top: calc(var(--S) / -2);
   transform: translate3d(calc(50vw + var(--dir) * var(--dx) - var(--S) / 2), 0, 0) scale(var(--sc));
   opacity: var(--op);
-  mix-blend-mode: screen;
   will-change: transform, opacity;
   transition: transform 1.3s cubic-bezier(0.22, 0.7, 0.2, 1), opacity 0.9s ease;
 }
@@ -249,9 +248,6 @@ main,
   inset: 0;
   opacity: 0;
   transition: opacity 0.55s ease;
-  /* Kareler saf siyah zeminli; maske yalnızca sıkıştırma kenar gürültüsünü siler */
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 82%, transparent 100%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 82%, transparent 100%);
 }
 
 .sahne__obj.is-on {
@@ -322,30 +318,16 @@ main,
   }
 }
 
-/* --- Açık tema: kart ters çevrilip soluk bir teknik çizim olur --- */
-:root:not([data-theme="dark"]) .sahne__rig {
-  mix-blend-mode: multiply;
-  filter: invert(1) hue-rotate(180deg);
-}
-
+/* --- Açık tema: ışık efektleri kapalı, kartın altında yumuşak gölge --- */
 :root:not([data-theme="dark"]) .sahne__halo,
 :root:not([data-theme="dark"]) .sahne__pool,
-:root:not([data-theme="dark"]) .sahne__flash,
 :root:not([data-theme="dark"]) .sahne__blob,
 :root:not([data-theme="dark"]) .sahne__spark {
   display: none;
 }
 
-:root:not([data-theme="dark"]) .sahne[data-p="hero"] .sahne__rig {
-  --op: 0.55;
-}
-
-:root:not([data-theme="dark"]) .sahne[data-p="svc"] .sahne__rig {
-  --op: 0.5;
-}
-
-:root:not([data-theme="dark"]) .sahne[data-p="about"] .sahne__rig {
-  --op: 0.18;
+:root:not([data-theme="dark"]) .sahne__obj canvas {
+  filter: drop-shadow(0 26px 22px rgba(28, 24, 21, 0.2));
 }
 
 /* --- Mobil: hafif sürüm (obje ortada, küçük ve soluk, yazının arkasında) --- */
@@ -369,13 +351,13 @@ main,
   .sahne[data-p="hero"] .sahne__rig {
     --dx: 0vw;
     --sc: 1;
-    --op: 0.3;
+    --op: 0.22;
   }
 
   .sahne[data-p="svc"] .sahne__rig {
     --dx: 0vw;
     --sc: 1;
-    --op: 0.2;
+    --op: 0.16;
   }
 
   .sahne[data-p="work"] .sahne__rig {
@@ -399,19 +381,6 @@ main,
   .sahne[data-p="about"] .sahne__stage {
     filter: blur(6px);
     opacity: 0.6;
-  }
-
-  /* Açık tema kuralları daha özgül olduğu için mobil değerleri burada yeniden yazılır */
-  :root:not([data-theme="dark"]) .sahne[data-p="hero"] .sahne__rig {
-    --op: 0.22;
-  }
-
-  :root:not([data-theme="dark"]) .sahne[data-p="svc"] .sahne__rig {
-    --op: 0.16;
-  }
-
-  :root:not([data-theme="dark"]) .sahne[data-p="about"] .sahne__rig {
-    --op: 0.1;
   }
 
   .sahne.is-turn .sahne__tilt {

@@ -25,7 +25,7 @@ benimsite/
 ├─ js/main.js          Sayfa mantığı: içerik basma, dil, tema, menü
 ├─ css/sahne.css       Arka plan sahnesinin stili (dönen devre kartı)
 ├─ js/sahne.js         Arka plan sahnesinin mantığı (kaydırmayla dönen kare dizisi)
-├─ scripts/            sahne-kare-cikar.ps1: videodan sahne karelerini çıkarır
+├─ scripts/            sahne-kare-cikar.py: videodan sahne karelerini çıkarır, zemini kaldırır
 ├─ assets/             favicon.svg, og-image.png, fonts/ (Inter), img/sahne/ (kare dizileri)
 ├─ robots.txt          Tarama izni + sitemap adresi
 └─ sitemap.xml         Site haritası
@@ -117,12 +117,22 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
 
 Kare dizileri `assets/img/sahne/` altında: `esp32-01..60.webp`, `arduino-01..60.webp`.
 
-**Karelerin yenilenmesi** (yapay zekâ ile üretilmiş, siyah zeminli, 10 sn, 360° dönen video):
+**Karelerin yenilenmesi** (yapay zekâ ile üretilmiş, düz beyaz zeminli, 10 sn dönen video):
 
-1. Videoları `kaynak\video\esp32.mp4` ve `arduino.mp4` olarak koy (`kaynak/` git'e girmez).
-2. `powershell -File scripts\sahne-kare-cikar.ps1` (ffmpeg gerekir).
-3. Yerelde bak, sonra commit + push. Kare sayısı değişirse `js/sahne.js` içindeki `N` ve
-   `scripts/sahne-kare-cikar.ps1` içindeki `-frames:v` değişmeli.
+1. Videoları `kaynak\video\` içine koy (`kaynak/` git'e girmez).
+2. `python scripts/sahne-kare-cikar.py --esp kaynak/video/ESP.mp4 --ard kaynak/video/ARDUINO.mp4`
+   (ffmpeg + `pip install numpy pillow` gerekir). `--onizleme levha.png` ekle, siyah ve beyaz
+   zeminde kontrol levhası çıkar.
+3. Script kartı bulur, döngünün kapandığı kareyi bulur, 60 kareye böler, **beyaz zemini kaldırıp**
+   saydam webp yazar: tek set hem açık hem koyu temada çalışır, ikinci video gerekmez.
+4. Video baştan sona temiz dönmüyorsa (kesme ya da iki pozun karıştığı hayalet kareler varsa)
+   `--ard-aralik 64 122` gibi temiz bir kare aralığı ver. Şu an Arduino videosu böyle: yalnız
+   64–122 arası kullanılıyor, kart tam tur değil yaklaşık 45° döner.
+5. Yerelde bak, sonra commit + push. Kare sayısı değişirse `js/sahne.js` içindeki `N` değişmeli.
+
+Videoyu üretirken: kart kadrajın ortasında ve %40'ından küçük, zemin düz beyaz, kamera sabit,
+**tek kesintisiz çekim** (kesme ve çapraz geçiş yok), tam bir tur. ESP32 videosu bu şekilde
+mükemmel döngü verdi, Arduino'da kesme çıktı.
 
 **Güvenli düşüş:** İlk ESP32 karesi yüklenemezse sahne kendini siler; site sahnesiz, olduğu gibi çalışır.
 
