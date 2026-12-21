@@ -93,6 +93,11 @@ p {
   margin: 0;
 }
 
+/* Yazar CSS'indeki display (ör. .link) tarayıcının [hidden] kuralını ezmesin */
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
 }

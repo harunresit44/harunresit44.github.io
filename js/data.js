@@ -41,12 +41,12 @@ const DATA = {
      İlk paragraf büyük punto ile çıkar, o yüzden tek cümle tut. */
   about: {
     tr: [
-      "Sade çalışan, hızlı açılan ve bakımı kolay yazılımlar yapmaya çalışıyorum.",
+      "Sade çalışan, hızlı açılan ve bakımı kolay yazılımlar yapıyorum.",
       "Bilgisayar mühendisiyim; Konya Gıda ve Tarım Üniversitesi'nden mezun oldum. AXA Sigorta'da fullstack geliştirici olarak C#, ASP.NET ve JavaScript ile çalıştım. Bugün yapay zekâ alanında yüksek lisans yapıyor, Doğa Koleji'nde robotik kodlama ve satranç dersleri veriyorum.",
       "Arduino ve devre kurulumundaki pratiğim, yazılımı donanımla birleştirmeme olanak veriyor.",
     ],
     en: [
-      "I try to build software that runs simply, opens fast and is easy to maintain.",
+      "I build software that runs simply, opens fast and is easy to maintain.",
       "I'm a computer engineer and a graduate of Konya Food and Agriculture University. At AXA Insurance I worked as a fullstack developer with C#, ASP.NET and JavaScript. Today I'm doing a master's degree in artificial intelligence and teaching robotics coding and chess at Doğa College.",
       "My hands-on practice with Arduino and circuit building lets me connect software to hardware.",
     ],
