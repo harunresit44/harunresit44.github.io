@@ -23,10 +23,10 @@ benimsite/
 ├─ js/i18n.js          Sabit metinlerin İngilizcesi
 ├─ js/boot.js          Sayfa boyanmadan tema/dil tercihini uygular
 ├─ js/main.js          Sayfa mantığı: içerik basma, dil, tema, menü
-├─ css/sahne.css       Arka plan sahnesinin stili (dönen devre kartı)
-├─ js/sahne.js         Arka plan sahnesinin mantığı (kaydırmayla dönen kare dizisi)
-├─ scripts/            sahne-kare-cikar.py: videodan sahne karelerini çıkarır, zemini kaldırır
-├─ assets/             favicon.svg, og-image.png, fonts/ (Inter), img/sahne/ (kare dizileri)
+├─ css/sahne.css       Dönen nesnelerin stili (ESP32, laptop, telefon, Arduino)
+├─ js/sahne.js         Dönen nesnelerin mantığı (sıra, geçiş, oynatma)
+├─ scripts/            sahne-video-hazirla.py: üretilen videoyu ek yersiz, akıcı döngüye çevirir
+├─ assets/             favicon.svg, og-image.png, fonts/ (Inter), img/sahne/ (nesne videoları)
 ├─ robots.txt          Tarama izni + sitemap adresi
 └─ sitemap.xml         Site haritası
 ```
@@ -105,37 +105,40 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
   birine karşı kesin koruma değildir).
 - **Mobil uyumlu**: 760 px altında hamburger menü. 320 px'e kadar yatay taşma yok.
 - Klavyeyle gezilebilir, görünür odak halkası, `prefers-reduced-motion` desteklenir.
-- **Arka plan sahnesi**: Sayfanın arkasında sabit bir devre kartı. Girişte ESP32, bir videoyla
-  (`esp32-hero.mp4`, saniyede 24 kare) akıcı döner; hizmetlere inince sola kayar ve kaydırdıkça döner; "Arduino" satırı gelince parlama ile Arduino'ya
-  dönüşür. Açık temada soluk bir çizim olarak durur. Mobilde küçük ve soluk. "Hareketi azalt"
-  açık olan ziyaretçide kart sabit durur. Hangi satırda hangi kart görüneceği `data.js`
-  içinde hizmetin `obj` alanıdır (`"esp"` ya da `"ard"`).
+- **Dönen nesneler**: Girişte ESP32, laptop, telefon ve Arduino sırayla döner. Hizmetler'de
+  bilgisayarda solda, telefonda her hizmetin üstünde o hizmetin nesnesi döner. "Hareketi azalt"
+  ya da veri tasarrufu açıksa yalnız durağan görseller görünür. Hangi hizmette hangi nesnenin
+  döneceği `data.js` içinde hizmetin `obj` alanıdır (`"web"`, `"mob"`, `"ard"`, `"esp"`).
 
 ---
 
-## Arka plan sahnesi (sahne.js)
+## Dönen nesneler (sahne.js)
 
-`assets/img/sahne/` altında: `esp32-01..60.webp`, `arduino-01..60.webp` ve girişte akıcı dönen
-`esp32-hero.mp4` (236 kare, H.264). Hepsi **beyaz zeminlidir, zemin kesilmez**: beyazı `multiply`
-karışımı yok eder (açık temada sayfada, koyu temada kartın arkasındaki ışıklı fonda). Kesme
-yapılmadığı için kenarda yırtık olmaz. Video mobilde ve "hareketi azalt" açıkken kullanılmaz.
+`assets/img/sahne/` altında her nesne için iki dosya: `<ad>.mp4` (bir tam tur, 60 kare/sn, ek yersiz
+döngü) ve `<ad>.webp` (videonun ilk karesi). Adlar: `esp32`, `laptop`, `telefon`, `arduino`. Hepsi
+**beyaz zeminlidir, zemin kesilmez**: beyazı `multiply` karışımı yok eder (açık temada sayfada, koyu
+temada nesnenin arkasındaki ışıklı fonda).
 
-**Karelerin yenilenmesi** (yapay zekâ ile üretilmiş, düz beyaz zeminli, 10 sn dönen video):
+Akıcılık kuralları (bozulursa takılma geri gelir):
 
-1. Videoları `kaynak\video\` içine koy (`kaynak/` git'e girmez).
-2. `python scripts/sahne-kare-cikar.py --esp kaynak/video/ESP.mp4 --ard kaynak/video/ARDUINO.mp4`
-   (ffmpeg + `pip install numpy pillow` gerekir). `--onizleme levha.png` kontrol levhası çıkarır.
-3. Video baştan sona temiz dönmüyorsa (kesme ya da iki pozun karıştığı hayalet kareler varsa)
-   `--ard-aralik 64 122` gibi temiz bir kare aralığı ver. Şu an Arduino videosu böyle: yalnız
-   64–122 arası kullanılıyor, kart tam tur değil yaklaşık 45° döner.
-4. `js/sahne.js` içindeki `V` sürümünü artır (görseller 30 gün önbellekte), `index.html`'deki
-   `sahne.css?v=` ve `sahne.js?v=` değerlerini de. Kare sayısı değişirse `N` de değişmeli.
+- Kaydırma hiçbir şeyi oynatmaz. Yerleşim CSS'tedir (`position: sticky`), dönüş videonun kendisidir.
+- Nesne değişimi, yeni videonun ilk karesi ekrana çizilince başlar. Geçişler `transition` ile yapılır,
+  `@keyframes` ile değil: yarıda yön değişince bulunduğu yerden devam eder.
 
-Videoyu üretirken: kart kadrajın ortasında ve %40'ından küçük, zemin düz beyaz, kamera sabit,
-**tek kesintisiz çekim** (kesme ve çapraz geçiş yok), tam bir tur. ESP32 videosu bu şekilde
-mükemmel döngü verdi, Arduino'da kesme çıktı.
+**Yeni nesne ya da video:**
 
-**Güvenli düşüş:** İlk ESP32 karesi yüklenemezse sahne kendini siler; site sahnesiz, olduğu gibi çalışır.
+1. Videoyu üret (ElevenLabs'te `minimax-h3`, 768p, 8 sn, kare; başlangıç ve bitiş karesi aynı görsel).
+   Düz beyaz zemin, sabit kamera, tek kesintisiz çekim, sabit hızda tam bir tur. Açık renkli gövde
+   ve beyaz ekran kullanma: beyaz yerler sayfaya karışır.
+2. `kaynak/video/uretim/` içine koy (`kaynak/` git'e girmez).
+3. `python scripts/sahne-video-hazirla.py kaynak/video/uretim/X.mp4 telefon --hiz 0.5 --boy 0.94 --parlaklik --basla 6.6`
+   (ffmpeg + `pip install numpy pillow`). Üretilen videolarda atlayan ve tekrar eden kareler olur,
+   araç bunları düzeltir. Kartlarda `--hiz` verme.
+4. `js/sahne.js` içindeki `V` sürümünü (görseller 30 gün önbellekte) ve `index.html`'deki
+   `sahne.js?v=` değerini artır.
+
+**Güvenli düşüş:** ESP32 görseli yüklenemezse sahne kendini siler. Tarayıcı videoyu oynatmazsa
+(ör. iPhone düşük güç modu) durağan görsel kalır.
 
 **Kapatmak için:** `index.html`'den `css/sahne.css` ve `js/sahne.js` satırlarını sil (isteğe bağlı
 olarak `assets/img/sahne/` klasörünü de). Başka bir şeye dokunmak gerekmez.
@@ -221,7 +224,7 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 
 ## Fotoğraflar ve logo
 
-`assets/img/foto/` içindekiler temsili stok fotoğraflardır ([Unsplash lisansı](https://unsplash.com/license): ticari kullanım serbest, atıf zorunlu değil). Hangi hizmete/projeye hangisinin gittiği `js/data.js` içindeki `image` alanında. Logo ve sekme simgesi: `assets/favicon.svg`.
+`assets/img/foto/` içindekiler temsili stok fotoğraflardır ([Unsplash lisansı](https://unsplash.com/license): ticari kullanım serbest, atıf zorunlu değil). Hangi projeye hangisinin gittiği `js/data.js` içindeki `image` alanında. Logo ve sekme simgesi: `assets/favicon.svg`.
 
 ## Atölye bölümü
 

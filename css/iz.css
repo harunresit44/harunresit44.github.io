@@ -121,14 +121,6 @@
   }
 }
 
-/* Dar masaüstü: kart yolun üstüne taşmasın */
-@media (min-width: 761px) and (max-width: 1199px) {
-  .sahne[data-p="svc"] .sahne__rig {
-    --dx: -30vw;
-    --sc: 0.82;
-  }
-}
-
 @media print {
   .iz {
     display: none;

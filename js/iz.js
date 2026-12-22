@@ -114,10 +114,10 @@
     var rig = document.querySelector(".sahne__rig");
     var hero = box(".hero");
     if (!small && rig && hero) {
-      // Girişteki kartın hemen altından başla: dönerken en alçak noktası karenin 0.80'i
+      // Girişte dönen nesnelerin hemen altından başla: en alçak noktaları (telefon) karenin 0.94'ü
       var S = rig.offsetWidth;
       var cx = Math.round(W / 2 + W * 0.28);
-      var py = Math.round(window.innerHeight * 0.52 - S / 2 + S * 0.815);
+      var py = Math.round(window.innerHeight * 0.52 - S / 2 + S * 0.95);
       pts.push([cx, py]);
       pts.push([cx, title.t]);
       [-64, 64].forEach(function (dx) {

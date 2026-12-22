@@ -1,10 +1,11 @@
 /* =============================================================
-   SAHNE (js/sahne.js): sabit arka plan + kaydırdıkça dönen devre kartı
+   SAHNE (js/sahne.js): girişte ve Hizmetler'de dönen nesneler
    -------------------------------------------------------------
-   Kareler ve video BEYAZ zeminlidir, kesilmez. Beyazı "multiply" karışımı yok eder:
-   açık temada doğrudan sayfa zemininde, koyu temada kartın arkasındaki ışıklı
+   Videolar BEYAZ zeminlidir, kesilmez. Beyazı "multiply" karışımı yok eder:
+   açık temada doğrudan sayfa zemininde, koyu temada nesnenin arkasındaki ışıklı
    fonun (.sahne__plate) üstünde. Kenarda kesme izi oluşmaz, doğal gölge kalır.
-   Sahne yüklenemezse html'e has-sahne sınıfı eklenmez, sayfa olduğu gibi kalır.
+   Yerleşim kaydırmayı JS ile izlemez: giriş nesnesi sayfayla kayar, Hizmetler'deki
+   sticky ile ekranda durur. Sahne yüklenemezse sayfa sahnesiz çalışır.
    ============================================================= */
 
 main,
@@ -13,9 +14,7 @@ main,
   z-index: 1;
 }
 
-/* Giriş ekranı sahne için: tam boy, başlık biraz küçük ve dar (kartla çakışmasın).
-   Bilerek has-sahne'e bağlı değil: o sınıf yüklemeden sonra gelir, düzen kayardı.
-   Bu dosyayı kaldırmak aşağıdakilerin hepsini eski haline döndürür. */
+/* Giriş ekranı sahne için: tam boy, başlık biraz küçük ve dar (nesneyle çakışmasın) */
 .hero__title {
   max-width: 9em;
   font-size: clamp(2.1rem, 5.6vw, 5rem);
@@ -29,333 +28,128 @@ main,
 
 .sahne {
   --S: min(42vw, 76vh, 660px);
-  --dir: 1;
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
   z-index: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 0;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.4s ease;
 }
 
-.sahne.is-ready {
-  opacity: 1;
-}
-
-/* Zemin sahnenin içinde çizilir: kart (multiply) bu zeminle karışır */
-.sahne__stage {
-  position: absolute;
-  inset: 0;
-  background: var(--bg);
-  transition: filter 1.1s ease, opacity 1.1s ease;
-}
-
-.sahne[data-p="about"] .sahne__stage {
-  filter: blur(10px);
-  opacity: 0.6;
-}
-
-/* --- Işık lekeleri (sıcak, çok ince) --- */
-.sahne__blob {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.sahne__blob--1 {
-  left: -8vw;
-  top: 4vh;
-  width: 46vw;
-  height: 46vw;
-  background: radial-gradient(circle, rgba(201, 164, 106, 0.1), transparent 68%);
-}
-
-.sahne__blob--2 {
-  right: -10vw;
-  top: 38vh;
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, rgba(201, 120, 70, 0.07), transparent 68%);
-}
-
-.sahne__blob--3 {
-  left: 24vw;
-  bottom: -16vh;
-  width: 52vw;
-  height: 52vw;
-  background: radial-gradient(circle, rgba(201, 164, 106, 0.08), transparent 68%);
-}
-
-.sahne__blob--4 {
-  right: 20vw;
-  top: -14vh;
-  width: 30vw;
-  height: 30vw;
-  background: radial-gradient(circle, rgba(201, 164, 106, 0.06), transparent 68%);
-}
-
-.sahne__blob--5 {
-  left: -4vw;
-  bottom: 16vh;
-  width: 26vw;
-  height: 26vw;
-  background: radial-gradient(circle, rgba(201, 120, 70, 0.05), transparent 68%);
-}
-
-/* --- Obje kasası: konum/ölçek/opaklık CSS geçişiyle, faz data-p ile --- */
-.sahne__rig {
-  --dx: 28vw;
-  --sc: 1;
-  --op: 1;
+/* Bölümün arkasına serilen şerit. Zemini kendisi boyar: nesne (multiply) bununla karışır */
+.sahne__ray {
   position: absolute;
   left: 0;
-  top: 52%;
+  width: 100%;
+  overflow: clip; /* hidden olursa içindeki sticky çalışmaz */
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.sahne__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100%;
+  isolation: isolate; /* sticky ayrı katmandır: karışacağı zemini kendi içinde taşımalı */
+  background: var(--bg);
+}
+
+/* --- Kasa: nesnenin durduğu kare --- */
+.sahne__rig {
+  position: absolute;
+  top: calc(52vh - var(--S) / 2);
+  left: calc(78% - var(--S) / 2);
   width: var(--S);
   height: var(--S);
-  margin-top: calc(var(--S) / -2);
-  transform: translate3d(calc(50vw + var(--dir) * var(--dx) - var(--S) / 2), 0, 0) scale(var(--sc));
-  opacity: var(--op);
-  will-change: transform, opacity;
-  transition: transform 1.3s cubic-bezier(0.22, 0.7, 0.2, 1), translate 1.3s cubic-bezier(0.22, 0.7, 0.2, 1),
-    opacity 0.9s ease;
 }
 
-/* Girişte kaydırmayı gecikmesiz izlesin */
-.sahne[data-p="hero"] .sahne__rig {
-  transition: transform 1.3s cubic-bezier(0.22, 0.7, 0.2, 1), translate 0.08s linear, opacity 0.9s ease;
+.sahne__pin .sahne__rig {
+  left: calc(24% - var(--S) / 2);
 }
 
-.sahne[data-p="hero"] .sahne__rig {
-  --dx: 28vw;
-  --sc: 1;
-  --op: 1;
+/* Hakkımda: yazının sağındaki boşluk */
+.sahne__ray--about {
+  overflow: visible; /* koyu temadaki ışık altta düz kesilmesin */
+  overflow-x: clip;
 }
 
-.sahne[data-p="svc"] .sahne__rig {
-  --dx: -27vw;
-  --sc: 1.05;
-  --op: 1;
+.sahne__ray--about .sahne__rig {
+  --S: min(30vw, 52vh, 420px);
+  top: calc(63% - var(--S) / 2);
+  left: calc(78% - var(--S) / 2);
 }
 
-.sahne.is-soft[data-p="svc"] .sahne__rig {
-  --sc: 0.9;
-  --op: 0.16;
-}
-
-/* Çalışmalar satırları tam genişlikte: kart yazının arkasında, çok soluk */
-.sahne[data-p="work"] .sahne__rig {
-  --dx: 0vw;
-  --sc: 0.95;
-  --op: 0.07;
-}
-
-.sahne[data-p="about"] .sahne__rig {
-  --dx: 27vw;
-  --sc: 1.15;
-  --op: 0.32;
-}
-
-.sahne[data-p="rest"] .sahne__rig {
-  --dx: 36vw;
-  --sc: 0.9;
-  --op: 0.14;
+@media (max-width: 1099px) {
+  .sahne__ray--about {
+    display: none;
+  }
 }
 
 .sahne__tilt {
   position: absolute;
   inset: 0;
+  perspective: 1500px;
 }
 
-.sahne.is-turn .sahne__tilt {
-  animation: sahneTurn 1.5s ease-in-out;
-}
-
-@keyframes sahneTurn {
-  /* Geçişte obje küçülüp söner: yazıların üstünden geçerken okunurluğu bozmasın */
-  0%,
-  100% {
-    transform: perspective(900px) rotateY(0deg) scale(1);
-    opacity: 1;
-  }
-  45% {
-    transform: perspective(900px) rotateY(calc(var(--dir) * -24deg)) rotateZ(calc(var(--dir) * -2deg)) scale(0.8);
-    opacity: 0.22;
-  }
-}
-
-/* --- Işık: nefes alan hale + zemin havuzu --- */
-.sahne__lit {
-  position: absolute;
-  inset: 0;
-}
-
-.sahne__halo {
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 164, 106, 0.16) 0%, transparent 66%);
-  animation: sahneBreath 7s ease-in-out infinite;
-}
-
-.sahne__pool {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 1%;
-  height: 20%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(201, 164, 106, 0.13) 0%, transparent 68%);
-}
-
-@keyframes sahneBreath {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-/* Obje değişimi parlaması */
-.sahne__flash {
-  position: absolute;
-  inset: 6%;
-  border-radius: 50%;
-  opacity: 0;
-  background: radial-gradient(circle, var(--fc, rgba(201, 164, 106, 0.6)) 0%, transparent 62%);
-}
-
-.sahne.is-flash .sahne__flash {
-  animation: sahneFlash 0.75s ease-out;
-}
-
-@keyframes sahneFlash {
-  0% {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-  30% {
-    opacity: 0.85;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-}
-
-/* --- Obje katmanları --- */
+/* --- Nesne değişimi: eskisi dönerek çekilirken yenisi aynı yönde dönerek gelir ---
+   Hepsi "transition": yarıda yön değişse de bulunduğu yerden yumuşakça devam eder. */
 .sahne__obj {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transform: translate3d(9%, 0, 0) rotateY(42deg) scale(0.84);
+  transition: transform 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) 0.1s, opacity 0.6s ease 0.12s;
+}
+
+.sahne__obj.is-past {
+  transform: translate3d(-9%, 0, 0) rotateY(-42deg) scale(0.84);
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.75, 0.6), opacity 0.5s ease 0.08s;
 }
 
 .sahne__obj.is-on {
   opacity: 1;
+  transform: none;
 }
 
-.sahne__obj canvas,
+.sahne__obj img,
 .sahne__obj video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Girişte video oynar; başka yerde kare dizisinin kanvası görünür */
-.sahne__obj video {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+/* Dik duran nesneler biraz küçük: dördü de aynı ağırlıkta görünsün, bakır yola değmesin */
+.sahne__obj[data-k="mob"] > * {
+  transform: scale(0.92);
 }
 
-.sahne.has-vid .sahne__obj video {
+.sahne__obj[data-k="web"] > * {
+  transform: scale(0.94);
+}
+
+/* Video, ilk karesi çizilene kadar görünmez; altta aynı karenin görseli durur */
+.sahne__obj video {
+  opacity: 0;
+}
+
+.sahne__obj.is-live video {
   opacity: 1;
 }
 
-.sahne.has-vid .sahne__obj--esp canvas {
-  opacity: 0;
-}
-
-/* --- Kıvılcımlar (girişten hizmetlere geçerken) --- */
-.sahne__spark {
-  position: absolute;
-  left: 47%;
-  top: 40%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #e8c98e;
-  opacity: 0;
-  box-shadow: 0 0 8px 2px rgba(201, 164, 106, 0.6);
-}
-
-.sahne.is-spark .sahne__spark {
-  animation: sahneSpark 1.5s ease-out var(--dl, 0s) both;
-}
-
-@keyframes sahneSpark {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(calc(var(--dir) * var(--dx)), var(--dy), 0) scale(0.3);
-  }
-}
-
-/* --- Hizmetler: sahne varken sağ sütunda, solda Arduino dönsün --- */
-@media (min-width: 761px) {
-  /* Başlık ve çizgisi de sağ sütunda: kart solda yazının altında kalmaz */
-  html.has-sahne #services .section__title {
-    width: min(100%, 600px);
-    margin-left: auto;
-  }
-
-  html.has-sahne .services {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    width: min(100%, 600px);
-    margin-left: auto;
-  }
-
-  html.has-sahne .service {
-    min-height: clamp(220px, 36vh, 340px);
-    padding: 28px 0 28px 28px;
-    border-left: 2px solid var(--line);
-    transition: border-color 0.5s ease;
-  }
-
-  html.has-sahne .service.is-active {
-    border-left-color: var(--accent);
-  }
-}
-
-/* --- Açık tema: beyaz zemin sayfaya karışır; ışık efektleri kapalı.
-   multiply kasada (rig) olmalı: rig ayrı katmandır, içeride verilirse beyaz kare görünür. --- */
+/* --- Açık tema: multiply kasada olmalı, içeride verilirse beyaz kare görünür --- */
 :root:not([data-theme="dark"]) .sahne__rig {
   mix-blend-mode: multiply;
 }
 
-.sahne__plate,
-:root:not([data-theme="dark"]) .sahne__halo,
-:root:not([data-theme="dark"]) .sahne__pool,
-:root:not([data-theme="dark"]) .sahne__blob,
-:root:not([data-theme="dark"]) .sahne__spark {
+.sahne__plate {
   display: none;
 }
 
-/* --- Koyu tema: kart yumuşak bir stüdyo ışığının önünde durur, beyaz zemin o ışığa karışır --- */
+/* --- Koyu tema: nesne yumuşak bir stüdyo ışığının önünde durur, beyaz zemin o ışığa karışır --- */
 :root[data-theme="dark"] .sahne__plate {
   display: block;
   position: absolute;
@@ -373,107 +167,138 @@ main,
   );
 }
 
-:root[data-theme="dark"] .sahne__obj {
+:root[data-theme="dark"] .sahne__tilt {
   mix-blend-mode: multiply;
 }
 
-/* --- Mobil: hafif sürüm (obje ortada, küçük ve soluk, yazının arkasında) --- */
+/* --- Hizmetler (bilgisayar): yazılar sağ sütunda, nesne solda --- */
+@media (min-width: 761px) {
+  html.has-sahne #services .section__title {
+    width: min(100%, 600px);
+    margin-left: auto;
+  }
+
+  html.has-sahne .services {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: min(100%, 600px);
+    margin-left: auto;
+  }
+
+  /* Satır, nesne değişip yerine otursun diye uzun */
+  html.has-sahne .service {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(380px, 68vh, 620px);
+    padding: 28px 0 28px 28px;
+    border-left: 2px solid transparent;
+  }
+
+  html.has-sahne .service__title {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  }
+
+  html.has-sahne .service > * {
+    transition: opacity 0.6s ease;
+  }
+
+  html.has-sahne .service:not(.is-active) > * {
+    opacity: 0.62;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  .sahne__pin .sahne__rig {
+    --S: min(33vw, 62vh);
+    left: calc(19% - var(--S) / 2);
+  }
+
+  html.has-sahne #services .section__title,
+  html.has-sahne .services {
+    width: min(60%, 600px);
+  }
+
+  html.has-sahne .hero__lead {
+    max-width: 46vw; /* dönen nesnenin arkasına girmesin */
+  }
+}
+
+/* --- Telefon: her hizmetin üstünde kendi nesnesi --- */
+.service__sahne {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .sahne {
     --S: min(86vw, 52vh);
   }
 
-  .sahne__blob,
-  .sahne__spark,
-  .sahne__flash,
-  .sahne__pool {
+  .sahne__ray--svc {
     display: none;
   }
 
-  .sahne__rig {
-    top: 46%;
-    transition: opacity 0.8s ease;
+  .service__sahne {
+    --S: min(78vw, 340px);
+    display: block;
+    position: relative;
+    height: calc(var(--S) * 0.86);
+    margin: 0 -16px 8px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--bg);
   }
 
-  .sahne[data-p="hero"] .sahne__rig {
-    --dx: 0vw;
-    --sc: 1;
-    --op: 0.22;
+  .service__sahne .sahne__rig {
+    top: calc(var(--S) * -0.07);
+    left: calc(50% - var(--S) / 2);
   }
 
-  .sahne[data-p="svc"] .sahne__rig {
-    --dx: 0vw;
-    --sc: 1;
-    --op: 0.16;
+  .service__sahne .sahne__obj[data-k="mob"] > * {
+    transform: scale(0.78);
   }
 
-  .sahne[data-p="work"] .sahne__rig {
-    --dx: 0vw;
-    --sc: 1;
-    --op: 0.08;
-  }
-
-  .sahne[data-p="about"] .sahne__rig {
-    --dx: 0vw;
-    --sc: 1;
-    --op: 0.12;
-  }
-
-  .sahne[data-p="rest"] .sahne__rig {
-    --dx: 0vw;
-    --sc: 1;
-    --op: 0.08;
-  }
-
-  .sahne[data-p="about"] .sahne__stage {
-    filter: blur(6px);
-    opacity: 0.6;
-  }
-
-  .sahne.is-turn .sahne__tilt {
-    animation: none;
+  .service__sahne .sahne__obj[data-k="web"] > * {
+    transform: scale(0.88);
   }
 }
 
-/* --- Telefon girişi: kart en üstte ve tam renkli, altında başlık --- */
+/* --- Telefon girişi: nesne en üstte ve tam renkli, altında başlık --- */
 .sahne__sky {
   display: none;
 }
 
 @media (max-width: 760px) {
-  /* Kart için yer. Sınıfa bağlı değil: yükleme sonrası düzen kaymasın */
   .hero {
     padding-top: calc(min(86vw, 52vh) * 0.7);
   }
 
-  .sahne__rig {
-    transition: opacity 0.8s ease, top 0.8s ease, translate 0.8s ease;
+  .sahne__ray--hero .sahne__rig {
+    top: calc(72px + var(--S) * -0.15);
+    left: calc(50% - var(--S) / 2);
   }
 
-  .sahne[data-p="hero"] .sahne__rig {
-    --op: 1;
-    top: calc(72px + var(--S) * 0.35);
-    transition: opacity 0.8s ease, translate 0.08s linear;
+  /* Üst menü ile başlık arasındaki boşluğa sığsınlar */
+  .sahne__ray--hero .sahne__obj[data-k="mob"] > * {
+    transform: scale(0.66);
   }
 
-  .sahne[data-p="hero"]:not(.is-still) .sahne__obj {
+  .sahne__ray--hero .sahne__obj[data-k="web"] > * {
+    transform: scale(0.76);
+  }
+
+  .sahne:not(.is-still) .sahne__ray--hero .sahne__tilt {
     animation: sahneYuz 5s ease-in-out infinite;
   }
 
   .sahne__sky {
     display: block;
     position: absolute;
-    top: 0;
+    inset: 0;
     left: 0;
     right: 0;
     overflow: hidden;
-    opacity: 0;
-    transition: opacity 0.6s ease;
     background: linear-gradient(180deg, var(--bg) 70px, #cde5da 180px, #d9ebe0 55%, var(--bg) 96%);
-  }
-
-  .sahne[data-p="hero"] .sahne__sky {
-    opacity: 1;
   }
 
   :root[data-theme="dark"] .sahne__sky {
@@ -517,11 +342,12 @@ main,
   :root[data-theme="dark"] .sahne__sky::before {
     display: none;
   }
-
   /* Koyu tema: ışık basık bir elips, başlığın arkasına taşmasın */
   :root[data-theme="dark"] .sahne__plate {
     inset: -25%;
     background: radial-gradient(ellipse 42% 29% at center, #e4dac7 0%, #d9ccb3 58%, #8f7d5f 78%, var(--bg) 100%);
+    -webkit-mask-image: linear-gradient(#000 84%, transparent);
+    mask-image: linear-gradient(#000 84%, transparent); /* altta kutu kenarı belli olmasın (kasanın dışında kalır) */
   }
 
   .sahne__glow {
@@ -575,34 +401,23 @@ main,
   }
 }
 
-/* --- Hareketi azalt: kart sabit, hiçbir şey kendiliğinden oynamaz --- */
-.sahne.is-still .sahne__rig,
-.sahne.is-still .sahne__stage,
-.sahne.is-still .sahne__obj {
-  transition: none;
+/* --- Hareketi azalt: durağan görseller --- */
+.sahne.is-still .sahne__obj,
+.sahne.is-still .sahne__obj.is-past {
+  transform: none;
+  transition: opacity 0.2s linear;
 }
 
-.sahne.is-still .sahne__halo {
-  animation: none;
+@media (prefers-reduced-motion: reduce) {
+  .service__sahne .sahne__obj {
+    transform: none;
+    transition: none;
+  }
 }
 
-/* Atölye bölümünde (js/lab.js) kart sahneden çekilir */
-.sahne[data-p="lab"] .sahne__rig {
-  --op: 0;
-  --dx: 0vw;
-}
-
-/* Fotoğraflı bölümlerde soluk kart leke gibi duruyordu: telefonda girişten sonra,
-   masaüstünde Çalışmalar'da tamamen gizli. */
-.sahne[data-p="work"] .sahne__rig {
-  --op: 0;
-}
-
-@media (max-width: 760px) {
-  .sahne[data-p="svc"] .sahne__rig,
-  .sahne[data-p="work"] .sahne__rig,
-  .sahne[data-p="about"] .sahne__rig,
-  .sahne[data-p="rest"] .sahne__rig {
-    --op: 0;
+@media print {
+  .sahne,
+  .service__sahne {
+    display: none;
   }
 }

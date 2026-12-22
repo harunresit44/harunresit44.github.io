@@ -67,8 +67,7 @@ const DATA = {
         en: "Fast, mobile-friendly and search-ready websites for businesses and individuals: landing pages, corporate sites, personal portfolios and product catalogues.",
       },
       tags: ["HTML", "CSS", "JavaScript", "ASP.NET MVC", "SEO"],
-      image: "web",
-      obj: "esp", // arka plandaki kart: "esp" (ESP32) ya da "ard" (Arduino), js/sahne.js
+      obj: "web", // dönen nesne: "web" (laptop), "mob" (telefon), "ard" (Arduino), "esp" (ESP32); js/sahne.js
     },
     {
       title: {
@@ -80,8 +79,7 @@ const DATA = {
         en: "App development for iOS and Android, including API integration, database work and turning an existing website into a mobile app.",
       },
       tags: ["Swift", "Kotlin", "Flutter", "REST API"],
-      image: "mobil",
-      obj: "esp",
+      obj: "mob",
     },
     {
       title: {
@@ -93,7 +91,6 @@ const DATA = {
         en: "Sensor-based measurement and control systems, circuit building and prototyping. Also robotics coding lessons for students with Scratch and Arduino.",
       },
       tags: ["Arduino", "C++", { tr: "Sensörler", en: "Sensors" }, "Scratch"],
-      image: "arduino",
       obj: "ard",
     },
   ],

@@ -181,7 +181,6 @@
           '<article class="service" data-obj="' +
           esc(service.obj || "esp") +
           '">' +
-          photo("service__photo", service.image, 960, 540) +
           '<h3 class="service__title">' +
           esc(t(service.title)) +
           "</h3>" +
