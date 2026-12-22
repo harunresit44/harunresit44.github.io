@@ -104,6 +104,65 @@ const DATA = {
      "Canlı demo" bağlantısı da çıkar. */
   projects: [
     {
+      /* Vitrinli referans: `scenes` olan iş, tarayıcı + telefon ekranıyla
+         gösterilir. Her sahnenin görseli assets/img/vaka/<klasör>-<id>-d.webp
+         (bilgisayar) ve -m.webp (telefon). */
+      name: {
+        tr: "Prof. Dr. Şemsettin Karaca, Dermatoloji",
+        en: "Prof. Dr. Şemsettin Karaca, Dermatology",
+      },
+      description: {
+        tr: "İzmir Alsancak'taki dermatoloji muayenehanesi için geliştirdiğim site. Hasta hizmetleri inceliyor, yazıları okuyor ve randevusunu telefonundan istiyor.",
+        en: "The website I built for a dermatology practice in Alsancak, İzmir. Patients explore the services, read articles and request an appointment from their phone.",
+      },
+      tags: ["Next.js", { tr: "Türkçe ve İngilizce", en: "Turkish and English" }, "SEO"],
+      demo: "https://drshems.com",
+      domain: "drshems.com",
+      folder: "drshems",
+      scenes: [
+        {
+          id: "ana",
+          label: { tr: "Ana sayfa", en: "Home" },
+          note: {
+            tr: "İlk ekranda kim olduğu, ne yaptığı ve randevu düğmesi var.",
+            en: "The first screen says who, what and how to book.",
+          },
+        },
+        {
+          id: "hizmet",
+          label: { tr: "Hizmetler", en: "Services" },
+          note: {
+            tr: "Her tedavinin kendi sayfası var, Google'da ayrı ayrı bulunabiliyor.",
+            en: "Every treatment has its own page that search engines can find.",
+          },
+        },
+        {
+          id: "randevu",
+          label: { tr: "Randevu", en: "Booking" },
+          note: {
+            tr: "Hasta hizmeti, günü ve saati seçip dört adımda randevu istiyor.",
+            en: "Patients pick a service, day and time in four steps.",
+          },
+        },
+        {
+          id: "koyu",
+          label: { tr: "Koyu tema", en: "Dark theme" },
+          note: {
+            tr: "Tek dokunuşla koyu görünüme geçiyor.",
+            en: "One tap switches the whole site to a dark look.",
+          },
+        },
+        {
+          id: "en",
+          label: { tr: "İngilizce", en: "English" },
+          note: {
+            tr: "Yurt dışından gelen hastalar için İngilizce sürüm.",
+            en: "A full English version for patients from abroad.",
+          },
+        },
+      ],
+    },
+    {
       name: {
         tr: "Pekiştirmeli Öğrenme ile Robot Kolu Kontrolü",
         en: "Robot Arm Control with Reinforcement Learning",

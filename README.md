@@ -226,3 +226,11 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 ## Atölye bölümü
 
 `js/lab.js` + `css/lab.css`: girişin altındaki etkileşimli sahne (üstte yönlendirme cümlesi, ad alanı ve tek “Sitemi kur” düğmesi; robot kol, web sitesi, kod). İlk görüldüğünde örnek adla (`TEXT.demo`, pencerede “Örnek” etiketiyle) bir kez kendisi kurar; boş adla kurulum başlamaz. İlerleme adımları ve “Projeni anlat” yalnız ziyaretçinin kendi kurulumunda çıkar. Yazılan ad gönderilmez ve saklanmaz (form sunucuya gitmez, yalnız e-posta bağlantısının gövdesine eklenir). Metinleri `js/lab.js` başındaki `TEXT` içinde.
+
+## Vitrinli referans (drshems.com)
+
+`js/data.js` içindeki bir projede `scenes` varsa iş, tarayıcı + telefon
+ekranıyla gösterilir ve düğmelerle gezilir (`js/main.js` > `showcase`).
+Görseller canlı siteden alınmış ekran görüntüleridir:
+`assets/img/vaka/drshems-<sahne>-d.webp` (1200x750) ve `-m.webp` (390x844).
+O site değişirse görüntüleri yenile.

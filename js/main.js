@@ -195,12 +195,110 @@
       .join("");
   }
 
+  /* --- Vitrinli referans: tarayıcı + telefon, düğmeyle sahne değişir --- */
+  var scene = 0; // dil değişince seçili sahne korunur
+  var tourTimer = 0;
+
+  function showcase(project) {
+    var name = t(project.name);
+    function shots(kind, w, h) {
+      return project.scenes
+        .map(function (s, i) {
+          return (
+            '<img class="vaka__shot' + (i === scene ? " is-on" : "") + '" src="assets/img/vaka/' +
+            esc(project.folder + "-" + s.id + "-" + kind) + '.webp" alt="" width="' + w + '" height="' + h +
+            '" loading="lazy" decoding="async">'
+          );
+        })
+        .join("");
+    }
+    return (
+      '<article class="work vaka">' +
+      '<h3 class="work__name">' + esc(name) + "</h3>" +
+      '<p class="vaka__desc">' + esc(t(project.description)) + "</p>" +
+      '<p class="vaka__hint" id="vaka-hint">' + esc(rt("showcaseHint")) + "</p>" +
+      '<div class="vaka__tabs" role="group" aria-labelledby="vaka-hint">' +
+      project.scenes
+        .map(function (s, i) {
+          return (
+            '<button type="button" class="vaka__tab" data-scene="' + i + '" aria-pressed="' + (i === scene) + '">' +
+            esc(t(s.label)) + "</button>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      '<div class="vaka__stage" aria-hidden="true">' +
+      '<div class="vaka__browser"><div class="vaka__bar"><i></i><i></i><i></i><span>' + esc(project.domain) + "</span></div>" +
+      '<div class="vaka__screen">' + shots("d", 1200, 750) + "</div></div>" +
+      '<div class="vaka__phone"><div class="vaka__screen">' + shots("m", 390, 844) + "</div></div>" +
+      "</div>" +
+      '<div class="vaka__foot"><div><p class="vaka__note" aria-live="polite">' + esc(t(project.scenes[scene].note)) + "</p>" +
+      tagLine(project.tags) + "</div>" +
+      '<a class="btn" href="' + esc(safeUrl(project.demo)) + '" target="_blank" rel="noopener">' + esc(rt("visitSite")) + "</a></div>" +
+      "</article>"
+    );
+  }
+
+  function showScene(i) {
+    var card = $(".vaka");
+    var project = DATA.projects.filter(function (p) { return p.scenes; })[0];
+    if (!card || !project) return;
+    scene = i;
+    $$(".vaka__tab", card).forEach(function (b, n) {
+      b.setAttribute("aria-pressed", n === i ? "true" : "false");
+    });
+    $$(".vaka__screen", card).forEach(function (screen) {
+      $$(".vaka__shot", screen).forEach(function (img, n) {
+        img.classList.toggle("is-on", n === i);
+      });
+    });
+    $(".vaka__note", card).textContent = t(project.scenes[i].note);
+  }
+
+  function initShowcase() {
+    var list = $("#work-list");
+    var stage = $(".vaka__stage");
+    if (!list || !stage) return;
+
+    list.addEventListener("click", function (e) {
+      var tab = e.target.closest(".vaka__tab");
+      if (!tab) return;
+      stopTour();
+      showScene(Number(tab.dataset.scene));
+    });
+
+    // İlk görüldüğünde sahneleri bir kez gezer, sonra durur
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(
+      function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        if (touchedTour) return;
+        tourTimer = setInterval(function () {
+          var count = $$(".vaka__tab").length;
+          showScene((scene + 1) % count);
+          if (scene === 0) stopTour();
+        }, 2600);
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(stage);
+  }
+
+  var touchedTour = false;
+  function stopTour() {
+    touchedTour = true;
+    clearInterval(tourTimer);
+  }
+
   function renderWork() {
     var list = $("#work-list");
     if (!list) return;
 
     list.innerHTML = DATA.projects
       .map(function (project) {
+        if (project.scenes) return showcase(project);
         var name = t(project.name);
         var repoUrl = safeUrl(project.repo);
         var demoUrl = safeUrl(project.demo);
@@ -358,6 +456,7 @@
     initTheme();
     initNav();
     setLanguage(lang);
+    initShowcase();
 
     var langBtn = $("#lang-toggle");
     if (langBtn) {

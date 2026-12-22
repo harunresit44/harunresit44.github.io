@@ -483,6 +483,204 @@ a {
   margin-top: 12px;
 }
 
+/* Vitrinli referans: tarayıcı penceresi, önünde telefon */
+.work.vaka {
+  display: block;
+}
+
+.vaka .work__name {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+}
+
+.vaka__desc {
+  max-width: 38em;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.vaka__hint {
+  margin-top: 24px;
+  font-weight: 600;
+}
+
+.vaka__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vaka__tab {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--muted);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.vaka__tab:hover {
+  border-color: var(--accent);
+}
+
+.vaka__tab[aria-pressed="true"] {
+  border-color: var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.vaka__stage {
+  position: relative;
+  margin-top: 24px;
+  padding: 0 7% 5% 0;
+}
+
+.vaka__browser {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ece6dc;
+  box-shadow: 0 30px 60px -34px rgba(28, 24, 21, 0.55);
+}
+
+.vaka__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+}
+
+.vaka__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.vaka__bar i:nth-child(2) {
+  background: #febc2e;
+}
+
+.vaka__bar i:nth-child(3) {
+  background: #28c840;
+}
+
+.vaka__bar span {
+  margin: 0 auto;
+  padding: 2px 40px;
+  border-radius: 11px;
+  background: #fffdf9;
+  color: #5d554c;
+  font-size: 0.8rem;
+}
+
+.vaka__screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #f8f3ee;
+}
+
+.vaka__phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 21%;
+  overflow: hidden;
+  border: clamp(4px, 0.7vw, 8px) solid #1c1815;
+  border-radius: clamp(16px, 2.6vw, 32px);
+  box-shadow: 0 0 0 1px #6a5f54, 0 26px 44px -20px rgba(28, 24, 21, 0.7);
+}
+
+.vaka__phone .vaka__screen {
+  aspect-ratio: 390 / 844;
+}
+
+.vaka__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.vaka__shot.is-on {
+  opacity: 1;
+}
+
+.vaka__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: 24px;
+}
+
+.vaka__note {
+  min-height: 1.6em;
+}
+
+.vaka__foot .tags {
+  margin-top: 4px;
+}
+
+/* Geniş ekranda düğmeler solda, ekranlar sağda: basınca değişim tek bakışta görünsün */
+@media (min-width: 961px) {
+  .work.vaka {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    gap: 0 48px;
+  }
+  .vaka > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .vaka .work__name {
+    font-size: 1.6rem;
+  }
+  .vaka .vaka__stage {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    margin-top: 0;
+  }
+  .vaka__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .vaka__note {
+    min-height: 4.8em; /* üç satır: sahne değişince kart zıplamasın */
+  }
+}
+
+@media (max-width: 760px) {
+  .vaka__stage {
+    padding: 0 0 24%;
+  }
+  .vaka__bar {
+    height: 28px;
+  }
+  .vaka__phone {
+    width: 34%;
+  }
+  .vaka__tab {
+    padding: 0 14px;
+  }
+  .vaka__note {
+    min-height: 3.2em; /* iki satır: sahne değişince sayfa zıplamasın */
+  }
+}
+
 /* ---------- 8. Hakkımda / İletişim ---------- */
 .about {
   max-width: 40em;
