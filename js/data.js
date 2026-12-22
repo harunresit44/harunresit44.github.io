@@ -119,6 +119,7 @@ const DATA = {
       demo: "https://drshems.com",
       domain: "drshems.com",
       folder: "drshems",
+      shots: 2, // görüntüleri yenileyince bir artır (tarayıcı eskisini saklamasın)
       scenes: [
         {
           id: "ana",

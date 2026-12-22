@@ -206,7 +206,7 @@
         .map(function (s, i) {
           return (
             '<img class="vaka__shot' + (i === scene ? " is-on" : "") + '" src="assets/img/vaka/' +
-            esc(project.folder + "-" + s.id + "-" + kind) + '.webp" alt="" width="' + w + '" height="' + h +
+            esc(project.folder + "-" + s.id + "-" + kind) + ".webp?v=" + esc(project.shots || 1) + '" alt="" width="' + w + '" height="' + h +
             '" loading="lazy" decoding="async">'
           );
         })

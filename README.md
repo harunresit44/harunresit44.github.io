@@ -233,7 +233,7 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 ekranıyla gösterilir ve düğmelerle gezilir (`js/main.js` > `showcase`).
 Görseller canlı siteden alınmış ekran görüntüleridir:
 `assets/img/vaka/drshems-<sahne>-d.webp` (1200x750) ve `-m.webp` (390x844).
-O site değişirse görüntüleri yenile.
+O site değişirse görüntüleri yenile ve `shots` sayısını bir artır.
 
 ## Eski GitHub adresi
 
