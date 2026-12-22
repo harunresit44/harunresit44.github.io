@@ -162,6 +162,15 @@
       .join("");
   }
 
+  /* Temsili fotoğraf (assets/img/foto). Süs olduğu için alt metni boş */
+  function photo(cls, name, w, h) {
+    if (!name) return "";
+    return (
+      '<img class="' + cls + '" src="assets/img/foto/' + esc(name) + '.webp" alt="" width="' + w +
+      '" height="' + h + '" loading="lazy" decoding="async">'
+    );
+  }
+
   function renderServices() {
     var grid = $("#services-grid");
     if (!grid) return;
@@ -172,6 +181,7 @@
           '<article class="service" data-obj="' +
           esc(service.obj || "esp") +
           '">' +
+          photo("service__photo", service.image, 960, 540) +
           '<h3 class="service__title">' +
           esc(t(service.title)) +
           "</h3>" +
@@ -216,6 +226,7 @@
           '<h3 class="work__name">' +
           esc(name) +
           "</h3>" +
+          photo("work__photo", project.image, 720, 450) +
           '<div class="work__body">' +
           "<p>" +
           esc(t(project.description)) +

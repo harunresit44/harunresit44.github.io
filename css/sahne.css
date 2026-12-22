@@ -585,3 +585,18 @@ main,
 .sahne.is-still .sahne__halo {
   animation: none;
 }
+
+/* Fotoğraflı bölümlerde soluk kart leke gibi duruyordu: telefonda girişten sonra,
+   masaüstünde Çalışmalar'da tamamen gizli. */
+.sahne[data-p="work"] .sahne__rig {
+  --op: 0;
+}
+
+@media (max-width: 760px) {
+  .sahne[data-p="svc"] .sahne__rig,
+  .sahne[data-p="work"] .sahne__rig,
+  .sahne[data-p="about"] .sahne__rig,
+  .sahne[data-p="rest"] .sahne__rig {
+    --op: 0;
+  }
+}

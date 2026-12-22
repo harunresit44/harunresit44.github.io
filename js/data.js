@@ -41,12 +41,12 @@ const DATA = {
      İlk paragraf büyük punto ile çıkar, o yüzden tek cümle tut. */
   about: {
     tr: [
-      "Sade çalışan, hızlı açılan ve bakımı kolay yazılımlar yapıyorum.",
+      "Hızlı, güvenilir ve bakımı kolay yazılımlar geliştiriyorum.",
       "Bilgisayar mühendisiyim; Konya Gıda ve Tarım Üniversitesi'nden mezun oldum. AXA Sigorta'da fullstack geliştirici olarak C#, ASP.NET ve JavaScript ile çalıştım. Bugün yapay zekâ alanında yüksek lisans yapıyor, Doğa Koleji'nde robotik kodlama ve satranç dersleri veriyorum.",
       "Arduino ve devre kurulumundaki pratiğim, yazılımı donanımla birleştirmeme olanak veriyor.",
     ],
     en: [
-      "I build software that runs simply, opens fast and is easy to maintain.",
+      "I build software that is fast, reliable and easy to maintain.",
       "I'm a computer engineer and a graduate of Konya Food and Agriculture University. At AXA Insurance I worked as a fullstack developer with C#, ASP.NET and JavaScript. Today I'm doing a master's degree in artificial intelligence and teaching robotics coding and chess at Doğa College.",
       "My hands-on practice with Arduino and circuit building lets me connect software to hardware.",
     ],
@@ -63,10 +63,11 @@ const DATA = {
         en: "Website Design & Development",
       },
       description: {
-        tr: "İşletmeler, esnaf ve bireyler için hızlı açılan, telefonda düzgün görünen ve arama motorlarına hazır web siteleri. Tanıtım sitesi, kurumsal site, kişisel portfolyo ve ürün katalogları.",
+        tr: "İşletmeler, esnaf ve bireyler için hızlı açılan, her ekrana uyum sağlayan ve arama motorlarına hazır web siteleri. Tanıtım sitesi, kurumsal site, kişisel portfolyo ve ürün katalogları.",
         en: "Fast, mobile-friendly and search-ready websites for businesses and individuals: landing pages, corporate sites, personal portfolios and product catalogues.",
       },
       tags: ["HTML", "CSS", "JavaScript", "ASP.NET MVC", "SEO"],
+      image: "web",
       obj: "esp", // arka plandaki kart: "esp" (ESP32) ya da "ard" (Arduino), js/sahne.js
     },
     {
@@ -79,6 +80,7 @@ const DATA = {
         en: "App development for iOS and Android, including API integration, database work and turning an existing website into a mobile app.",
       },
       tags: ["Swift", "Kotlin", "Flutter", "REST API"],
+      image: "mobil",
       obj: "esp",
     },
     {
@@ -91,6 +93,7 @@ const DATA = {
         en: "Sensor-based measurement and control systems, circuit building and prototyping. Also robotics coding lessons for students with Scratch and Arduino.",
       },
       tags: ["Arduino", "C++", { tr: "Sensörler", en: "Sensors" }, "Scratch"],
+      image: "arduino",
       obj: "ard",
     },
   ],
@@ -115,6 +118,7 @@ const DATA = {
         { tr: "Pekiştirmeli Öğrenme", en: "Reinforcement Learning" },
         "Gym",
       ],
+      image: "robot-kol",
       repo: "https://github.com/harunresit44/robotic_arm_final",
     },
     {
@@ -127,6 +131,7 @@ const DATA = {
         en: "An API built with .NET around a room, participant and round structure, with real-time communication over SignalR, Entity Framework Core for the database and a separate service layer.",
       },
       tags: ["C#", ".NET", "Minimal API", "SignalR", "EF Core"],
+      image: "sunucu",
       repo: "https://github.com/harunresit44/AgilionBackend",
     },
     {
@@ -139,6 +144,7 @@ const DATA = {
         en: "An end-to-end library automation system built with ASP.NET and C#, covering record management from database design through to the interface.",
       },
       tags: ["C#", "ASP.NET", ".NET", "MySQL"],
+      image: "kutuphane",
       repo: "https://github.com/harunresit44/Library_Management_Otomation",
     },
   ],

@@ -1,14 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HK">
-  <!-- Sade: koyu zemin, açık baş harfler -->
-  <rect width="64" height="64" rx="12" fill="#15120f" />
-  <text
-    x="32"
-    y="42"
-    text-anchor="middle"
-    font-family="Inter, Arial, Helvetica, sans-serif"
-    font-size="28"
-    font-weight="600"
-    letter-spacing="-1"
-    fill="#ece5d9"
-  >HK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Logo: devre yollarından "HK" (ortak dikey çizgi), uçlarda lehim noktaları -->
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9" fill="#1c1815" stroke="#b87333" stroke-width="1.5"/>
+  <path d="M9 10V30M9 20H20M20 10V30M20 20L30 10M20 20L30 30" fill="none" stroke="#f6f3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f0a23c"><circle cx="9" cy="10" r="2.6"/><circle cx="9" cy="30" r="2.6"/><circle cx="30" cy="10" r="2.6"/><circle cx="30" cy="30" r="2.6"/></g>
 </svg>

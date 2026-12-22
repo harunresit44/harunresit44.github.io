@@ -25,9 +25,9 @@ const I18N = {
     "nav.about": "About",
     "nav.contact": "Contact",
 
-    "hero.title": "Websites and mobile apps, simple and done properly.",
+    "hero.title": "Websites, mobile apps and connected hardware.",
     "hero.lead":
-      "From Malatya, for businesses and individuals. I also build Arduino-based embedded systems.",
+      "From Malatya, for businesses and individuals. From design to launch, from code to circuit board.",
     "btn.brief": "Tell me about your project",
     "btn.whatsapp": "Message on WhatsApp",
 

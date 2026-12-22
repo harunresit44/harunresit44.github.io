@@ -401,6 +401,42 @@ a {
   gap: clamp(36px, 5vw, 72px);
 }
 
+.service__photo,
+.work__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--line);
+}
+
+.service__photo {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+}
+
+.brand__logo {
+  display: block;
+}
+
+.work__photo {
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 761px) {
+  .work {
+    grid-template-rows: auto 1fr;
+  }
+  .work__name,
+  .work__photo {
+    grid-column: 1;
+  }
+  .work__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
 .service__title {
   margin-bottom: 16px;
   font-size: clamp(1.3rem, 2.1vw, 1.6rem);

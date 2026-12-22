@@ -218,3 +218,7 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 ## Devre yolu
 
 `js/iz.js` + `css/iz.css`: girişteki karttan İletişim'e inen, kaydırdıkça çizilen bakır yol. Konumlar sayfadaki öğelerden hesaplanır. Kapatmak için `index.html` içindeki iki `iz` satırını sil. Dosyaları değiştirince `?v=` sayısını artır.
+
+## Fotoğraflar ve logo
+
+`assets/img/foto/` içindekiler temsili stok fotoğraflardır ([Unsplash lisansı](https://unsplash.com/license): ticari kullanım serbest, atıf zorunlu değil). Hangi hizmete/projeye hangisinin gittiği `js/data.js` içindeki `image` alanında. Logo: `assets/favicon.svg`.
