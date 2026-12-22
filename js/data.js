@@ -42,12 +42,12 @@ const DATA = {
   about: {
     tr: [
       "Hızlı, güvenilir ve bakımı kolay yazılımlar geliştiriyorum.",
-      "Bilgisayar mühendisiyim; Konya Gıda ve Tarım Üniversitesi'nden mezun oldum. AXA Sigorta'da fullstack geliştirici olarak C#, ASP.NET ve JavaScript ile çalıştım. Bugün yapay zekâ alanında yüksek lisans yapıyor, Doğa Koleji'nde robotik kodlama ve satranç dersleri veriyorum.",
+      "Bilgisayar mühendisiyim; Konya Gıda ve Tarım Üniversitesi'nden mezun oldum. AXA Sigorta'da fullstack geliştirici olarak C#, ASP.NET ve JavaScript ile çalıştım. Doğa Koleji'nde robotik kodlama ve satranç dersleri verdim. Şu anda yapay zekâ alanında yüksek lisans yapıyor, web projelerim ve Deneyap'taki projelerim üzerinde çalışıyorum.",
       "Arduino ve devre kurulumundaki pratiğim, yazılımı donanımla birleştirmeme olanak veriyor.",
     ],
     en: [
       "I build software that is fast, reliable and easy to maintain.",
-      "I'm a computer engineer and a graduate of Konya Food and Agriculture University. At AXA Insurance I worked as a fullstack developer with C#, ASP.NET and JavaScript. Today I'm doing a master's degree in artificial intelligence and teaching robotics coding and chess at Doğa College.",
+      "I'm a computer engineer and a graduate of Konya Food and Agriculture University. At AXA Insurance I worked as a fullstack developer with C#, ASP.NET and JavaScript. I also taught robotics coding and chess at Doğa College. Today I'm doing a master's degree in artificial intelligence and working on my web projects and my projects at Deneyap.",
       "My hands-on practice with Arduino and circuit building lets me connect software to hardware.",
     ],
   },
@@ -112,8 +112,8 @@ const DATA = {
         en: "Prof. Dr. Şemsettin Karaca, Dermatology",
       },
       description: {
-        tr: "İzmir Alsancak'taki dermatoloji muayenehanesi için geliştirdiğim site. Hasta hizmetleri inceliyor, yazıları okuyor ve randevusunu telefonundan istiyor.",
-        en: "The website I built for a dermatology practice in Alsancak, İzmir. Patients explore the services, read articles and request an appointment from their phone.",
+        tr: "İzmir'deki dermatoloji muayenehanesi için geliştirdiğim site.",
+        en: "The website I built for a dermatology practice in İzmir.",
       },
       tags: ["Next.js", { tr: "Türkçe ve İngilizce", en: "Turkish and English" }, "SEO"],
       demo: "https://drshems.com",
@@ -124,42 +124,22 @@ const DATA = {
         {
           id: "ana",
           label: { tr: "Ana sayfa", en: "Home" },
-          note: {
-            tr: "İlk ekranda kim olduğu, ne yaptığı ve randevu düğmesi var.",
-            en: "The first screen says who, what and how to book.",
-          },
         },
         {
           id: "hizmet",
           label: { tr: "Hizmetler", en: "Services" },
-          note: {
-            tr: "Her tedavinin kendi sayfası var, Google'da ayrı ayrı bulunabiliyor.",
-            en: "Every treatment has its own page that search engines can find.",
-          },
         },
         {
           id: "randevu",
           label: { tr: "Randevu", en: "Booking" },
-          note: {
-            tr: "Hasta hizmeti, günü ve saati seçip dört adımda randevu istiyor.",
-            en: "Patients pick a service, day and time in four steps.",
-          },
         },
         {
           id: "koyu",
           label: { tr: "Koyu tema", en: "Dark theme" },
-          note: {
-            tr: "Tek dokunuşla koyu görünüme geçiyor.",
-            en: "One tap switches the whole site to a dark look.",
-          },
         },
         {
           id: "en",
           label: { tr: "İngilizce", en: "English" },
-          note: {
-            tr: "Yurt dışından gelen hastalar için İngilizce sürüm.",
-            en: "An English version for patients from abroad.",
-          },
         },
       ],
     },
@@ -180,32 +160,6 @@ const DATA = {
       ],
       image: "robot-kol",
       repo: "https://github.com/harunresit44/robotic_arm_final",
-    },
-    {
-      name: {
-        tr: "Agilion — Gerçek Zamanlı Backend",
-        en: "Agilion — Real-Time Backend",
-      },
-      description: {
-        tr: ".NET ile yazdığım; oda, katılımcı ve tur yapısı üzerine kurulu bir API. SignalR ile gerçek zamanlı iletişim, Entity Framework Core ile veritabanı yönetimi ve ayrı bir servis katmanı içeriyor.",
-        en: "An API built with .NET around a room, participant and round structure, with real-time communication over SignalR, Entity Framework Core for the database and a separate service layer.",
-      },
-      tags: ["C#", ".NET", "Minimal API", "SignalR", "EF Core"],
-      image: "sunucu",
-      repo: "https://github.com/harunresit44/AgilionBackend",
-    },
-    {
-      name: {
-        tr: "Kütüphane Yönetim Sistemi",
-        en: "Library Management System",
-      },
-      description: {
-        tr: "ASP.NET ve C# ile geliştirdiğim uçtan uca bir kütüphane otomasyonu: veritabanı tasarımından arayüze kadar kayıt yönetimini kapsıyor.",
-        en: "An end-to-end library automation system built with ASP.NET and C#, covering record management from database design through to the interface.",
-      },
-      tags: ["C#", "ASP.NET", ".NET", "MySQL"],
-      image: "kutuphane",
-      repo: "https://github.com/harunresit44/Library_Management_Otomation",
     },
   ],
 };

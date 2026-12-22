@@ -232,8 +232,8 @@
       '<div class="vaka__screen">' + shots("d", 1200, 750) + "</div></div>" +
       '<div class="vaka__phone"><div class="vaka__screen">' + shots("m", 390, 844) + "</div></div>" +
       "</div>" +
-      '<div class="vaka__foot"><div><p class="vaka__note" aria-live="polite">' + esc(t(project.scenes[scene].note)) + "</p>" +
-      tagLine(project.tags) + "</div>" +
+      '<div class="vaka__foot">' +
+      tagLine(project.tags) +
       '<a class="btn" href="' + esc(safeUrl(project.demo)) + '" target="_blank" rel="noopener">' + esc(rt("visitSite")) + "</a></div>" +
       "</article>"
     );
@@ -252,7 +252,6 @@
         img.classList.toggle("is-on", n === i);
       });
     });
-    $(".vaka__note", card).textContent = t(project.scenes[i].note);
   }
 
   function initShowcase() {

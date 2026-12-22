@@ -380,13 +380,6 @@ a {
   letter-spacing: 0;
 }
 
-.section__note {
-  margin-top: calc(-1 * clamp(16px, 3vw, 40px));
-  margin-bottom: clamp(24px, 4vw, 40px);
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
 .tags {
   margin-top: 18px;
   color: var(--muted);
@@ -624,10 +617,6 @@ a {
   margin-top: 24px;
 }
 
-.vaka__note {
-  min-height: 1.6em;
-}
-
 .vaka__foot .tags {
   margin-top: 4px;
 }
@@ -658,9 +647,6 @@ a {
     align-items: flex-start;
     justify-content: flex-start;
   }
-  .vaka__note {
-    min-height: 4.8em; /* üç satır: sahne değişince kart zıplamasın */
-  }
 }
 
 @media (max-width: 760px) {
@@ -675,9 +661,6 @@ a {
   }
   .vaka__tab {
     padding: 0 14px;
-  }
-  .vaka__note {
-    min-height: 3.2em; /* iki satır: sahne değişince sayfa zıplamasın */
   }
 }
 

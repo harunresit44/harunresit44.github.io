@@ -34,7 +34,6 @@ const I18N = {
     "services.title": "Services",
 
     "work.title": "Work",
-    "work.note": "A live website, and projects with public code on GitHub.",
 
     "about.title": "About",
 
@@ -52,7 +51,7 @@ const I18N = {
       viewCode: "Kodu GitHub'da gör",
       viewDemo: "Canlı demo",
       visitSite: "Siteyi ziyaret et",
-      showcaseHint: "Bir düğmeye basın, siteyi buradan gezin:",
+      showcaseHint: "Siteyi keşfet",
       whatsappText: "Merhaba Harun Bey, sitenizden yazıyorum.",
       langToggleLabel: "EN",
       langToggleTitle: "Siteyi İngilizce görüntüle",
@@ -66,7 +65,7 @@ const I18N = {
       viewCode: "View code on GitHub",
       viewDemo: "Live demo",
       visitSite: "Visit the site",
-      showcaseHint: "Press a button to look around the site:",
+      showcaseHint: "Explore the site",
       whatsappText: "Hello Harun, I am writing from your website.",
       langToggleLabel: "TR",
       langToggleTitle: "View this page in Turkish",
