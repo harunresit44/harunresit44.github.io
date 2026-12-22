@@ -234,3 +234,9 @@ ekranıyla gösterilir ve düğmelerle gezilir (`js/main.js` > `showcase`).
 Görseller canlı siteden alınmış ekran görüntüleridir:
 `assets/img/vaka/drshems-<sahne>-d.webp` (1200x750) ve `-m.webp` (390x844).
 O site değişirse görüntüleri yenile.
+
+## Eski GitHub adresi
+
+`CNAME` dosyası harunresit44.github.io adresini harunresitkaraca.com.tr'ye
+yönlendirir (Google eski adresi göstermesin diye). Silme: silinirse site iki
+adreste birden açılır.
