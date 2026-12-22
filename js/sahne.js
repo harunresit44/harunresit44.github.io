@@ -41,6 +41,35 @@
   scene.setAttribute("aria-hidden", "true");
   if (still) scene.classList.add("is-still");
   var stage = el("div", "sahne__stage", scene);
+  /* Telefonda giriş ekranının zemini: renk, ışık ve karttan çıkan yollar (CSS: .sahne__sky) */
+  var sky = el("div", "sahne__sky", stage);
+  el("i", "sahne__glow sahne__glow--1", sky);
+  el("i", "sahne__glow sahne__glow--2", sky);
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 80");
+    // Kartın arkasından (orta: 50,34) kenarlara giden, 45 derece kırımlı yollar
+    [
+      "M34 30H22L12 20H-4",
+      "M32 40H20L14 46V50L10 54H-4",
+      "M40 22V14L32 6V-4",
+      "M66 28H78L86 20V8L92 2H104",
+      "M68 40H80L90 50H104",
+      "M68 46H74L82 54H104",
+      "M32 24H24L16 16V6L10 0V-4",
+    ].forEach(function (d, i) {
+      ["sahne__tel", "sahne__akim"].forEach(function (cls) {
+        var p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("class", cls);
+        p.setAttribute("pathLength", "100");
+        p.style.animationDelay = (-i * 0.55).toFixed(2) + "s";
+        svg.appendChild(p);
+      });
+    });
+    sky.appendChild(svg);
+  })();
   var blobs = [];
   for (var i = 1; i <= 5; i++) blobs.push(el("i", "sahne__blob sahne__blob--" + i, stage));
   var rig = el("div", "sahne__rig", stage);
@@ -77,7 +106,7 @@
   var hvActive = false;
 
   function canVideo() {
-    if (still || lite.matches) return false;
+    if (still) return false;
     var v = document.createElement("video");
     return !!(v.canPlayType && v.canPlayType('video/mp4; codecs="avc1.64001E"'));
   }
@@ -124,7 +153,7 @@
 
   function syncVideo() {
     if (!hv || !hvReady) return;
-    var want = phase === "hero" && key === "esp" && !still && !lite.matches && !document.hidden;
+    var want = phase === "hero" && key === "esp" && !still && !document.hidden;
     if (want && !hvActive) {
       if (hv.duration) hv.currentTime = ((SETS.esp.cur % N) / N) * hv.duration;
       var pr = hv.play();
@@ -382,7 +411,10 @@
     setPhase(p);
 
     // Girişte kart sayfayla birlikte kayar: altından çıkan devre yolu (js/iz.js) kartın üstüne binmesin
-    rig.style.translate = p === "hero" && !lite.matches ? "0 " + -window.pageYOffset + "px" : "";
+    var up = p === "hero" ? "0 " + -window.pageYOffset + "px" : "";
+    rig.style.translate = up;
+    sky.style.translate = up;
+    if (p === "hero") sky.style.height = secs[0].getBoundingClientRect().bottom + window.pageYOffset + "px";
 
     // Hizmetlere geçerken giriş metni hâlâ görünüyorsa obje soluk kalır (yazının arkasında parlamasın)
     scene.classList.toggle("is-soft", p === "svc" && !lite.matches && r1.top > vh * 0.3);
@@ -446,7 +478,7 @@
 
   /* ---- Kare animasyonu: giriş kendi döner, Arduino kaydırmayı yumuşakça izler ---- */
   function heroSpinning() {
-    return key === "esp" && phase === "hero" && !still && !document.hidden && !hvActive;
+    return key === "esp" && phase === "hero" && !still && !lite.matches && !document.hidden && !hvActive;
   }
 
   function tick(t) {

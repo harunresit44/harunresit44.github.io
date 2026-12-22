@@ -435,6 +435,146 @@ main,
   }
 }
 
+/* --- Telefon girişi: kart en üstte ve tam renkli, altında başlık --- */
+.sahne__sky {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* Kart için yer. Sınıfa bağlı değil: yükleme sonrası düzen kaymasın */
+  .hero {
+    padding-top: calc(min(86vw, 52vh) * 0.7);
+  }
+
+  .sahne__rig {
+    transition: opacity 0.8s ease, top 0.8s ease, translate 0.8s ease;
+  }
+
+  .sahne[data-p="hero"] .sahne__rig {
+    --op: 1;
+    top: calc(72px + var(--S) * 0.35);
+    transition: opacity 0.8s ease, translate 0.08s linear;
+  }
+
+  .sahne[data-p="hero"]:not(.is-still) .sahne__obj {
+    animation: sahneYuz 5s ease-in-out infinite;
+  }
+
+  .sahne__sky {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    background: linear-gradient(180deg, var(--bg) 70px, #cde5da 180px, #d9ebe0 55%, var(--bg) 96%);
+  }
+
+  .sahne[data-p="hero"] .sahne__sky {
+    opacity: 1;
+  }
+
+  :root[data-theme="dark"] .sahne__sky {
+    background: linear-gradient(180deg, var(--bg) 70px, #12302a 180px, #122823 55%, var(--bg) 96%);
+  }
+
+  .sahne__sky svg {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sahne__tel {
+    stroke: rgba(176, 110, 52, 0.42);
+    stroke-width: 0.55;
+  }
+
+  .sahne__akim {
+    stroke: #e8901f;
+    stroke-width: 1.1;
+    stroke-dasharray: 9 91;
+    animation: sahneAkim 3.2s linear infinite;
+  }
+
+  /* Kartın arkasında beyaza yakın ışık ve yavaş gezen iki renk */
+  .sahne__sky::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(72px + min(86vw, 52vh) * 0.37);
+    width: 120vw;
+    height: 90vw;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse closest-side, rgba(255, 253, 247, 0.95) 30%, transparent);
+  }
+
+  :root[data-theme="dark"] .sahne__sky::before {
+    display: none;
+  }
+
+  /* Koyu tema: ışık basık bir elips, başlığın arkasına taşmasın */
+  :root[data-theme="dark"] .sahne__plate {
+    inset: -25%;
+    background: radial-gradient(ellipse 42% 29% at center, #e4dac7 0%, #d9ccb3 58%, #8f7d5f 78%, var(--bg) 100%);
+  }
+
+  .sahne__glow {
+    position: absolute;
+    width: 80vw;
+    height: 80vw;
+    border-radius: 50%;
+    animation: sahneGez 11s ease-in-out infinite alternate;
+  }
+
+  .sahne__glow--1 {
+    left: -30vw;
+    top: 40px;
+    background: radial-gradient(circle, rgba(46, 160, 135, 0.34), transparent 68%);
+  }
+
+  .sahne__glow--2 {
+    right: -34vw;
+    top: 38vw;
+    background: radial-gradient(circle, rgba(232, 150, 60, 0.3), transparent 68%);
+    animation-delay: -5s;
+  }
+
+  .sahne.is-still .sahne__akim {
+    display: none;
+  }
+
+  .sahne.is-still .sahne__glow {
+    animation: none;
+  }
+}
+
+@keyframes sahneAkim {
+  from {
+    stroke-dashoffset: 9;
+  }
+  to {
+    stroke-dashoffset: -91;
+  }
+}
+
+@keyframes sahneGez {
+  to {
+    transform: translate(14vw, 9vw) scale(1.15);
+  }
+}
+
+@keyframes sahneYuz {
+  50% {
+    translate: 0 -9px;
+  }
+}
+
 /* --- Hareketi azalt: kart sabit, hiçbir şey kendiliğinden oynamaz --- */
 .sahne.is-still .sahne__rig,
 .sahne.is-still .sahne__stage,
