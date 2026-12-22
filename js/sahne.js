@@ -17,6 +17,7 @@
   "use strict";
 
   var secs = document.querySelectorAll("main > section");
+  var lab = null; // js/lab.js bölümü (bu dosyadan önce eklenir)
   if (secs.length < 5) return; // faz hesabı: giriş, hizmetler, çalışmalar, hakkımda, iletişim
 
   var script = document.currentScript;
@@ -407,6 +408,8 @@
         ? "work"
         : r1.top < vh * (lite.matches ? 0.45 : 0.75)
         ? "svc"
+        : (lab = lab || document.getElementById("lab")) && lab.getBoundingClientRect().top < vh * 0.6
+        ? "lab"
         : "hero";
     setPhase(p);
 

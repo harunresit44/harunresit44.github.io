@@ -586,6 +586,12 @@ main,
   animation: none;
 }
 
+/* Atölye bölümünde (js/lab.js) kart sahneden çekilir */
+.sahne[data-p="lab"] .sahne__rig {
+  --op: 0;
+  --dx: 0vw;
+}
+
 /* Fotoğraflı bölümlerde soluk kart leke gibi duruyordu: telefonda girişten sonra,
    masaüstünde Çalışmalar'da tamamen gizli. */
 .sahne[data-p="work"] .sahne__rig {

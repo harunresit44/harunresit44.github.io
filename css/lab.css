@@ -1,0 +1,323 @@
+/* Atölye: "Siteyi robota kurdur" (js/lab.js) */
+
+.lab__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "stage" "app" "side";
+  gap: 14px;
+  padding: 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg); /* arkadaki devre yolu karta takılıyormuş gibi görünsün */
+}
+
+.lab__intro {
+  grid-area: intro;
+}
+
+.lab__title {
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.lab__lead {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.lab__stage {
+  grid-area: stage;
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  justify-self: center;
+  overflow: visible;
+}
+
+/* --- Telefon uygulaması --- */
+.lab__app {
+  grid-area: app;
+  padding: 8px 8px 10px;
+  border: 3px solid #1c1815;
+  border-radius: 20px;
+}
+
+:root[data-theme="dark"] .lab__app {
+  border-color: #4a4036;
+}
+
+.lab__appname {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.lab__keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lab__key {
+  min-height: 46px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: 600 0.82rem var(--font);
+  cursor: pointer;
+  transition: opacity 0.25s, transform 0.1s;
+}
+
+.lab__key:active {
+  transform: scale(0.95);
+}
+
+.lab__key[aria-disabled="true"] {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.lab__key.is-next {
+  animation: labCall 1.6s ease-in-out infinite;
+}
+
+@keyframes labCall {
+  50% {
+    box-shadow: 0 0 0 4px rgba(240, 162, 60, 0.55);
+  }
+}
+
+/* --- Kod ve sonuç (yükseklikler sabit: sayfa zıplamasın) --- */
+.lab__side {
+  grid-area: side;
+  min-width: 0;
+}
+
+.lab__code {
+  height: 8.8em;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1c1815;
+  color: #f0c27a;
+  font: 0.8rem/1.4 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+.lab__status {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lab__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 52px;
+  margin-top: 6px;
+}
+
+.lab__again {
+  padding: 0;
+  border-width: 0 0 1px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab__yours {
+  display: none;
+}
+
+.lab.is-done .lab__yours {
+  display: inline-flex;
+}
+
+/* --- Çizim --- */
+.lab__win {
+  fill: #fffdf9;
+  stroke: #cfc5b6;
+  stroke-width: 1.5;
+}
+
+.lab__rule {
+  stroke: #e5ddd0;
+}
+
+.lab__dot {
+  fill: #d8cfc1;
+}
+
+.lab__url,
+.lab__sitename,
+.lab__ctatext {
+  font-family: var(--font);
+  text-anchor: middle;
+}
+
+.lab__url {
+  fill: #6a5f54;
+  font-size: 11px;
+}
+
+.lab__live {
+  fill: #d8cfc1;
+  transition: fill 0.4s;
+}
+
+.lab.is-done .lab__live {
+  fill: #2fbf71;
+}
+
+.lab__slot {
+  fill: none;
+  stroke: #d8cfc1;
+  stroke-dasharray: 5 5;
+}
+
+.lab__ink {
+  fill: #1c1815;
+}
+
+.lab__sitename {
+  fill: #f6f3ee;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lab__sky {
+  fill: #cde5da;
+}
+
+.lab__hill {
+  fill: #2e8b74;
+}
+
+.lab__sun {
+  fill: #f0a23c;
+}
+
+.lab__paper {
+  fill: #f1ece3;
+}
+
+.lab__lines {
+  stroke: #9c9082;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.lab__copper {
+  fill: #b87333;
+}
+
+.lab__ctatext {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lab__floor {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.lab__tray {
+  fill: #b87333;
+}
+
+.lab__base {
+  fill: #e8901f;
+}
+
+.lab__arm {
+  stroke: #e8901f;
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.lab__arm--fore {
+  stroke-width: 11;
+}
+
+.lab__joint {
+  fill: #2a241f;
+  stroke: #f6f3ee;
+  stroke-width: 2.5;
+}
+
+.lab__claw path {
+  fill: none;
+  stroke: #6a5f54;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 761px) {
+  .lab__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-areas: "intro stage" "app stage" "side stage";
+    grid-template-rows: auto auto 1fr;
+    gap: 22px 40px;
+    padding: 36px;
+  }
+
+  .lab__stage {
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab__key.is-next {
+    animation: none;
+  }
+}
+
+@media print {
+  .lab {
+    display: none;
+  }
+}
+
+/* Telefonda bölüm arası boşluk kısa: sahne tek ekrana sığsın */
+@media (max-width: 760px) {
+  .lab.section {
+    padding-top: 48px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Telefonda sahne, düğmeler ve kod tek ekrana sığsın */
+@media (max-width: 760px) {
+  .lab__card {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+  .lab__code {
+    height: 8.2em;
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+  .lab__status {
+    margin-top: 4px;
+    font-size: 0.82rem;
+  }
+  .lab__actions {
+    min-height: 46px;
+    margin-top: 2px;
+  }
+}

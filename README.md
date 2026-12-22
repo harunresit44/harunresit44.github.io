@@ -221,4 +221,8 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 
 ## Fotoğraflar ve logo
 
-`assets/img/foto/` içindekiler temsili stok fotoğraflardır ([Unsplash lisansı](https://unsplash.com/license): ticari kullanım serbest, atıf zorunlu değil). Hangi hizmete/projeye hangisinin gittiği `js/data.js` içindeki `image` alanında. Logo: `assets/favicon.svg`.
+`assets/img/foto/` içindekiler temsili stok fotoğraflardır ([Unsplash lisansı](https://unsplash.com/license): ticari kullanım serbest, atıf zorunlu değil). Hangi hizmete/projeye hangisinin gittiği `js/data.js` içindeki `image` alanında. Logo ve sekme simgesi: `assets/favicon.svg`.
+
+## Atölye bölümü
+
+`js/lab.js` + `css/lab.css`: girişin altındaki etkileşimli sahne (telefon düğmeleri, robot kol, web sitesi, kod). Metinleri `js/lab.js` başındaki `TEXT` içinde.
