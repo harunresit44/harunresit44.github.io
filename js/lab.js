@@ -16,7 +16,8 @@
     tr: {
       title: "Siteyi robota kurdur",
       lead: "Telefondan komut ver: kol yerleştirsin, kod yazılsın.",
-      app: "Kol Kontrol",
+      app: "İşletmenizin adını yazın",
+      mine: "İşletmem",
       online: "bağlı",
       nav: "Ana sayfa   Hizmetler   İletişim",
       about: ["Kaliteli hizmet, hızlı teslimat.", "Randevu ve sipariş için bize yazın."],
@@ -38,7 +39,8 @@
     en: {
       title: "Let the robot build the website",
       lead: "Tap a command: the arm builds, the code writes itself.",
-      app: "Arm Control",
+      app: "Type your business name",
+      mine: "My business",
       online: "online",
       nav: "Home   Services   Contact",
       about: ["Quality service, fast delivery.", "Message us to book or order."],
@@ -214,7 +216,11 @@
   h("i", "lab__island", bar);
   h("span", "lab__battery", bar);
   var appHead = h("p", "lab__appname", app);
-  var appName = h("strong", "", appHead);
+  var nameBox = h("input", "lab__name", appHead);
+  nameBox.type = "text";
+  nameBox.maxLength = 22;
+  nameBox.autocomplete = "off";
+  nameBox.enterKeyHint = "go";
   var online = h("span", "lab__online", appHead);
   var keys = h("div", "lab__keys", app);
   var ICONS = {
@@ -250,6 +256,38 @@
   again.addEventListener("click", reset);
 
   hero.parentNode.insertBefore(root, hero.nextSibling);
+
+  /* Ziyaretçinin yazdığı ad yalnız bu sayfada kullanılır: hiçbir yere gönderilmez, saklanmaz */
+  nameBox.addEventListener("input", brand);
+  nameBox.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter") return;
+    nameBox.blur();
+    add("head");
+  });
+  function brand() {
+    var x = t();
+    var name = nameBox.value.trim();
+    texts.site.textContent = name || x.site;
+    texts.site.removeAttribute("textLength");
+    if (texts.site.getComputedTextLength && texts.site.getComputedTextLength() > 146) {
+      texts.site.setAttribute("textLength", 146);
+      texts.site.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
+    var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
+    var slug = name
+      .toLocaleLowerCase("tr")
+      .replace(/[çğıöşü]/g, function (c) {
+        return map[c];
+      })
+      .replace(/[^a-z0-9]/g, "");
+    url.textContent = slug ? slug + ".com" : x.url;
+    var mail = document.getElementById("hero-mail");
+    if (mail) {
+      var href = mail.getAttribute("href");
+      if (name) href += (href.indexOf("?") > -1 ? "&" : "?") + "body=" + encodeURIComponent(x.mine + ": " + name + "\n");
+      yours.href = href;
+    }
+  }
 
   /* ---- Kol hesabı ---- */
   function solve(p) {
@@ -500,20 +538,18 @@
     var x = t();
     title.textContent = x.title;
     lead.textContent = x.lead;
-    appName.textContent = x.app;
+    nameBox.placeholder = x.app;
+    nameBox.setAttribute("aria-label", x.app);
     online.textContent = x.online;
     tab.textContent = x.file;
     texts.nav.textContent = x.nav;
     texts.line1.textContent = x.about[0];
     texts.line2.textContent = x.about[1];
     shown = 0;
-    url.textContent = x.url;
-    texts.site.textContent = x.site;
     texts.cta.textContent = x.cta;
     again.textContent = x.reset;
     yours.textContent = x.yours;
-    var mail = document.getElementById("hero-mail");
-    if (mail) yours.href = mail.getAttribute("href");
+    brand();
     refresh();
   }
 
