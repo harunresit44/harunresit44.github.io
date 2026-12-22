@@ -214,3 +214,7 @@ Site, `zombanza.com` (zombi-oyun) ile **aynı sunucuda** çalışır (Ubuntu 24.
 
 İçerik JavaScript ile basılıyor. Tarayıcıda JavaScript kapalıysa hizmet, çalışma ve
 hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine görünür).
+
+## Devre yolu
+
+`js/iz.js` + `css/iz.css`: girişteki karttan İletişim'e inen, kaydırdıkça çizilen bakır yol. Konumlar sayfadaki öğelerden hesaplanır. Kapatmak için `index.html` içindeki iki `iz` satırını sil. Dosyaları değiştirince `?v=` sayısını artır.

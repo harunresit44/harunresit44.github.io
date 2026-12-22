@@ -1,0 +1,105 @@
+/* Karttan çıkan bakır devre yolu (js/iz.js). Kapatmak için index.html'deki iki satırı sil. */
+
+.iz {
+  --bakir: #b87333;
+  --sinyal: #f0a23c;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .iz {
+  --bakir: #c9a46a;
+  --sinyal: #ffd58a;
+}
+
+.iz svg {
+  display: block;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.iz__bos {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.iz__dolu {
+  stroke: var(--bakir);
+  stroke-width: 2.5;
+}
+
+.iz__yan {
+  stroke-width: 1.5;
+}
+
+/* Yol boyunca akan sinyal */
+.iz__sinyal {
+  stroke: var(--sinyal);
+  stroke-width: 4;
+  stroke-dasharray: 36 520;
+  filter: drop-shadow(0 0 6px var(--sinyal));
+  animation: izAkis 2.6s linear infinite;
+}
+
+@keyframes izAkis {
+  from {
+    stroke-dashoffset: 556;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.iz__via circle {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+  transition: fill 0.35s, stroke 0.35s, filter 0.35s;
+}
+
+.iz__kol {
+  stroke: transparent;
+  stroke-width: 2;
+  transition: stroke 0.35s;
+}
+
+.iz__via.is-on circle {
+  fill: var(--sinyal);
+  stroke: var(--bakir);
+  filter: drop-shadow(0 0 7px var(--sinyal));
+}
+
+.iz__via.is-on .iz__kol {
+  stroke: var(--bakir);
+}
+
+.iz__via--son.is-on circle {
+  animation: izSon 1.8s ease-in-out infinite;
+}
+
+@keyframes izSon {
+  50% {
+    filter: drop-shadow(0 0 16px var(--sinyal));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iz__sinyal {
+    display: none;
+  }
+  .iz__via--son.is-on circle {
+    animation: none;
+  }
+}
+
+@media print {
+  .iz {
+    display: none;
+  }
+}
