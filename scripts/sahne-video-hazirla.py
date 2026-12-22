@@ -78,10 +78,19 @@ def timing(step, gamma, pattern):
     # Fark, yer değiştirmeyle doğrusal büyümez; 1.7 kuvveti çift adımı 2'ye getirir
     q = np.clip(np.round((step / base) ** 1.7), 0, 3)
     if pattern:
-        # Atlama hep aynı sırada: ölçüm gürültüsüne bakmadan her 4 aralığın en büyüğü 2 sayılır
+        # Her 4 aralıktan biri 2 sayılır. Sıra videonun ortasında kayabilir (ESP32'de 98. karede
+        # kayıyor), bu yüzden her aralık için çevresindeki 17 aralığa bakılarak bulunur.
         r = step / base
-        big = int(np.argmax([np.median(r[k::4]) for k in range(4)]))
-        q = np.where(np.arange(n) % 4 == big, 2.0, 1.0)
+        q = np.ones(n)
+        for i in range(n):
+            c = min(max(i, 8), n - 9)
+            near = np.arange(c - 8, c + 9)
+            big = max(range(4), key=lambda k: np.median(r[near[near % 4 == k]]))
+            if i % 4 == big:
+                q[i] = 2.0
+        # Yavaş kalkış/duruş: nesne az döndüyse o aralık da kısa sürer, turun başında duraksama olmaz
+        slow = r ** 1.7 < 0.6
+        q[slow] = r[slow] ** 1.7
         q[step < 0.12 * np.median(step)] = 0  # sondaki donuk kareler
     ker = np.hanning(15); ker /= ker.sum()
     base = np.convolve(np.concatenate([base[-7:], base, base[:7]]), ker, "valid")
@@ -198,7 +207,8 @@ def main():
     m = int(round(dur * a.fps))
     s = np.abs(np.diff(np.concatenate([S[:end], S[:1]]), axis=0)).mean((1, 2))
     dt, q = timing(s, a.hiz, not a.duzensiz)
-    print(f"  adımlar: {int((q == 0).sum())} tekrar, {int((q == 1).sum())} normal, {int((q > 1).sum())} atlamalı")
+    print("  çift adımlar:", " ".join(str(i) for i in np.nonzero(q > 1)[0]))
+    print(f"  adımlar: {int((q == 0).sum())} tekrar, {int(((q > 0) & (q <= 1)).sum())} normal, {int((q > 1).sum())} atlamalı")
     # Tekrar eden kareler atılır (süresi olmayan aralık)
     keep = [i for i in range(n) if q[i] > 0]
     out = interpolate([C[i] for i in keep], dt[keep], a.fps, m)

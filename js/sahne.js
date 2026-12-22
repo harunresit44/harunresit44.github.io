@@ -25,7 +25,7 @@
   var script = document.currentScript;
   var BASE = script && script.src ? script.src.replace(/js\/sahne\.js.*$/, "") : "";
   var IMG = BASE + "assets/img/sahne/";
-  var V = "?v=4"; // görseller 30 gün önbellekte: video/görsel değişince artır
+  var V = "?v=5"; // görseller 30 gün önbellekte: video/görsel değişince artır
   var FILES = { esp: "esp32", web: "laptop", mob: "telefon", ard: "arduino" };
   var HERO = ["esp", "web", "mob", "ard"];
   var ABOUT = ["ard", "mob", "esp", "web"];
