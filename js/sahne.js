@@ -23,6 +23,7 @@
   var BASE = script && script.src ? script.src.replace(/js\/sahne\.js.*$/, "") : "";
   var IMG = BASE + "assets/img/sahne/";
   var N = 60; // her dizideki kare sayısı
+  var V = "?v=3"; // görseller 30 gün önbellekte: kareler/video değişince artır
   var ROT_MS = 18000; // girişteki kartın bir tam turu
   var lite = window.matchMedia("(max-width: 760px)");
   var reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,6 +45,7 @@
   for (var i = 1; i <= 5; i++) blobs.push(el("i", "sahne__blob sahne__blob--" + i, stage));
   var rig = el("div", "sahne__rig", stage);
   var tilt = el("div", "sahne__tilt", rig);
+  el("div", "sahne__plate", tilt); // koyu temada kartın arkasındaki ışıklı fon
   var lit = el("div", "sahne__lit", tilt);
   el("div", "sahne__halo", lit);
   el("div", "sahne__pool", lit);
@@ -69,18 +71,15 @@
   }
   document.body.insertBefore(scene, document.body.firstChild);
 
-  /* ---- Girişte akıcı dönüş: saydam WebM (kare dizisi saniyede 3 kare kalıyordu) ---- */
+  /* ---- Girişte akıcı dönüş: beyaz zeminli MP4 (kare dizisi saniyede 3 kare kalıyordu) ---- */
   var hv = null; // <video>
   var hvReady = false;
   var hvActive = false;
 
   function canVideo() {
     if (still || lite.matches) return false;
-    var ua = navigator.userAgent;
-    // Safari ve iOS tarayıcıları WebM saydamlığını göstermez (siyah zemin çıkar): kare dizisiyle devam
-    if (/iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua))) return false;
     var v = document.createElement("video");
-    return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"'));
+    return !!(v.canPlayType && v.canPlayType('video/mp4; codecs="avc1.64001E"'));
   }
 
   function initVideo() {
@@ -100,7 +99,7 @@
       schedule();
     });
     hv.addEventListener("error", dropVideo);
-    hv.src = IMG + "esp32-hero.webm";
+    hv.src = IMG + "esp32-hero.mp4" + V;
     SETS.esp.box.appendChild(hv);
   }
 
@@ -217,7 +216,7 @@
             if (k === "esp" && i === 0) kill(); // ilk kare yoksa sahne hiç olmasın
             else next();
           };
-          im.src = IMG + set.file + pad(i + 1) + ".webp";
+          im.src = IMG + set.file + pad(i + 1) + ".webp" + V;
         })(queue.shift());
       }
     })();

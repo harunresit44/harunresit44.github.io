@@ -1,9 +1,9 @@
 /* =============================================================
    SAHNE (js/sahne.js): sabit arka plan + kaydırdıkça dönen devre kartı
    -------------------------------------------------------------
-   Kareler zemini kaldırılmış (saydam) webp: tek set hem açık hem koyu temada
-   olduğu gibi durur. Koyu temada kartın arkasında sıcak bir hale, açık temada
-   altında yumuşak bir gölge vardır.
+   Kareler ve video BEYAZ zeminlidir, kesilmez. Beyazı "multiply" karışımı yok eder:
+   açık temada doğrudan sayfa zemininde, koyu temada kartın arkasındaki ışıklı
+   fonun (.sahne__plate) üstünde. Kenarda kesme izi oluşmaz, doğal gölge kalır.
    Sahne yüklenemezse html'e has-sahne sınıfı eklenmez, sayfa olduğu gibi kalır.
    ============================================================= */
 
@@ -43,7 +43,7 @@ main,
   opacity: 1;
 }
 
-/* Zemin sahnenin içinde çizilir: kart bu zeminle karışır, sayfa renginden kopmaz */
+/* Zemin sahnenin içinde çizilir: kart (multiply) bu zeminle karışır */
 .sahne__stage {
   position: absolute;
   inset: 0;
@@ -242,7 +242,7 @@ main,
   }
 }
 
-/* --- Obje katmanları: kenarlar yumuşatılır --- */
+/* --- Obje katmanları --- */
 .sahne__obj {
   position: absolute;
   inset: 0;
@@ -261,7 +261,7 @@ main,
   height: 100%;
 }
 
-/* Girişte saydam video oynar; başka yerde kare dizisinin kanvası görünür */
+/* Girişte video oynar; başka yerde kare dizisinin kanvası görünür */
 .sahne__obj video {
   position: absolute;
   inset: 0;
@@ -335,7 +335,13 @@ main,
   }
 }
 
-/* --- Açık tema: ışık efektleri kapalı, kartın altında yumuşak gölge --- */
+/* --- Açık tema: beyaz zemin sayfaya karışır; ışık efektleri kapalı.
+   multiply kasada (rig) olmalı: rig ayrı katmandır, içeride verilirse beyaz kare görünür. --- */
+:root:not([data-theme="dark"]) .sahne__rig {
+  mix-blend-mode: multiply;
+}
+
+.sahne__plate,
 :root:not([data-theme="dark"]) .sahne__halo,
 :root:not([data-theme="dark"]) .sahne__pool,
 :root:not([data-theme="dark"]) .sahne__blob,
@@ -343,9 +349,26 @@ main,
   display: none;
 }
 
-:root:not([data-theme="dark"]) .sahne__obj canvas,
-:root:not([data-theme="dark"]) .sahne__obj video {
-  filter: drop-shadow(0 26px 22px rgba(28, 24, 21, 0.2));
+/* --- Koyu tema: kart yumuşak bir stüdyo ışığının önünde durur, beyaz zemin o ışığa karışır --- */
+:root[data-theme="dark"] .sahne__plate {
+  display: block;
+  position: absolute;
+  inset: -55%;
+  /* Kare kadrajın köşesi yarıçapın %67'sinde: oraya kadar fon DOLU olmalı, yoksa beyaz köşe görünür */
+  background: radial-gradient(
+    circle closest-side,
+    #e4dac7 0%,
+    #d9ccb3 30%,
+    #8f7d5f 47%,
+    #3a3125 57%,
+    var(--bg) 66%,
+    var(--bg) 74%,
+    transparent 100%
+  );
+}
+
+:root[data-theme="dark"] .sahne__obj {
+  mix-blend-mode: multiply;
 }
 
 /* --- Mobil: hafif sürüm (obje ortada, küçük ve soluk, yazının arkasında) --- */
