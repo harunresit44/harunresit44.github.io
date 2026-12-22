@@ -225,4 +225,4 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 
 ## Atölye bölümü
 
-`js/lab.js` + `css/lab.css`: girişin altındaki etkileşimli sahne (telefon düğmeleri, robot kol, web sitesi, kod). Metinleri `js/lab.js` başındaki `TEXT` içinde.
+`js/lab.js` + `css/lab.css`: girişin altındaki etkileşimli sahne (üstte yönlendirme cümlesi, ad alanı ve tek “Sitemi kur” düğmesi; robot kol, web sitesi, kod). İlk görüldüğünde örnek adla (`TEXT.demo`, pencerede “Örnek” etiketiyle) bir kez kendisi kurar; boş adla kurulum başlamaz. İlerleme adımları ve “Projeni anlat” yalnız ziyaretçinin kendi kurulumunda çıkar. Yazılan ad gönderilmez ve saklanmaz (form sunucuya gitmez, yalnız e-posta bağlantısının gövdesine eklenir). Metinleri `js/lab.js` başındaki `TEXT` içinde.

@@ -1,9 +1,10 @@
 /* =============================================================
-   ATÖLYE: "Siteyi robota kurdur"
+   ATÖLYE: "İşletmenizin adını yazın, sitenizi robot kursun"
    -------------------------------------------------------------
-   Ziyaretçi telefon uygulamasındaki düğmeye basar, robot kol parçayı
-   alıp tarayıcı penceresine yerleştirir, komut kod olarak yazılır.
-   Mobil uygulama + robotik + web sitesi + yazılım tek sahnede.
+   Ziyaretçi adını yazıp tek düğmeye basar; robot kol dört parçayı sırayla
+   tarayıcı penceresine yerleştirir, komutlar kod olarak yazılır.
+   İlk görüldüğünde örnek bir adla sitenin tamamını kendisi kurar.
+   Robotik, web sitesi ve yazılım tek sahnede.
    Kapatmak için: index.html'den css/lab.css ve js/lab.js satırlarını sil.
    ============================================================= */
 (function () {
@@ -14,15 +15,18 @@
 
   var TEXT = {
     tr: {
-      title: "Siteyi robota kurdur",
-      lead: "Telefondan komut ver: kol yerleştirsin, kod yazılsın.",
-      app: "İşletmenizin adını yazın",
+      title: "İşletmenizin adını yazın, sitenizi robot kursun",
+      lead: "Sitenizin nasıl görüneceğini 7 saniyede görün. Ücretsiz, kayıt yok.",
+      label: "İşletmenizin adı",
+      placeholder: "Örn. Çiçek Fırını",
+      go: "Sitemi kur",
+      demo: "Çiçek Fırını",
       mine: "İşletmem",
-      online: "bağlı",
       nav: "Ana sayfa   Hizmetler   İletişim",
       about: ["Kaliteli hizmet, hızlı teslimat.", "Randevu ve sipariş için bize yazın."],
       file: "site.js",
-      parts: { head: "Başlık", photo: "Fotoğraf", body: "Metin", button: "Düğme" },
+      parts: { head: "Ad", photo: "Fotoğraf", body: "Yazı", button: "İletişim" },
+      finished: "tamamlandı",
       code: { head: "baslik", photo: "fotograf", body: "metin", button: "dugme" },
       call: "kol.yerlestir",
       comment: "// komut bekleniyor",
@@ -30,22 +34,32 @@
       url: "siteniz.com",
       site: "İşletmenizin adı",
       cta: "Bize ulaşın",
-      idle: "Bir parça seç.",
-      moving: "Kol çalışıyor:",
-      done: "Site yayında.",
+      showing: "Robot şu an örnek bir site kuruyor. Sıra sizde: adınızı yazın.",
+      invite: "Bu bir örnekti. Şimdi sıra sizde.",
+      turn: "Sıra sizde: adınızı yazın.",
+      press: "Şimdi “Sitemi kur” düğmesine basın.",
+      building: "Robot sitenizi kuruyor.",
+      done: "Örnek siteniz hazır. Gerçeğini birlikte yapalım.",
+      need: "Önce işletmenizin adını yazın.",
+      example: "Örnek",
+      ready: "Hazır",
+      working: "Çalışıyor",
       yours: "Projeni anlat",
       reset: "Baştan kur",
     },
     en: {
-      title: "Let the robot build the website",
-      lead: "Tap a command: the arm builds, the code writes itself.",
-      app: "Type your business name",
+      title: "Type your business name, the robot builds your website",
+      lead: "See how your site could look in 7 seconds. Free, no sign-up.",
+      label: "Your business name",
+      placeholder: "e.g. Rose Bakery",
+      go: "Build my site",
+      demo: "Rose Bakery",
       mine: "My business",
-      online: "online",
       nav: "Home   Services   Contact",
       about: ["Quality service, fast delivery.", "Message us to book or order."],
       file: "site.js",
-      parts: { head: "Header", photo: "Photo", body: "Text", button: "Button" },
+      parts: { head: "Name", photo: "Photo", body: "Text", button: "Contact" },
+      finished: "done",
       code: { head: "header", photo: "photo", body: "text", button: "button" },
       call: "arm.place",
       comment: "// waiting for a command",
@@ -53,9 +67,16 @@
       url: "yoursite.com",
       site: "Your business",
       cta: "Contact us",
-      idle: "Pick a part.",
-      moving: "Arm at work:",
-      done: "The site is live.",
+      showing: "The robot is building an example. Your turn: type your name.",
+      invite: "That was an example. Now it's your turn.",
+      turn: "Your turn: type your name.",
+      press: "Now press “Build my site”.",
+      building: "The robot is building your site.",
+      done: "Your sample site is ready. Let's build the real one.",
+      need: "Type your business name first.",
+      example: "Example",
+      ready: "Ready",
+      working: "Working",
       yours: "Start yours",
       reset: "Start over",
     },
@@ -98,7 +119,8 @@
   title.id = "lab-title";
   var lead = h("p", "lab__lead", intro);
 
-  var svg = s("svg", { viewBox: "-30 0 430 318", class: "lab__stage", "aria-hidden": "true" }, card);
+  var scene = h("div", "lab__scene", card);
+  var svg = s("svg", { viewBox: "-30 -8 430 326", class: "lab__stage", "aria-hidden": "true" }, scene);
 
   var defs = s("defs", {}, svg);
   function gradient(id, stops, vertical) {
@@ -110,7 +132,52 @@
   gradient("lab-body", [[0, "#ffc061"], [0.45, "#ee9320"], [1, "#a85c0c"]], true);
   gradient("lab-steel", [[0, "#f2f0ec"], [0.5, "#a9a39b"], [1, "#56504a"]], true);
   gradient("lab-dark", [[0, "#5a524a"], [1, "#1f1b17"]], true);
+  gradient("lab-sky", [[0, "#f9ead2"], [1, "#ecc996"]], true);
+  gradient("lab-glow", [[0, "#fff0c4"], [1, "#f0a23c"]], true);
   s("rect", { x: -88, y: -37, width: 176, height: 74, rx: 5 }, s("clipPath", { id: "lab-crop" }, defs));
+
+  /* Fotoğraf yerine çizim: her işletmeye uyan bir dükkân cephesi */
+  function shopfront(parent) {
+    var g = s("g", { "clip-path": "url(#lab-crop)" }, parent);
+    function r(x, y, w, hh, fill, rx) {
+      s("rect", { x: x, y: y, width: w, height: hh, rx: rx || 0, fill: fill }, g);
+    }
+    function d(path, fill) {
+      s("path", { d: path, fill: fill }, g);
+    }
+    r(-88, -37, 176, 74, "url(#lab-sky)");
+    r(-70, -33, 140, 66, "#8c5a34"); // cephe
+    r(-70, -33, 140, 3, "#5f3a20");
+    r(-34, -29, 68, 8, "#2a211b", 2); // tabela
+    r(-22, -26, 44, 2, "#f0c27a", 1);
+    r(-62, -8, 76, 34, "#2a211b", 2); // vitrin
+    r(-59, -8, 70, 31, "url(#lab-glow)");
+    r(-59, 11, 70, 2, "#8c5a34"); // raf ve ürünler
+    d("M-52 11v-7a4 4 0 0 1 8 0v7ZM-38 11V5h9v6ZM-21 11a7 6 0 0 1 14 0ZM-4 11V2h5v9Z", "#a35f24");
+    d("M-50 23v-5h12v5ZM-32 23a8 5 0 0 1 16 0ZM-9 23v-6h10v6Z", "#87491a");
+    r(-25, -8, 2, 31, "#2a211b");
+    r(24, -8, 32, 41, "#2a211b", 2); // kapı
+    r(28, -4, 24, 28, "url(#lab-glow)");
+    r(39, -4, 2, 28, "#2a211b");
+    s("circle", { cx: 49, cy: 28, r: 1.6, fill: "#f0c27a" }, g);
+    // tente: çizgili, dalgalı kenarlı
+    d("M-66 -20H62L70 -6H-74Z", "#f6efe2");
+    for (var i = 0; i < 9; i += 2) {
+      var top = -66 + (128 / 9) * i;
+      var low = -74 + (144 / 9) * i;
+      d("M" + top + " -20h" + 128 / 9 + "L" + (low + 16) + " -6h-16Z", "#b87333");
+    }
+    for (var j = 0; j < 9; j++) {
+      d("M" + (-74 + 16 * j) + " -6a8 5 0 0 0 16 0Z", j % 2 ? "#f6efe2" : "#b87333");
+    }
+    r(-88, 30, 176, 7, "#b9ae9f"); // kaldırım
+    r(22, 32, 36, 3, "#8d857a");
+    [-79, 76].forEach(function (x) {
+      d("M" + (x - 6) + " 22h12l-2 10h-8Z", "#87491a"); // saksılar
+      s("circle", { cx: x, cy: 16, r: 7, fill: "#4f7a4a" }, g);
+      s("circle", { cx: x - 4, cy: 20, r: 4.5, fill: "#3f663c" }, g);
+    });
+  }
 
   // zemin, gölgeler
   s("path", { d: "M-28 300H158", class: "lab__floor" }, svg);
@@ -125,7 +192,7 @@
     s("circle", { cx: 176 + i * 10, cy: 22, r: 3.2, fill: c }, svg);
   });
   s("rect", { x: 212, y: 14, width: 142, height: 16, rx: 8, class: "lab__address" }, svg);
-  s("path", { d: "M233 21h7v5h-7ZM234.5 21v-2a2 2 0 0 1 4 0v2", class: "lab__lock" }, svg);
+  s("path", { d: "M218 21h7v5h-7ZM219.5 21v-2a2 2 0 0 1 4 0v2", class: "lab__lock" }, svg);
   var url = s("text", { x: 288, y: 26, class: "lab__url" }, svg);
   var live = s("circle", { cx: 367, cy: 22, r: 4, class: "lab__live" }, svg);
   var loading = s("rect", { x: 164, y: 36, width: 0, height: 2.5, class: "lab__loading" }, svg);
@@ -145,7 +212,7 @@
       texts.site = s("text", { x: -64, y: -1, class: "lab__sitename" }, g);
       texts.nav = s("text", { x: -64, y: 10, class: "lab__nav" }, g);
     } else if (k === "photo") {
-      s("image", { href: "assets/img/foto/web.webp", x: -88, y: -37, width: 176, height: 74, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#lab-crop)" }, g);
+      shopfront(g);
     } else if (k === "body") {
       texts.line1 = s("text", { x: 0, y: -3, class: "lab__text" }, g);
       texts.line2 = s("text", { x: 0, y: 10, class: "lab__text lab__text--soft" }, g);
@@ -156,6 +223,10 @@
     g.style.display = "none";
     blocks[k] = g;
   });
+  // örnek site olduğu belli olsun: pencerenin üst köşesinde etiket
+  var tag = s("g", { class: "lab__tag" }, svg);
+  s("rect", { x: 306, y: -5, width: 66, height: 17, rx: 8.5 }, tag);
+  var tagText = s("text", { x: 339, y: 7 }, tag);
   var cursor = s("path", { d: "M0 0V17L4.6 13L8 20L11 18.6L7.6 12H13.4Z", class: "lab__cursor" }, svg);
   var ripple = s("circle", { cx: SLOT.button[0] + 26, cy: SLOT.button[1] + 2, r: 4, class: "lab__ripple" }, svg);
 
@@ -208,71 +279,128 @@
   s("rect", { x: -24, y: 14, width: 98, height: 38, rx: 7, fill: "url(#lab-dark)" }, svg);
   var led = s("circle", { cx: -13, cy: 25, r: 3.5, class: "lab__led" }, svg);
   s("text", { x: -5, y: 28.5, class: "lab__tele" }, svg).textContent = "HK-1";
-  var tele = s("text", { x: -16, y: 44, class: "lab__tele lab__tele--num" }, svg);
+  var tele = s("text", { x: -16, y: 44, class: "lab__tele lab__tele--state" }, svg);
 
-  var app = h("div", "lab__app", card);
-  var bar = h("div", "lab__statusbar", app);
-  h("span", "", bar).textContent = "9:41";
-  h("i", "lab__island", bar);
-  h("span", "lab__battery", bar);
-  var appHead = h("p", "lab__appname", app);
-  var nameBox = h("input", "lab__name", appHead);
+  /* Form yalnız Enter ve düğme için: hiçbir yere gönderilmez */
+  var app = h("form", "lab__app", card);
+  app.noValidate = true;
+  var status = h("p", "lab__status", app);
+  status.setAttribute("role", "status");
+  var fieldLabel = h("label", "sr-only", app);
+  fieldLabel.htmlFor = "lab-name";
+  var field = h("div", "lab__field", app);
+  var nameBox = h("input", "lab__name", field);
+  h("i", "lab__caret", field).setAttribute("aria-hidden", "true");
+  nameBox.id = "lab-name";
   nameBox.type = "text";
   nameBox.maxLength = 22;
   nameBox.autocomplete = "off";
   nameBox.enterKeyHint = "go";
-  var online = h("span", "lab__online", appHead);
-  var keys = h("div", "lab__keys", app);
-  var ICONS = {
-    head: "M3 5h18v5H3ZM6 7.5h6",
-    photo: "M3 5h18v14H3ZM3 17l6-6 4 4 3-3 5 5M16 9h.01",
-    body: "M4 6h16M4 11h16M4 16h10",
-    button: "M4 8h16a4 4 0 0 1 0 8H4a4 4 0 0 1 0-8ZM9 12h6",
-  };
-  var buttons = {};
-  var names = {};
+  var go = h("button", "lab__go", app);
+  go.type = "submit";
+  var stepList = h("ol", "lab__steps", scene);
+  var steps = {};
   ORDER.forEach(function (k) {
-    var b = h("button", "lab__key", keys);
-    b.type = "button";
-    s("path", { d: ICONS[k] }, s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, b));
-    names[k] = h("span", "", b);
-    b.addEventListener("click", function () {
-      add(k);
-    });
-    buttons[k] = b;
+    var li = h("li", "lab__step", stepList);
+    h("i", "", li).setAttribute("aria-hidden", "true");
+    steps[k] = { li: li, name: h("span", "", li), state: h("span", "sr-only", li) };
   });
 
   var side = h("div", "lab__side", card);
-  var editor = h("div", "lab__editor", side);
-  editor.setAttribute("aria-hidden", "true");
-  var tab = h("p", "lab__tab", editor);
-  var code = h("ol", "lab__code", editor);
-  var status = h("p", "lab__status", side);
-  status.setAttribute("role", "status");
   var actions = h("div", "lab__actions", side);
   var yours = h("a", "btn lab__yours", actions);
   var again = h("button", "link lab__again", actions);
   again.type = "button";
-  again.addEventListener("click", reset);
+  var editor = h("div", "lab__editor", side);
+  editor.setAttribute("aria-hidden", "true");
+  var tab = h("p", "lab__tab", editor);
+  var code = h("ol", "lab__code", editor);
 
   hero.parentNode.insertBefore(root, hero.nextSibling);
 
   /* Ziyaretçinin yazdığı ad yalnız bu sayfada kullanılır: hiçbir yere gönderilmez, saklanmaz */
-  nameBox.addEventListener("input", brand);
-  nameBox.addEventListener("keydown", function (ev) {
-    if (ev.key !== "Enter") return;
-    nameBox.blur();
-    add("head");
+  var mode = null; // "demo": otomatik örnek, "own": ziyaretçinin kurduğu site
+  var touched = false; // ziyaretçi alana dokunduysa örnek başlamaz
+  var nag = false; // boş adla basıldı
+  var builtName = ""; // ziyaretçinin son kurduğu ad
+  var moved = false; // kurulum sürerken ziyaretçi sayfayı kaydırdı mı
+  ["wheel", "touchmove"].forEach(function (type) {
+    window.addEventListener(type, function () {
+      moved = true;
+    }, { passive: true });
   });
+  nameBox.addEventListener("focus", function () {
+    touched = true;
+    prompt();
+  });
+  nameBox.addEventListener("input", function () {
+    touched = true;
+    nag = false;
+    brand();
+    prompt();
+  });
+  app.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var typed = nameBox.value.trim();
+    if (!typed) {
+      nag = true;
+      nameBox.focus();
+      prompt();
+      return;
+    }
+    nag = false;
+    builtName = typed;
+    nameBox.blur();
+    start("own");
+    moved = false;
+    reveal(run);
+  });
+  again.addEventListener("click", function () {
+    mode = null;
+    nag = false;
+    reset();
+    brand();
+    nameBox.focus({ preventScroll: true }); // tıklanan düğme gizlendi, odak kaybolmasın
+    var r = nameBox.getBoundingClientRect();
+    if (r.top < 64 || r.bottom > window.innerHeight) app.scrollIntoView({ block: "nearest", behavior: scrolling() });
+  });
+  function scrolling() {
+    return reduced.matches ? "instant" : "smooth";
+  }
+
+  /* Alanın üstündeki yönlendirme: sıradaki adımı söyler */
+  function prompt() {
+    var x = t();
+    var typed = nameBox.value.trim();
+    var done = placed.length === ORDER.length;
+    var own = mode === "own";
+    var press = !!typed && !(own && (!done || typed === builtName));
+    var message = nag ? x.need
+      : own && !done ? x.building
+      : press ? x.press
+      : own ? x.done
+      : mode === "demo" && done ? x.invite
+      : mode === "demo" || !touched ? x.showing
+      : x.turn;
+    if (status.textContent !== message) status.textContent = message; // aynı metin yeniden okunmasın
+    root.classList.toggle("is-press", press && !nag);
+    root.classList.toggle("is-wait", mode === "demo" && done && !typed);
+  }
+
+  /* Uzun yazı kutusundan taşmasın */
+  function fit(el, max) {
+    el.removeAttribute("textLength");
+    if (el.getComputedTextLength && el.getComputedTextLength() > max) {
+      el.setAttribute("textLength", max);
+      el.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
+  }
   function brand() {
     var x = t();
-    var name = nameBox.value.trim();
+    var typed = nameBox.value.trim();
+    var name = typed || (mode === "demo" ? x.demo : ""); // örnek ad yalnız maket üstünde
     texts.site.textContent = name || x.site;
-    texts.site.removeAttribute("textLength");
-    if (texts.site.getComputedTextLength && texts.site.getComputedTextLength() > 146) {
-      texts.site.setAttribute("textLength", 146);
-      texts.site.setAttribute("lengthAdjust", "spacingAndGlyphs");
-    }
+    fit(texts.site, 146);
     var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
     var slug = name
       .toLocaleLowerCase("tr")
@@ -281,10 +409,11 @@
       })
       .replace(/[^a-z0-9]/g, "");
     url.textContent = slug ? slug + ".com" : x.url;
+    fit(url, 116);
     var mail = document.getElementById("hero-mail");
     if (mail) {
       var href = mail.getAttribute("href");
-      if (name) href += (href.indexOf("?") > -1 ? "&" : "?") + "body=" + encodeURIComponent(x.mine + ": " + name + "\n");
+      if (typed) href += (href.indexOf("?") > -1 ? "&" : "?") + "body=" + encodeURIComponent(x.mine + ": " + typed + "\n");
       yours.href = href;
     }
   }
@@ -332,7 +461,6 @@
     claw.setAttribute("transform", "translate(" + x + " " + (y - 2) + ")");
     fingerL.setAttribute("transform", "translate(" + -4 * grip + " 0)");
     fingerR.setAttribute("transform", "translate(" + 4 * grip + " 0)");
-    tele.textContent = "J1 " + Math.round(deg(a)) + "\u00b0  J2 " + Math.round(Math.abs(deg(pose[1]))) + "\u00b0";
     if (carrying) {
       var drop = y + 12 + (H[carrying] * carryScale) / 2;
       blocks[carrying].setAttribute("transform", "translate(" + x + " " + drop + ") scale(" + carryScale + ")");
@@ -370,7 +498,7 @@
   }
   function squeeze(to, gen, done) {
     var from = grip;
-    tween(180, gen, function (e) {
+    tween(90, gen, function (e) {
       grip = from + (to - from) * e;
       paint();
     }, done);
@@ -381,11 +509,33 @@
   var placed = [];
   var current = null;
 
-  function add(k) {
-    if (k === current || queue.indexOf(k) > -1 || placed.indexOf(k) > -1) return;
-    queue.push(k);
-    refresh();
+  /* Sitenin tamamını kurar; süren bir kurulum varsa iptal edip baştan alır */
+  function start(who) {
+    mode = who;
+    reset();
+    brand();
+    queue = ORDER.slice();
     next();
+  }
+
+  /* Telefonda sahne ekran dışındaysa görünür yap (klavye kapandıktan sonra).
+     Sığıyorsa altındaki "Projeni anlat" satırı da görünsün. */
+  function reveal(gen) {
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    setTimeout(function () {
+      if (gen !== run) return;
+      var r = svg.getBoundingClientRect();
+      if (r.top >= 64 && r.bottom <= window.innerHeight) return; // sahne görünüyorsa kaydırma
+      var end = actions.getBoundingClientRect().bottom - r.top <= window.innerHeight - 88 ? actions : svg; // 88: yapışkan başlık payı
+      end.scrollIntoView({ block: "nearest", behavior: scrolling() });
+    }, 300);
+  }
+
+  /* Kendi sitesi bitince telefonda "Projeni anlat" ekranın altında kaldıysa az kaydır */
+  function settle() {
+    if (moved || !window.matchMedia("(max-width: 760px)").matches) return;
+    var need = actions.getBoundingClientRect().bottom - window.innerHeight;
+    if (need > 0 && need < 160) window.scrollBy({ top: need + 4, behavior: scrolling() });
   }
 
   function next() {
@@ -399,21 +549,22 @@
     var put = [SLOT[k][0], SLOT[k][1] - H[k] / 2 - 12 + 2];
     g.style.display = "";
     g.style.opacity = "";
+    if (k === "head") brand(); // uzun ad ancak parça görünürken ölçülebilir
     refresh();
     // bant parçayı getirirken kol üstüne gelir
-    tween(650, gen, function (e) {
+    tween(360, gen, function (e) {
       g.setAttribute("transform", "translate(" + (-30 + (PICK[0] + 30) * e) + " " + rest + ") scale(0.3)");
       belt.style.strokeDashoffset = -90 * e;
     }, function () {});
-    move([grab[0], grab[1] - 36], null, 650, gen, function () {
-      move(grab, null, 320, gen, function () {
+    move([grab[0], grab[1] - 36], null, 360, gen, function () {
+      move(grab, null, 170, gen, function () {
         squeeze(0, gen, function () {
           carrying = k;
           carryScale = 0.3;
           held.appendChild(g);
-          move([grab[0] + 14, grab[1] - 60], 0.34, 380, gen, function () {
-            move([put[0], put[1] - 16], 1, 950, gen, function () {
-              move(put, null, 260, gen, function () {
+          move([grab[0] + 14, grab[1] - 60], 0.34, 210, gen, function () {
+            move([put[0], put[1] - 16], 1, 500, gen, function () {
+              move(put, null, 150, gen, function () {
                 carrying = null;
                 dropShadow.style.display = "none";
                 g.setAttribute("transform", "translate(" + SLOT[k][0] + " " + SLOT[k][1] + ")");
@@ -425,7 +576,10 @@
                   tween(450, gen, function (e) {
                     loading.setAttribute("width", e < 1 ? 216 * e : 0);
                   }, function () {});
-                  if (placed.length === ORDER.length) visit(gen);
+                  if (placed.length === ORDER.length && mode === "own") {
+                    settle();
+                    visit(gen); // örnekte tıklama yok: maketteki düğme davet etmesin
+                  }
                   if (queue.length) next();
                   else move(REST, null, 650, gen, function () {});
                 });
@@ -442,7 +596,7 @@
     var to = [SLOT.button[0] + 26, SLOT.button[1] + 2];
     tween(900, gen, function (e) {
       cursor.style.opacity = 1;
-      cursor.setAttribute("transform", "translate(" + (370 + (to[0] - 370) * e) + " " + (285 + (to[1] - 285) * e) + ")");
+      cursor.setAttribute("transform", "translate(" + (392 + (to[0] - 392) * e) + " " + (215 + (to[1] - 215) * e) + ")");
     }, function () {
       tween(600, gen, function (e) {
         ripple.setAttribute("r", 4 + 26 * e);
@@ -452,38 +606,39 @@
   }
 
   function reset() {
-    run++;
+    run++; // kol bulunduğu yerden devam eder, ışınlanmaz
     queue = [];
     placed = [];
     current = null;
     carrying = null;
+    carryScale = 0.3;
     ORDER.forEach(function (k) {
       blocks[k].style.display = "none";
+      svg.insertBefore(blocks[k], cursor); // yarıda taşınan parça kolun önünde kalmasın
     });
     grip = 1;
     cursor.style.opacity = 0;
     ripple.style.opacity = 0;
     loading.setAttribute("width", 0);
     dropShadow.style.display = "none";
-    pose = solve(REST);
     paint();
     refresh();
   }
 
-  /* ---- Yazılar ve düğme durumları ---- */
+  /* ---- Yazılar ve adım durumları ---- */
   function refresh() {
     var x = t();
     var done = placed.length === ORDER.length;
-    var suggest = null;
     ORDER.forEach(function (k) {
-      var used = k === current || queue.indexOf(k) > -1 || placed.indexOf(k) > -1;
-      var b = buttons[k];
-      names[k].textContent = x.parts[k];
-      b.setAttribute("aria-disabled", used ? "true" : "false");
-      b.classList.remove("is-next");
-      if (!used && !suggest) suggest = b;
+      var step = steps[k];
+      var ready = placed.indexOf(k) > -1;
+      step.name.textContent = x.parts[k];
+      step.state.textContent = ready ? " (" + x.finished + ")" : "";
+      step.li.classList.toggle("is-done", ready);
+      step.li.classList.toggle("is-active", k === current);
+      if (k === current) step.li.setAttribute("aria-current", "step");
+      else step.li.removeAttribute("aria-current");
     });
-    if (suggest && !current) suggest.classList.add("is-next");
 
     var lines = placed.concat(current ? [current] : []).map(function (k) {
       return [x.call, '("' + x.code[k] + '")', ";"];
@@ -493,8 +648,12 @@
     write(lines);
     led.classList.toggle("is-busy", !!current);
 
-    status.textContent = done ? x.done : current ? x.moving + " " + x.parts[current] : x.idle;
+    tele.textContent = current ? x.working : x.ready;
+    tag.style.display = mode === "demo" ? "" : "none";
+    prompt();
     root.classList.toggle("is-done", done);
+    root.classList.toggle("is-own", done && mode === "own"); // sonraki adım yalnız kendi sitesinden sonra
+    root.classList.toggle("is-mine", mode === "own"); // adımlar yalnız kendi kurulumunda
   }
 
   /* Kod harf harf yazılır: yalnız yeni eklenen satırlar */
@@ -538,10 +697,11 @@
     var x = t();
     title.textContent = x.title;
     lead.textContent = x.lead;
-    nameBox.placeholder = x.app;
-    nameBox.setAttribute("aria-label", x.app);
-    online.textContent = x.online;
+    fieldLabel.textContent = x.label;
+    nameBox.placeholder = x.placeholder;
+    go.textContent = x.go;
     tab.textContent = x.file;
+    tagText.textContent = x.example;
     texts.nav.textContent = x.nav;
     texts.line1.textContent = x.about[0];
     texts.line2.textContent = x.about[1];
@@ -557,16 +717,19 @@
   translate();
   paint();
 
-  // İlk görüldüğünde kol ilk parçayı kendisi koyar: oynanabildiği anlaşılsın
+  // İlk görüldüğünde kol örnek bir siteyi baştan sona kurar: sonuç görülsün
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(
       function (es) {
         if (!es[0].isIntersecting) return;
         io.disconnect();
-        if (!placed.length && !current && !queue.length) add("head");
+        if (!mode && !touched) start("demo");
       },
-      { threshold: 0.7 }
+      { threshold: 0.45 }
     );
     io.observe(svg);
+  } else {
+    touched = true; // örnek başlayamaz
+    prompt();
   }
 })();
