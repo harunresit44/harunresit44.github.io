@@ -37,6 +37,7 @@
   var lineEl = s("path", "iz__dolu", svg);
   var pulseBox = s("g", null, svg);
   pulseBox.setAttribute("clip-path", "url(#iz-kirp)");
+  var glow = s("path", "iz__sinyal iz__sinyal--hale", pulseBox);
   var pulse = s("path", "iz__sinyal", pulseBox);
   var viaBox = s("g", null, svg);
   document.body.insertBefore(wrap, main.previousSibling);
@@ -113,10 +114,10 @@
     var rig = document.querySelector(".sahne__rig");
     var hero = box(".hero");
     if (!small && rig && hero) {
-      // Girişteki kartın alt pinlerinden çık (kart sabit konumlu: ilk ekrana göre)
+      // Girişteki kartın hemen altından başla: dönerken en alçak noktası karenin 0.80'i
       var S = rig.offsetWidth;
       var cx = Math.round(W / 2 + W * 0.28);
-      var py = Math.round(window.innerHeight * 0.52 - S / 2 + S * 0.702);
+      var py = Math.round(window.innerHeight * 0.52 - S / 2 + S * 0.815);
       pts.push([cx, py]);
       pts.push([cx, title.t]);
       [-64, 64].forEach(function (dx) {
@@ -166,6 +167,7 @@
     track.setAttribute("d", d + feedD + stubD);
     lineEl.setAttribute("d", d);
     pulse.setAttribute("d", d);
+    glow.setAttribute("d", d);
 
     total = lineEl.getTotalLength();
     lineEl.style.strokeDasharray = total + " " + total;

@@ -381,6 +381,9 @@
         : "hero";
     setPhase(p);
 
+    // Girişte kart sayfayla birlikte kayar: altından çıkan devre yolu (js/iz.js) kartın üstüne binmesin
+    rig.style.translate = p === "hero" && !lite.matches ? "0 " + -window.pageYOffset + "px" : "";
+
     // Hizmetlere geçerken giriş metni hâlâ görünüyorsa obje soluk kalır (yazının arkasında parlamasın)
     scene.classList.toggle("is-soft", p === "svc" && !lite.matches && r1.top > vh * 0.3);
 

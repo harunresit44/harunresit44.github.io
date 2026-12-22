@@ -29,6 +29,10 @@
   stroke-width: 2;
 }
 
+:root[data-theme="dark"] .iz__bos {
+  stroke: rgba(201, 164, 106, 0.28);
+}
+
 .iz__dolu {
   stroke: var(--bakir);
   stroke-width: 2.5;
@@ -43,8 +47,13 @@
   stroke: var(--sinyal);
   stroke-width: 4;
   stroke-dasharray: 36 520;
-  filter: drop-shadow(0 0 6px var(--sinyal));
   animation: izAkis 2.6s linear infinite;
+}
+
+/* Parlama: filtre yerine geniş ve soluk ikinci çizgi (filtre kaydırmayı takıltırır) */
+.iz__sinyal--hale {
+  stroke-width: 11;
+  opacity: 0.22;
 }
 
 @keyframes izAkis {
@@ -95,6 +104,28 @@
   }
   .iz__via--son.is-on circle {
     animation: none;
+  }
+}
+
+/* Yol, hizmet satırlarının sol çizgisinin yerini alır (yan yana iki çizgi olmasın) */
+@media (min-width: 761px) {
+  html.has-sahne .service,
+  html.has-sahne .service.is-active {
+    border-left-color: transparent;
+  }
+  .service__title {
+    transition: color 0.4s;
+  }
+  .service.is-active .service__title {
+    color: var(--accent);
+  }
+}
+
+/* Dar masaüstü: kart yolun üstüne taşmasın */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .sahne[data-p="svc"] .sahne__rig {
+    --dx: -30vw;
+    --sc: 0.82;
   }
 }
 
