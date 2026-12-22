@@ -157,7 +157,7 @@ const DATA = {
           label: { tr: "İngilizce", en: "English" },
           note: {
             tr: "Yurt dışından gelen hastalar için İngilizce sürüm.",
-            en: "A full English version for patients from abroad.",
+            en: "An English version for patients from abroad.",
           },
         },
       ],
