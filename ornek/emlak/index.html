@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Güney Cephe Emlak (örnek emlak ofisi sitesi) | Harun Reşit Karaca</title>
+    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek emlak ofisi sitesi. Güney Cephe Emlak gerçek bir işletme değildir." />
+    <!-- Kurgu bir işletme olduğu için aramalara kapalı -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1c1815" />
+    <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ornek/ornek.css?v=2" />
+    <link rel="stylesheet" href="/ornek/emlak/emlak.css?v=1" />
+  </head>
+  <body>
+    <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
+      <p><b>Örnek çalışma.</b> Güney Cephe Emlak gerçek bir işletme değil, siteyi Harun Reşit Karaca hazırladı.</p>
+      <nav aria-label="Örnek siteler">
+        <a href="/hizmetler/web-sitesi/#ornekler">Diğer örnekler</a>
+        <a href="/hizmetler/web-sitesi/#contact">Böyle bir site istiyorum</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="gun" id="gun">
+        <div class="gun__yazi">
+          <h1>Bu eve güneş ne zaman giriyor?</h1>
+          <p>Saati kaydır, ışığın odalarda nasıl gezdiğini gör. Güney Cephe Emlak, Malatya.</p>
+          <div class="secim" role="group" aria-label="Salonun baktığı yön" id="cephe">
+            <span>Salon nereye bakıyor?</span>
+            <button type="button" data-v="0" aria-pressed="true">Güney</button>
+            <button type="button" data-v="-90" aria-pressed="false">Doğu</button>
+            <button type="button" data-v="90" aria-pressed="false">Batı</button>
+            <button type="button" data-v="180" aria-pressed="false">Kuzey</button>
+          </div>
+          <div class="secim" role="group" aria-label="Mevsim" id="mevsim">
+            <span>Hangi mevsim?</span>
+            <button type="button" data-v="-23.44" aria-pressed="true">Kış</button>
+            <button type="button" data-v="0" aria-pressed="false">Bahar</button>
+            <button type="button" data-v="23.44" aria-pressed="false">Yaz</button>
+          </div>
+          <p class="gun__sonuc" id="sonuc" aria-live="polite"></p>
+        </div>
+        <div class="gun__plan">
+          <svg viewBox="-20 -20 880 656" role="img" aria-label="Üç artı bir dairenin planı. Salon ve yatak odası ön cephede, mutfak ve çocuk odası arka cephede.">
+            <defs><clipPath id="oda-0"><rect x="0" y="0" width="280" height="322.0"/></clipPath><clipPath id="oda-1"><rect x="280" y="0" width="168.0" height="238.0"/></clipPath><clipPath id="oda-2"><rect x="448.0" y="0" width="392.0" height="238.0"/></clipPath><clipPath id="oda-3"><rect x="280" y="238.0" width="560" height="84.0"/></clipPath><clipPath id="oda-4"><rect x="0" y="322.0" width="448.0" height="294.0"/></clipPath><clipPath id="oda-5"><rect x="448.0" y="322.0" width="392.0" height="294.0"/></clipPath></defs>
+            <path class="zemin" d="M0 0H840V616H0Z"/>
+            <g id="isik"></g>
+            <g class="esya"><rect x="0" y="7.0" width="43.4" height="224.0" rx="0"/><rect x="43.4" y="7.0" width="224.0" height="0.0" rx="0"/><rect x="8.4" y="77.0" width="28.0" height="35.0" rx="7.0"/><circle cx="185" cy="258" r="34"/><rect x="290.5" y="10.5" width="56.0" height="126.0" rx="21.0"/><rect x="392.0" y="14.0" width="42.0" height="35.0" rx="14.0"/><circle cx="413" cy="150" r="17"/><rect x="742.0" y="21.0" width="77.0" height="147.0" rx="7.0"/><rect x="752.5" y="28.0" width="56.0" height="31.5" rx="7.0"/><rect x="462.0" y="14.0" width="84.0" height="42.0" rx="7.0"/><rect x="14.0" y="385.0" width="66.5" height="175.0" rx="14.0"/><rect x="14.0" y="385.0" width="21.0" height="175.0" rx="7.0"/><rect x="112.0" y="441.0" width="49.0" height="77.0" rx="7.0"/><rect x="402.5" y="385.0" width="31.5" height="154.0" rx="3.5"/><rect x="679.0" y="378.0" width="147.0" height="133.0" rx="8.4"/><rect x="784.0" y="388.5" width="35.0" height="49.0" rx="7.0"/><rect x="784.0" y="451.5" width="35.0" height="49.0" rx="7.0"/><rect x="458.5" y="364.0" width="42.0" height="168.0" rx="0"/></g>
+            <path class="duvar" d="M0 0H840V616H0ZM280 0V322H0M280 238H336M392 238H448V0M448 238H500M556 238H840M0 322H120M176 322H300M356 322H470M526 322H840M448 322V616"/>
+            <g class="cam"><rect x="84.0" y="-8" width="112.0" height="16"/><path d="M84.0 0H196.0"/><rect x="560" y="-8" width="168.0" height="16"/><path d="M560 0H728.0"/><rect x="84.0" y="608.0" width="266.0" height="16"/><path d="M84.0 616.0H350"/><rect x="546.0" y="608.0" width="196.0" height="16"/><path d="M546.0 616.0H742.0"/></g>
+            <g class="ad"><text x="140.0" y="157.0">Mutfak</text><text class="m2" x="140.0" y="179.0">18 m²</text><text x="364.0" y="115.0">Banyo</text><text class="m2" x="364.0" y="137.0">8 m²</text><text x="644.0" y="115.0">Çocuk odası</text><text class="m2" x="644.0" y="137.0">19 m²</text><text x="560.0" y="286.0">Koridor</text><text x="224.0" y="443.0">Salon</text><text class="m2" x="224.0" y="465.0">27 m²</text><text x="644.0" y="465.0">Yatak odası</text><text class="m2" x="644.0" y="487.0">24 m²</text></g>
+          </svg>
+          <div class="pusula" aria-hidden="true"><svg viewBox="-50 -50 100 100"><circle r="46"/><g id="ibre"><path d="M0 -36L11 6H-11Z"/><text y="28">K</text></g></svg></div>
+        </div>
+        <div class="gun__saat">
+          <output id="saat" for="kaydir">12.00</output>
+          <input id="kaydir" type="range" min="480" max="960" step="5" value="720" aria-label="Saat" />
+          <span id="dogus"></span><span id="batis"></span>
+        </div>
+      </section>
+
+      <section class="ilanlar">
+        <h2>Bu hafta gezdirdiğimiz evler</h2>
+        <article class="ilan" data-cephe="0">
+          <img src="/ornek/emlak/img/salon.webp" alt="Geniş pencereli, bitkili ferah salon" width="1200" height="800" loading="lazy" />
+          <div>
+            <h3>3+1, geniş salonlu</h3>
+            <p>Örnek Mahallesi, 4. kat</p>
+            <p class="ilan__gunes"></p>
+            <p class="ilan__fiyat">Satılık, 4.250.000 ₺</p>
+            <button class="dugme" type="button">Güneşini planda gör</button>
+          </div>
+        </article>
+        <article class="ilan" data-cephe="-90">
+          <img src="/ornek/emlak/img/yatak.webp" alt="Tül perdeden süzülen ışıkla yatak odası" width="1000" height="667" loading="lazy" />
+          <div>
+            <h3>3+1, eşyalı</h3>
+            <p>Deneme Mahallesi, 2. kat</p>
+            <p class="ilan__gunes"></p>
+            <p class="ilan__fiyat">Kiralık, aylık 24.000 ₺</p>
+            <button class="dugme" type="button">Güneşini planda gör</button>
+          </div>
+        </article>
+        <article class="ilan" data-cephe="90">
+          <img src="/ornek/emlak/img/parke.webp" alt="Boş odanın parkesine vuran güneş" width="1000" height="667" loading="lazy" />
+          <div>
+            <h3>3+1, yeni parkeli</h3>
+            <p>Örnek Mahallesi, 6. kat</p>
+            <p class="ilan__gunes"></p>
+            <p class="ilan__fiyat">Satılık, 3.900.000 ₺</p>
+            <button class="dugme" type="button">Güneşini planda gör</button>
+          </div>
+        </article>
+        <p class="ilanlar__not">İlanlar ve fiyatlar örnektir. Güneş saatleri Malatya'nın konumuna göre hesaplanır, karşıdaki binalar hesaba katılmaz.</p>
+      </section>
+
+      <section class="sat">
+        <h2>Evini satıyorsan planını biz çizeriz</h2>
+        <p>Metreyle geliriz, ölçeriz, güneş alan saatlerini ilana yazarız. Alıcı eve gelmeden neyi göreceğini bilir.</p>
+        <button class="dugme dugme--acik" type="button" data-ornek="Gerçek sitede burada ölçüm randevusu açılır.">Ölçüm için gün seç</button>
+        <p class="sat__adres">Örnek Mahallesi, Deneme Sokak 21, Malatya</p>
+      </section>
+    </main>
+
+    <script src="/ornek/ornek.js?v=1"></script>
+    <script src="/ornek/emlak/emlak.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

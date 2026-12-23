@@ -195,7 +195,7 @@
           "</p>" +
           tagLine(service.tags) +
           (service.page
-            ? '<p class="service__more"><a class="link" href="' + esc(safeUrl(service.page)) + '">' + esc(t(service.more)) + "</a></p>"
+            ? '<p class="service__more"><a class="btn btn--cizgi" href="' + esc(safeUrl(service.page)) + '">' + esc(t(service.more)) + "</a></p>"
             : "") +
           "</article>"
         );

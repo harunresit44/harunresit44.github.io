@@ -17,10 +17,13 @@
 .bolum__ust p { max-width: 38em; margin-top: 18px; color: var(--muted); font-size: 1.15rem; }
 
 /* --- Örnek siteler: üstüne gelince sayfa pencerenin içinde aşağı kayar --- */
-.ornekler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); margin-top: clamp(36px, 5vw, 60px); }
+.ornekler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 5vw, 76px) clamp(20px, 2.6vw, 36px); margin-top: clamp(36px, 5vw, 60px); }
 .ornek h3 { margin-top: 22px; font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
 .ornek p { margin-top: 8px; color: var(--muted); }
-.ornek .link { margin-top: 4px; }
+.ornek { display: flex; flex-direction: column; align-items: flex-start; }
+.ornek__pencere { align-self: stretch; }
+.ornek p { margin-bottom: 18px; }
+.ornek .btn { margin-top: auto; }
 .ornek__pencere { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #ece6dc; box-shadow: 0 30px 60px -34px rgba(28, 24, 21, 0.55); }
 .ornek__cubuk { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; }
 .ornek__cubuk i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }

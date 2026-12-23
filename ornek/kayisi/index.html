@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Damdan Kayısı (örnek kayısı satış sitesi) | Harun Reşit Karaca</title>
+    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek kayısı satış sitesi. Damdan Kayısı gerçek bir işletme değildir." />
+    <!-- Kurgu bir işletme olduğu için aramalara kapalı -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1c1815" />
+    <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ornek/ornek.css?v=2" />
+    <link rel="stylesheet" href="/ornek/kayisi/kayisi.css?v=1" />
+  </head>
+  <body>
+    <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
+      <p><b>Örnek çalışma.</b> Damdan Kayısı gerçek bir işletme değil, siteyi Harun Reşit Karaca hazırladı.</p>
+      <nav aria-label="Örnek siteler">
+        <a href="/hizmetler/web-sitesi/#ornekler">Diğer örnekler</a>
+        <a href="/hizmetler/web-sitesi/#contact">Böyle bir site istiyorum</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="etiket">
+        <div class="etiket__isin" aria-hidden="true"></div>
+        <div class="etiket__yazi">
+          <h1>Damdan <span>Kayısı</span></h1>
+          <p>Malatya'da damda kurudu, kutuna kendi elinle doldur.</p>
+          <a class="mandal mandal--koyu" href="#kutu">Kutumu doldurayım</a>
+        </div>
+        <img class="etiket__yigin" src="/ornek/kayisi/img/gun.webp" alt="Güneşte kurumuş koyu renkli kayısılar" width="1400" height="931" fetchpriority="high" />
+      </section>
+
+      <section class="doldur" id="kutu">
+        <div class="doldur__bas">
+          <h2>Altı gözlü kutu, altı seçim</h2>
+          <p>Kayısıya dokun, sıradaki göze dolsun. Vazgeçtiğin gözü dokunarak boşalt.</p>
+        </div>
+        <div class="tezgah" id="tezgah"></div>
+        <div class="sandik">
+          <div class="sandik__gozler" id="gozler"></div>
+          <div class="sandik__alt">
+            <p id="fis" aria-live="polite"></p>
+            <button class="mandal" id="siparis" type="button" disabled>Siparişi ver</button>
+          </div>
+        </div>
+        <p class="doldur__not">Fiyatlar örnektir. Gerçek sitede sipariş ve ödeme burada tamamlanır.</p>
+      </section>
+
+      <section class="yol">
+        <img src="/ornek/kayisi/img/dal.webp" alt="Dalında olgunlaşmış kayısılar" width="1200" height="798" loading="lazy" />
+        <div>
+          <h2>Dalından damına, damından kapına</h2>
+          <ol>
+            <li><b>Temmuzda toplarız</b>Ağacın altına bez serilir, dal sallanır. Olgunlaşan düşer, kalan bekler.</li>
+            <li><b>Damda kuruturuz</b>Gün kurusu yalnız güneşle kurur, bu yüzden koyudur. Sarı kayısı kükürtle rengini korur.</li>
+            <li><b>Kışa saklarız</b>Çekirdeği elle çıkarılır, serin depoda bekler. Kutun sipariş gelince dolar.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="toptan">
+        <h2>Toptan mı lazım?</h2>
+        <p>Pastane, kuruyemişçi ve ihracat için toptan fiyat veriyoruz. Numune kutusu gönderelim, önce tadına bak.</p>
+        <button class="mandal mandal--koyu" type="button" data-ornek="Gerçek sitede burada toptan fiyat formu açılır.">Toptan fiyat iste</button>
+        <p class="toptan__adres">Örnek Mahallesi, Deneme Sokak 4, Malatya</p>
+      </section>
+    </main>
+
+    <script src="/ornek/ornek.js?v=1"></script>
+    <script src="/ornek/kayisi/kayisi.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

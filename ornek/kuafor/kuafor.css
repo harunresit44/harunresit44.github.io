@@ -63,9 +63,7 @@ legend { padding: 0; color: var(--pudra); font-weight: 600; }
   .vitrin { min-height: 0; }
   .vitrin__yansi { display: none; }
   .vitrin__yazi { position: relative; left: auto; bottom: auto; padding: 108vw var(--yan) 44px; }
-  .vitrin__yansi { position: absolute; inset: 0; pointer-events: none; color: #fff; clip-path: circle(calc(var(--a) / 2 - 8px) at calc(46% + var(--a) / 2) calc(7% + var(--a) / 2)); }
-.vitrin__yansi p:not(.h1), .vitrin__yansi .hap { visibility: hidden; }
-.vitrin h1 { font-size: 15.5vw; }
+  .vitrin h1 { font-size: 15.5vw; }
   .ayna--1 { left: 26%; top: 34px; width: 84vw; }
   .ayna--2 { left: 6%; top: 74vw; width: 34vw; }
   .ayna--3 { left: 5%; top: 24px; width: 26vw; }

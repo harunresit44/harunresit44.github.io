@@ -167,15 +167,16 @@ a {
   stroke-linejoin: round;
 }
 
-/* Metin bağlantısı: ince alt çizgi, üzerine gelince vurgu rengi */
+/* Metin bağlantısı: vurgu renginde, uzaktan da seçilen alt çizgi */
 .link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 1px;
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.35em;
   transition: text-decoration-color 0.2s, color 0.2s;
 }
@@ -203,6 +204,14 @@ a {
 .btn:hover {
   background: var(--accent);
   color: var(--bg);
+}
+
+/* İkinci düğme: çerçeveli. Hizmet sayfalarına, örneklere ve WhatsApp'a götürür */
+.btn--cizgi {
+  padding: 0 24px;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--accent);
 }
 
 /* ---------- 4. Üst çubuk ---------- */
@@ -334,7 +343,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 32px;
+  gap: 12px 16px;
   margin-top: clamp(32px, 4.5vw, 52px);
 }
 
@@ -741,21 +750,34 @@ a {
   font-size: 0.9rem;
 }
 
-/* Hizmet sayfalarına bağlantılar */
+/* Hizmet sayfalarına bağlantılar: üç eşit düğme, telefonda alt alta */
 .footer__hizmet {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 28px 0 16px;
 }
 
-.footer__hizmet .link {
-  font-size: 0.95rem;
+.footer__hizmet .btn {
+  justify-content: center;
+  min-height: 60px;
+  font-size: 1.1rem;
+  text-align: center;
 }
 
 .footer__hizmet [aria-current] {
-  color: var(--muted);
-  text-decoration: none;
+  border-color: transparent;
+  background: var(--line);
+}
+
+@media (max-width: 760px) {
+  .footer__hizmet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.service__more {
+  margin-top: 24px;
 }
 
 .footer__rule {

@@ -1,0 +1,86 @@
+/* Damdan Kayısı: eski meyve sandığı etiketi. Turkuaz gök, güneş ışınları, eğik el yazısı, altta kayısı yığını. */
+:root {
+  --gok: #0e7480;
+  --gok-koyu: #095660;
+  --gunes: #ffcf45;
+  --kayisi: #f0831e;
+  --tugla: #97290f;
+  --kagit: #fff9ea;
+  --yazi: #2c1408;
+  --yan: clamp(20px, 6vw, 88px);
+}
+body { background: var(--kagit); color: var(--yazi); font-family: "Cabin", system-ui, sans-serif; font-size: 1.15rem; }
+h1, h2 { font-family: "Oleo Script", Georgia, serif; font-weight: 700; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); color: var(--tugla); }
+:focus-visible { outline: 3px solid var(--yazi); outline-offset: 3px; }
+
+.mandal { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 6px; background: var(--gunes); color: var(--yazi); font-weight: 600; font-size: 1.15rem; text-decoration: none; box-shadow: 0 5px 0 var(--tugla); transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s; }
+.mandal:hover:not(:disabled) { transform: translateY(2px); box-shadow: 0 3px 0 var(--tugla); }
+.mandal:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 0 0 var(--tugla); }
+.mandal:disabled { opacity: 0.5; cursor: default; }
+.mandal--koyu { background: var(--yazi); color: var(--kagit); box-shadow: 0 5px 0 var(--kayisi); }
+
+/* Etiket */
+.etiket { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; min-height: calc(100svh - 64px); padding: clamp(40px, 8vh, 84px) var(--yan) 0; background: var(--gok); color: var(--kagit); text-align: center; overflow: hidden; }
+.etiket__isin { position: absolute; left: 50%; top: 74%; width: 240vmax; height: 240vmax; transform: translate(-50%, -50%); background: repeating-conic-gradient(var(--gok-koyu) 0 6deg, transparent 6deg 12deg); }
+.etiket__isin::after { content: ""; position: absolute; left: 50%; top: 50%; width: min(118vw, 128vh); aspect-ratio: 1; border-radius: 50%; background: var(--gunes); transform: translate(-50%, -50%); }
+.etiket__yazi { position: relative; z-index: 2; }
+.etiket h1 {
+  font-size: clamp(4.4rem, 15vw, 13.5rem); line-height: 0.82; letter-spacing: -0.02em; transform: rotate(-5deg);
+  color: var(--kagit); paint-order: stroke fill; -webkit-text-stroke: clamp(10px, 1.5vw, 22px) var(--tugla);
+  filter: drop-shadow(0 0.055em 0 var(--yazi));
+}
+.etiket h1 span { display: block; margin-left: 0.55em; }
+.etiket p { margin: clamp(28px, 5vh, 48px) auto 24px; max-width: 24em; color: var(--yazi); font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 600; }
+.etiket__yigin { position: relative; align-self: end; width: 128vw; max-width: none; height: clamp(210px, 40vh, 420px); margin-top: 40px; object-fit: cover; object-position: 50% 30%; border-radius: 50% 50% 0 0 / 74% 74% 0 0; border-top: clamp(6px, 0.8vw, 12px) solid var(--tugla); }
+
+/* Kutu */
+.doldur { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px clamp(28px, 5vw, 80px); align-items: start; padding: clamp(64px, 9vw, 128px) var(--yan); }
+.doldur__bas { grid-column: 1 / -1; }
+.doldur__bas p { margin-top: 14px; max-width: 34em; }
+.doldur__not { grid-column: 1 / -1; font-size: 1rem; color: #6d4a35; }
+.tezgah { display: grid; gap: 14px; }
+.tezgah button { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 4px 20px; padding: 0; border: 3px solid var(--yazi); border-radius: 12px; background: #fff; text-align: left; overflow: hidden; transition: transform 0.15s, background-color 0.15s; }
+.tezgah button:hover:not(:disabled) { background: #ffeec0; transform: translateX(6px); }
+.tezgah button:disabled { opacity: 0.55; cursor: default; }
+.tezgah img { width: 116px; height: 116px; object-fit: cover; }
+.tezgah b { display: block; font-size: 1.35rem; line-height: 1.2; }
+.tezgah span span { display: block; padding-right: 14px; font-size: 1.02rem; line-height: 1.35; }
+
+.sandik { padding: clamp(14px, 1.8vw, 24px); border-radius: 10px; background: repeating-linear-gradient(0deg, #d9a765 0 58px, #b98243 58px 61px); box-shadow: inset 0 0 0 4px #a06c33, 0 34px 50px -30px rgba(60, 25, 5, 0.8); }
+.sandik__gozler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px; border-radius: 6px; background: #8d5c29; }
+.goz { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: #6a4119; box-shadow: inset 0 14px 22px -6px rgba(0, 0, 0, 0.65); overflow: hidden; }
+.goz:disabled { cursor: default; }
+.goz i { position: absolute; inset: 0; background-size: cover; background-position: center; clip-path: circle(0 at 50% 50%); }
+.goz.is-dolu i { clip-path: circle(75% at 50% 50%); transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.goz.is-dolu::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 10px 16px -6px rgba(0, 0, 0, 0.6); }
+.goz.is-sirada { box-shadow: inset 0 14px 22px -6px rgba(0, 0, 0, 0.65), 0 0 0 4px var(--gunes); }
+.sandik__alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 16px; padding: 18px 20px 22px; border-radius: 6px; background: var(--kagit); }
+.sandik__alt p { flex: 1 1 14em; line-height: 1.4; white-space: pre-line; }
+
+/* Yol */
+.yol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--gunes); }
+.yol img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+.yol > div { padding: clamp(48px, 7vw, 104px) var(--yan) clamp(48px, 7vw, 104px) clamp(24px, 5vw, 80px); }
+.yol li { margin-top: 26px; max-width: 30em; }
+.yol b { display: block; font-size: 1.35rem; }
+
+.toptan { padding: clamp(64px, 9vw, 120px) var(--yan); background: var(--kayisi); }
+.toptan h2 { color: var(--yazi); }
+.toptan p { max-width: 32em; margin: 18px 0 28px; }
+.toptan .toptan__adres { margin: 44px 0 0; }
+
+@media (max-width: 820px) {
+  .etiket { min-height: 0; }
+  .etiket h1 { font-size: 23vw; }
+  .etiket h1 span { margin-left: 0.2em; }
+  .etiket__isin { top: 66%; }
+  .etiket__isin::after { width: 150vw; }
+  .etiket__yigin { height: 230px; width: 150vw; }
+  .doldur, .yol { grid-template-columns: minmax(0, 1fr); }
+  .tezgah button { grid-template-columns: 88px minmax(0, 1fr); gap: 4px 14px; }
+  .tezgah img { width: 88px; height: 100%; min-height: 88px; }
+  .tezgah b { font-size: 1.2rem; }
+  .yol img { min-height: 0; aspect-ratio: 3 / 2; }
+  .yol > div { padding-left: var(--yan); }
+}

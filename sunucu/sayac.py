@@ -23,6 +23,9 @@ SAYFA = {
     "/ornek/kafe/": "Örnek: kafe",
     "/ornek/avukat/": "Örnek: avukat",
     "/ornek/kuafor/": "Örnek: kuaför",
+    "/ornek/kayisi/": "Örnek: kayısı satışı",
+    "/ornek/oto/": "Örnek: oto servis",
+    "/ornek/emlak/": "Örnek: emlak",
 }
 TR = dt.timezone(dt.timedelta(hours=3))
 AY = "Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split()

@@ -9,13 +9,13 @@ I18N.pages = {
   "web": {
     "tr": {
       "docTitle": "Malatya Web Sitesi Tasarımı ve Yaptırma | Harun Reşit Karaca",
-      "docDescription": "Malatya'da işletme, esnaf ve serbest meslek için web sitesi tasarımı. Kafe, avukat ve kuaför örneklerini gez, sürecin nasıl ilerlediğini gör.",
+      "docDescription": "Malatya'da işletme, esnaf ve serbest meslek için web sitesi tasarımı. Kafe, avukat, oto servis, emlak gibi altı örneği gez, sürecin nasıl ilerlediğini gör.",
       "whatsappText": "Merhaba Harun Bey, web sitesi yaptırmak istiyorum.",
       "mailSubject": "Web sitesi yaptırmak istiyorum"
     },
     "en": {
       "docTitle": "Website Design in Malatya | Harun Reşit Karaca",
-      "docDescription": "Websites for businesses and professionals in Malatya and across Türkiye. Explore the café, law office and salon samples and see how the process works.",
+      "docDescription": "Websites for businesses and professionals in Malatya and across Türkiye. Explore six samples, from a café to an estate agent, and see how the process works.",
       "whatsappText": "Hello Harun, I would like a website.",
       "mailSubject": "I would like a website"
     }
@@ -52,7 +52,7 @@ I18N.pages = {
 
 Object.assign(I18N.en, {
   "web.ob": "Look around first, then decide",
-  "web.od": "I made these three sites as samples; the businesses are fictional and the sites are in Turkish. Each one was designed from scratch, not from a template.",
+  "web.od": "I made these sites as samples; the businesses are fictional and the sites are in Turkish. Each one was designed from scratch, not from a template.",
   "web.o1t": "Café",
   "web.o1d": "A menu, table booking and a coffee cup that tells your fortune.",
   "web.o1l": "Visit the café site",
@@ -62,6 +62,15 @@ Object.assign(I18N.en, {
   "web.o3t": "Hair salon",
   "web.o3d": "Pick a service, a day and a time, and your booking appears in the mirror.",
   "web.o3l": "Visit the salon site",
+  "web.o4t": "Apricot shop",
+  "web.o4d": "Customers fill their own box and see the total right away.",
+  "web.o4l": "Visit the apricot shop",
+  "web.o5t": "Car service",
+  "web.o5d": "Play a car noise and see which part it comes from.",
+  "web.o5l": "Visit the car service site",
+  "web.o6t": "Estate agent",
+  "web.o6d": "Drag the clock and watch the sun move through the flat.",
+  "web.o6l": "Visit the estate agent site",
   "web.gercek": "There is real work online too: drshems.com, which I built for a dermatology practice in İzmir.",
   "web.gercekL": "See it in the showcase",
   "mob.db": "Order a coffee",

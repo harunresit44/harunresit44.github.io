@@ -16,6 +16,16 @@
 @font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("font/figtree-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
 @font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("font/figtree-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
 @font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("font/figtree-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Oleo Script"; font-weight: 700; font-display: swap; src: url("font/oleo-script-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Oleo Script"; font-weight: 700; font-display: swap; src: url("font/oleo-script-latin-ext-700.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Cabin"; font-weight: 400 600; font-display: swap; src: url("font/cabin-latin-degisken.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Cabin"; font-weight: 400 600; font-display: swap; src: url("font/cabin-latin-ext-degisken.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("font/sofia-sans-extra-condensed-latin-800.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("font/sofia-sans-extra-condensed-latin-ext-800.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Sofia Sans"; font-weight: 400 700; font-display: swap; src: url("font/sofia-sans-latin-degisken.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Sofia Sans"; font-weight: 400 700; font-display: swap; src: url("font/sofia-sans-latin-ext-degisken.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 600; font-display: swap; src: url("font/familjen-grotesk-latin-degisken.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 600; font-display: swap; src: url("font/familjen-grotesk-latin-ext-degisken.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

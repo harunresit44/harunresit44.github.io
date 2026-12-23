@@ -1,12 +1,17 @@
 // Örnek sitelerin web sitesi sayfasındaki uzun görüntülerini alır (Node 22+, Chrome).
-// Önce klasörde bir yerel sunucu aç, sonra: node scripts/ornek-goruntu.mjs http://127.0.0.1:8765 cikti-klasoru
+// Önce klasörde bir yerel sunucu aç, sonra: node scripts/ornek-goruntu.mjs http://127.0.0.1:8765 cikti-klasoru [ad ...]
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-const [, , kok, cikti] = process.argv;
+const [, , kok, cikti, ...secili] = process.argv;
+// Görüntü alınmadan önce sayfada yapılacaklar
+const ONCE = {
+  kayisi: "[0,1,2,1,0,2].forEach(i=>document.querySelectorAll('.tezgah button')[i].click())",
+  oto: "document.querySelectorAll('.dinle__sesler button')[2].click()",
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-await Promise.all(["kafe", "avukat", "kuafor"].map(async (ad, i) => {
+await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi", "oto", "emlak"]).map(async (ad, i) => {
   const port = 9511 + i;
   const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), "ornek-"))}`, "about:blank"], { stdio: "ignore" });
   let u;
@@ -25,7 +30,8 @@ await Promise.all(["kafe", "avukat", "kuafor"].map(async (ad, i) => {
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await send("Page.navigate", { url: `${kok}/ornek/${ad}/` });
   await sleep(1500);
-  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>.giris,.vitrin{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
+  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>.giris,.vitrin,.etiket,.kapi,.gun{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
+  if (ONCE[ad]) await send("Runtime.evaluate", { expression: ONCE[ad] });
   await sleep(1500);
   const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1200, height: 2500, scale: 1 } });
   fs.writeFileSync(path.join(cikti, ad + ".png"), Buffer.from(r.data, "base64"));
