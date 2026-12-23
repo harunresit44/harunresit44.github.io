@@ -8,7 +8,7 @@ window.AYAR = {
   ad: "Ağırlık Atölyesi",
   telefon: "90 500 000 00 00",
   whatsapp: "90 500 000 00 00",
-  eposta: "merhaba@ornek.com",
+  eposta: "merhaba@ornek.example",
   adres: "Örnek Mahallesi, Deneme Caddesi No: 12, Yeşilyurt / Malatya",
   harita: "",
   saatler: [

@@ -20,7 +20,7 @@
     tanim: "Göl kıyısında dört ahşap ev.",
     telefon: "+90 500 000 00 00",
     whatsapp: "905000000000",
-    eposta: "merhaba@ornek.com",
+    eposta: "merhaba@ornek.example",
     adres: "Örnek Mahallesi, Kıyı Yolu No: 1",
     harita: "",                       // boşsa adresle harita araması açılır
     saatler: "Her gün 09.00 ile 21.00 arası yazabilirsiniz.",

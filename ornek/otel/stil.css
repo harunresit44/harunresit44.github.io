@@ -44,7 +44,7 @@ h3 { font-size: 1.6rem; }
 .bas p { margin: 10px 0 20px; font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
 .bas .dugme { text-shadow: none; }
 
-.gok-cismi { position: absolute; z-index: 1; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; cursor: grab; touch-action: pan-y; }
+.gok-cismi { position: absolute; z-index: 1; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; cursor: grab; touch-action: none; }
 .gok-cismi::after { content: ""; position: absolute; inset: 6px; border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 50%; opacity: 0; transition: opacity 0.2s; }
 .gok-cismi:hover::after, .gok-cismi.tutuluyor::after { opacity: 1; }
 .gok-cismi.tutuluyor { cursor: grabbing; }
