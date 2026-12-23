@@ -186,7 +186,7 @@ Object.assign(I18N.en, {
   "ard.q1d": "It depends on getting the parts and on where the device will run. We set the schedule together with the parts list.",
   "ard.q2t": "My circuit is ready. Can you write only the code?",
   "ard.q2d": "Yes. Send me the board model and the wiring diagram, or a clear photo of it.",
-  "ard.q3t": "Can it switch a 220-volt device such as a motor?",
+  "ard.q3t": "Can it switch a 220-volt device such as a motor or pump?",
   "ard.q3d": "Yes, through a relay. An electrician should do the wiring on the mains side.",
   "ard.q4t": "Who are the lessons for?",
   "ard.q4d": "For children starting out with Scratch and students moving on to Arduino. We find the right level in the first lesson.",
