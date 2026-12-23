@@ -766,6 +766,7 @@ a {
 }
 
 .footer__hizmet [aria-current] {
+  color: var(--text);
   border-color: transparent;
   background: var(--line);
 }

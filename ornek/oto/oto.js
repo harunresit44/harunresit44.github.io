@@ -125,7 +125,11 @@
     sonuc.appendChild(el("p", "", s.soyle));
 
     var AC = window.AudioContext || window.webkitAudioContext;
-    if (!ctx && AC) ctx = new AC();
+    if (!ctx && AC) {
+      // iPhone sessiz moddayken de çalsın (destekleyen tarayıcılarda)
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      ctx = new AC();
+    }
     var hz = ctx ? ctx.sampleRate : 44100;
     var a = s.veri || (s.veri = uret(s.id, hz));
     var parca = araba.querySelector('[data-ses="' + s.id + '"]');
