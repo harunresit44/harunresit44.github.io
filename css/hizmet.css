@@ -1,0 +1,93 @@
+/* =============================================================
+   HİZMET SAYFALARI (hizmetler/...): örnekler, kapsam, süreç, sorular
+   Renkler ve yazı styles.css'ten, dönen nesne sahne.css'ten gelir.
+   ============================================================= */
+:root { --bakir: #b0692a; }
+:root[data-theme="dark"] { --bakir: #d29a5c; }
+
+.bolum { padding-top: clamp(88px, 11vw, 152px); }
+.bolum__baslik {
+  max-width: 16em;
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.bolum__ust p { max-width: 38em; margin-top: 18px; color: var(--muted); font-size: 1.15rem; }
+
+/* --- Örnek siteler: üstüne gelince sayfa pencerenin içinde aşağı kayar --- */
+.ornekler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); margin-top: clamp(36px, 5vw, 60px); }
+.ornek h3 { margin-top: 22px; font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+.ornek p { margin-top: 8px; color: var(--muted); }
+.ornek .link { margin-top: 4px; }
+.ornek__pencere { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #ece6dc; box-shadow: 0 30px 60px -34px rgba(28, 24, 21, 0.55); }
+.ornek__cubuk { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; }
+.ornek__cubuk i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.ornek__cubuk i:nth-child(2) { background: #febc2e; }
+.ornek__cubuk i:nth-child(3) { background: #28c840; }
+.ornek__ekran { display: block; position: relative; aspect-ratio: 10 / 11; overflow: hidden; }
+.ornek__ekran img { position: absolute; top: 0; left: 0; width: 100%; height: auto; transition: transform 0.9s var(--ease); }
+/* Görsel 760x1583, pencere 10:11: görünmeyen kısım görselin boyunun yaklaşık %47'si */
+.ornek__ekran.is-gez img,
+.ornek:hover .ornek__ekran img { transform: translateY(-47%); transition: transform 5.5s cubic-bezier(0.35, 0, 0.35, 1); }
+.ornekler__gercek { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* --- Kapsam --- */
+.kapsam { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 88px); margin: clamp(32px, 4vw, 52px) 0 0; }
+.kapsam > div { padding: 24px 0 26px; border-top: 1px solid var(--line); }
+.kapsam dt { font-size: 1.3rem; letter-spacing: -0.015em; }
+.kapsam dd { margin: 6px 0 0; max-width: 32em; color: var(--muted); }
+
+/* --- Süreç: adımları bakır yol bağlar, her adım bir lehim noktası --- */
+.surec { counter-reset: adim; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(36px, 5vw, 60px) 0 0; padding: 0; list-style: none; }
+.surec li { counter-increment: adim; position: relative; padding: 76px clamp(16px, 2vw, 28px) 0 0; }
+.surec li::before {
+  content: counter(adim);
+  position: absolute; top: 0; left: 0; z-index: 1;
+  display: grid; place-items: center; width: 50px; height: 50px;
+  border: 3px solid var(--bakir); border-radius: 50%; background: var(--bg); color: var(--text);
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.surec li:not(:last-child)::after { content: ""; position: absolute; top: 23.5px; left: 50px; right: 0; height: 3px; background: var(--bakir); }
+.surec h3 { font-size: 1.3rem; font-weight: 400; letter-spacing: -0.015em; line-height: 1.25; }
+.surec p { margin-top: 8px; color: var(--muted); font-size: 1rem; }
+
+/* --- İkili karşılaştırma --- */
+.ikili { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 52px); border: 1px solid var(--line); border-radius: 18px; }
+.ikili > div { padding: clamp(24px, 3.4vw, 44px); }
+.ikili > div + div { border-left: 1px solid var(--line); }
+.ikili h3 { font-size: 1.6rem; font-weight: 400; letter-spacing: -0.02em; }
+.ikili ul { margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); }
+.ikili li { position: relative; padding: 9px 0 9px 26px; }
+.ikili li::before { content: ""; position: absolute; left: 2px; top: 1.18em; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--bakir); }
+.ikili__son { margin-top: 22px; }
+
+/* --- Sorular --- */
+.sss { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(32px, 6vw, 88px); align-items: start; }
+.sss details { border-top: 1px solid var(--line); }
+.sss details:last-child { border-bottom: 1px solid var(--line); }
+.sss summary { position: relative; padding: 20px 48px 20px 0; font-size: 1.2rem; line-height: 1.35; cursor: pointer; list-style: none; }
+.sss summary::-webkit-details-marker { display: none; }
+.sss summary::before,
+.sss summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 16px; height: 2px; background: var(--bakir); transition: transform 0.25s var(--ease); }
+.sss summary::after { transform: rotate(90deg); }
+.sss details[open] summary::after { transform: rotate(0); }
+.sss summary:hover { color: var(--accent); }
+.sss details p { padding: 0 48px 24px 0; max-width: 38em; color: var(--muted); }
+
+.contact__statement { font-weight: 400; }
+/* İletişim'in sağındaki nesne bölümün içinde kalsın (taşarsa altında beyaz kenar görünür) */
+.sahne__ray--about .sahne__rig { --S: min(27vw, 46vh, 340px); top: calc(62% - var(--S) / 2); }
+
+@media (max-width: 900px) {
+  .surec { grid-template-columns: minmax(0, 1fr); }
+  .surec li { min-height: 112px; padding: 10px 0 32px 74px; }
+  .surec li:not(:last-child)::after { top: 50px; bottom: 0; left: 23.5px; right: auto; width: 3px; height: auto; }
+  .sss { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .ornekler { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .kapsam, .ikili { grid-template-columns: minmax(0, 1fr); }
+  .ikili > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}

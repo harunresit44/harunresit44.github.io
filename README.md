@@ -27,6 +27,12 @@ benimsite/
 ├─ js/sahne.js         Dönen nesnelerin mantığı (sıra, geçiş, oynatma)
 ├─ scripts/            sahne-video-hazirla.py: üretilen videoyu ek yersiz, akıcı döngüye çevirir
 ├─ assets/             favicon.svg, og-image.png, fonts/ (Inter), img/sahne/ (nesne videoları)
+├─ hizmetler/          Hizmet sayfaları: web-sitesi, mobil-uygulama, arduino
+├─ css/hizmet.css      Hizmet sayfalarının ortak stili; js/i18n-hizmet.js İngilizceleri
+├─ js/telefon.js       Mobil uygulama sayfasındaki denenebilir telefon (+ css/telefon.css)
+├─ js/sera.js          Arduino sayfasındaki sera simülasyonu (+ css/sera.css)
+├─ ornek/              Örnek siteler: kafe, avukat, kuafor (kurgu işletmeler, Google'a kapalı)
+├─ js/sayac.js         Çerezsiz ziyaret sayacı; sunucu tarafı sunucu/ klasöründe
 ├─ robots.txt          Tarama izni + sitemap adresi
 └─ sitemap.xml         Site haritası
 ```
@@ -173,7 +179,7 @@ Adres: `https://harunresitkaraca.com.tr/`. Değişirse şurada güncelle: `index
 
 ## Güvenlik
 
-Statik site: veri tabanı, form, giriş, çerez ve üçüncü taraf script yok.
+Statik site: veri tabanı, giriş, çerez ve üçüncü taraf script yok. Ziyaret sayacı kimlik tutmaz.
 
 - Sayfaya basılan her metin `esc()` ile kaçırılır (`js/main.js`).
 - Bağlantılar `safeUrl()` ile yalnızca `http`, `https`, `mailto` ve site içi adreslere izin verir.
@@ -193,7 +199,9 @@ Site statik dosyalardan oluşur. Depo: `harunresit44/harunresit44.github.io`, da
 git add . ; git commit -m "içerik güncellendi" ; git push
 ```
 
-Yerelde denemek için klasörde `index.html`'i çift tıklaman yeterli.
+Ana sayfayı yerelde görmek için `index.html`'i çift tıklaman yeterli. Hizmet sayfaları ve örnek
+siteler `/css/...` gibi kök adresler kullandığı için yerel sunucu ister: klasörde
+`python -m http.server 8000` çalıştır, `http://localhost:8000` adresini aç.
 
 ### Sunucu (Aralık 2026'dan beri)
 
@@ -212,6 +220,39 @@ Site, `zombanza.com` (zombi-oyun) ile **aynı sunucuda** çalışır (Ubuntu 24.
   kopyalar (README, `.git`, tasarım notları yayına gitmez). Kendi kullanıcısıyla (`benimsite`)
   çalışır. Bakmak için: `journalctl -t benimsite -n 5`.
 - DNS: Vulut panelinde `@` ve `www` A kayıtları `164.37.236.180`.
+
+- **Yayına giden klasörler** `deploy.sh` ve `deploy-deneme.sh` içindeki `--include` listesinde yazar.
+  Yeni bir kök klasör eklersen oraya da ekle, yoksa sunucuya gitmez.
+- **Deneme adresi:** `deneme` dalına push edilen her şey `deneme.harunresitkaraca.com.tr`'de görünür.
+
+### Ziyaret sayacı
+
+`js/sayac.js` sayfa açılınca ve WhatsApp ya da e-posta bağlantısına basılınca `/say` adresine küçük bir
+istek yollar. Çerez yok, kimlik yok; Caddy bu isteği IP ve tarayıcı bilgisini silerek kaydeder. Sunucuda
+`benimsite-sayac@<site>.timer` beş dakikada bir `sunucu/sayac.py`'yi çalıştırır, günlük toplamlardan
+rakam sayfasını üretir. Rakam sayfasının adresi gizlidir ve **bu depoya yazılmaz** (depo herkese açık);
+sunucuda `/etc/caddy/benimsite/sayac-<site>.caddy` içinde durur. O sayfayı açan cihaz artık sayılmaz,
+sayfanın altındaki düğmeyle geri alınır. Yeni bir sayfa eklersen `sayac.py` içindeki `SAYFA` listesine
+de ekle, yoksa sayılmaz.
+
+| Sunucudaki yer | Ne |
+|---|---|
+| `/opt/benimsite-sayac/sayac.py` | özet betiği (`sunucu/sayac.py`'nin kopyası, elle güncellenir) |
+| `/etc/caddy/benimsite/sayac-<site>.caddy` | `sunucu/sayac.caddy`'den üretilen ayar, site bloğuna `import` edilir |
+| `/var/log/caddy/sayac-<site>.log` | ham kayıt (en çok 5 MB × 6, eskisi silinir) |
+| `/var/lib/benimsite-sayac/<site>.json` | günlük toplamlar |
+
+## Hizmet sayfaları ve örnek siteler
+
+Türkçe metinler `hizmetler/<ad>/index.html` içinde, İngilizceleri `js/i18n-hizmet.js` içinde aynı
+anahtarla. Sayfa başlığı, açıklaması ve hazır WhatsApp mesajı aynı dosyadaki `I18N.pages`'te. Üst menü,
+alt bilgi ve simgeler `index.html`'den kopyadır: orada değişirse üç sayfada da değiştir.
+
+Örnek siteler birbirinden bağımsızdır; ortak olan yalnız `ornek/ornek.css` ve `ornek/ornek.js`
+("örnek çalışma" şeridi). Hiçbir düğmeleri gerçek işlem yapmaz. Fotoğraflar Unsplash'ten, yazı tipleri
+açık lisanslı (SIL OFL). Birini değiştirince kart görüntüsünü yenile: yerel sunucu açıkken
+`node scripts/ornek-goruntu.mjs http://127.0.0.1:8000 <klasör>`, çıkanları
+`assets/img/vaka/ornek-<ad>.webp` olarak koy ve sayfadaki `?v=` sayısını artır.
 
 ## Bilinen sınır
 

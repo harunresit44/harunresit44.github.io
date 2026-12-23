@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salon Ayna (örnek kuaför sitesi) | Harun Reşit Karaca</title>
+    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek kuaför sitesi. Salon Ayna gerçek bir işletme değildir." />
+    <!-- Kurgu bir işletme olduğu için aramalara kapalı -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1c1815" />
+    <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ornek/ornek.css?v=1" />
+    <link rel="stylesheet" href="/ornek/kuafor/kuafor.css?v=1" />
+  </head>
+  <body>
+    <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
+      <p><b>Örnek çalışma.</b> Salon Ayna gerçek bir işletme değil, siteyi Harun Reşit Karaca hazırladı.</p>
+      <nav aria-label="Örnek siteler">
+        <a href="/hizmetler/web-sitesi/#ornekler">Diğer örnekler</a>
+        <a href="/hizmetler/web-sitesi/#contact">Böyle bir site istiyorum</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="vitrin">
+        <div class="aynalar" aria-hidden="true">
+          <div class="ayna ayna--1"><img src="/ornek/kuafor/img/bakir.webp" alt="" width="900" height="1350" fetchpriority="high" /></div>
+          <div class="ayna ayna--2"><img src="/ornek/kuafor/img/salon.webp" alt="" width="988" height="871" /></div>
+          <div class="ayna ayna--3"><img src="/ornek/kuafor/img/dalga.webp" alt="" width="1000" height="1777" /></div>
+        </div>
+        <div class="vitrin__yazi">
+          <h1>Salon Ayna</h1>
+          <p>Kesim, renk ve bakım. Koltuğa oturmadan önce konuşuruz, aynaya birlikte bakarız.</p>
+          <a class="hap" href="#randevu">Saatini seç</a>
+        </div>
+        <div class="vitrin__yansi" aria-hidden="true">
+          <div class="vitrin__yazi">
+            <p class="h1">Salon Ayna</p>
+            <p>Kesim, renk ve bakım. Koltuğa oturmadan önce konuşuruz, aynaya birlikte bakarız.</p>
+            <span class="hap">Saatini seç</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="randevu" id="randevu">
+        <div class="randevu__secim">
+          <h2>Randevunu üç dokunuşta al</h2>
+          <fieldset><legend>Ne yaptıralım?</legend><div class="secenek" id="r-hizmet"></div></fieldset>
+          <fieldset><legend>Hangi gün?</legend><div class="secenek" id="r-gun"></div></fieldset>
+          <fieldset><legend>Saat kaçta?</legend><div class="secenek" id="r-saat"></div></fieldset>
+        </div>
+        <div class="kadran" aria-live="polite">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <circle class="kadran__iz" cx="150" cy="150" r="140" />
+            <circle class="kadran__dolu" id="kadran" cx="150" cy="150" r="140" pathLength="100" />
+          </svg>
+          <div class="kadran__ic">
+            <p id="r-ozet"></p>
+            <button class="hap" id="r-onay" type="button" disabled>Randevuyu iste</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="galeri">
+        <img src="/ornek/kuafor/img/salon.webp" alt="Koyu yeşil duvarda yuvarlak aynalar ve siyah kuaför koltukları" width="988" height="871" loading="lazy" />
+        <img src="/ornek/kuafor/img/kose.webp" alt="Salonun girişinde bitkiler" width="870" height="580" loading="lazy" />
+        <div class="galeri__yazi">
+          <h2>Üç koltuk, tek tek ilgi</h2>
+          <p>Aynı saate iki kişi yazmıyoruz. Bu yüzden beklemezsin, biz de acele etmeyiz.</p>
+          <p>Salı ile pazar arası, 10.00 ile 20.00 arası açığız.</p>
+          <p>Örnek Mahallesi, Deneme Sokak 3, Malatya</p>
+          <button class="hap hap--cizgi" type="button" data-ornek="Gerçek sitede burada harita ve yol tarifi açılır.">Yol tarifi al</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/ornek/ornek.js?v=1"></script>
+    <script src="/ornek/kuafor/kuafor.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

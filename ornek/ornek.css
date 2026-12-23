@@ -1,0 +1,81 @@
+/* Örnek sitelerin ortak parçaları: üstteki "örnek çalışma" bandı, bilgi balonu, sıfırlama.
+   Her örneğin kendi görünümü kendi klasöründeki css dosyasında. */
+@font-face { font-family: "Fraunces"; font-weight: 900; font-display: swap; src: url("font/fraunces-latin-900.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Fraunces"; font-weight: 900; font-display: swap; src: url("font/fraunces-latin-ext-900.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("font/instrument-sans-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("font/instrument-sans-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url("font/instrument-sans-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url("font/instrument-sans-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Spectral"; font-weight: 400; font-display: swap; src: url("font/spectral-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Spectral"; font-weight: 400; font-display: swap; src: url("font/spectral-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Spectral"; font-weight: 600; font-display: swap; src: url("font/spectral-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Spectral"; font-weight: 600; font-display: swap; src: url("font/spectral-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Unbounded"; font-weight: 300; font-display: swap; src: url("font/unbounded-latin-300.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Unbounded"; font-weight: 300; font-display: swap; src: url("font/unbounded-latin-ext-300.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("font/figtree-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("font/figtree-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("font/figtree-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("font/figtree-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; line-height: 1.6; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* Ziyaretçi bunun örnek olduğunu her an görsün: bant ekranın üstünde kalır */
+.ornek-bant {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  background: #1c1815;
+  color: #f6f3ee;
+  font: 400 0.9rem/1.35 "Instrument Sans", system-ui, sans-serif;
+}
+.ornek-bant p { padding: 10px 0; }
+.ornek-bant b { font-weight: 600; color: #f0b45c; }
+.ornek-bant nav { display: flex; gap: 0 22px; }
+.ornek-bant a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 0.3em; }
+.ornek-bant a:hover { color: #f0b45c; }
+
+.ornek-balon {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 70;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: #1c1815;
+  color: #f6f3ee;
+  font: 400 1rem/1.4 "Instrument Sans", system-ui, sans-serif;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+.ornek-balon.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  /* Kaydırınca açıklama satırı yukarıda kalır, bağlantılar ekranda durur */
+  .ornek-bant { top: -44px; padding: 0 16px; font-size: 0.82rem; }
+  .ornek-bant p { min-height: 44px; padding: 8px 0 0; }
+  .ornek-bant a { min-height: 40px; }
+  html { scroll-padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

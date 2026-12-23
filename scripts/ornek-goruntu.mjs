@@ -1,0 +1,35 @@
+// Örnek sitelerin web sitesi sayfasındaki uzun görüntülerini alır (Node 22+, Chrome).
+// Önce klasörde bir yerel sunucu aç, sonra: node scripts/ornek-goruntu.mjs http://127.0.0.1:8765 cikti-klasoru
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+const [, , kok, cikti] = process.argv;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+await Promise.all(["kafe", "avukat", "kuafor"].map(async (ad, i) => {
+  const port = 9511 + i;
+  const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), "ornek-"))}`, "about:blank"], { stdio: "ignore" });
+  let u;
+  for (let n = 0; n < 60 && !u; n++) {
+    try { u = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl; } catch {}
+    await sleep(150);
+  }
+  const ws = new WebSocket(u);
+  await new Promise((r) => (ws.onopen = r));
+  let id = 0;
+  const bekle = new Map();
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); bekle.get(d.id)?.(d.result); };
+  const send = (method, params = {}) => new Promise((r) => { bekle.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+  await send("Page.enable");
+  await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 860, deviceScaleFactor: 1, mobile: false });
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await send("Page.navigate", { url: `${kok}/ornek/${ad}/` });
+  await sleep(1500);
+  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>.giris,.vitrin{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
+  await sleep(1500);
+  const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1200, height: 2500, scale: 1 } });
+  fs.writeFileSync(path.join(cikti, ad + ".png"), Buffer.from(r.data, "base64"));
+  ws.close();
+  chrome.kill();
+}));
+process.exit(0);

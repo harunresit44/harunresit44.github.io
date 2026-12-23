@@ -1,0 +1,39 @@
+# Ziyaret sayacı. Site bloğunun içine "import" ile girer; __SITE__ ve __ANAHTAR__ kurulumda dolar.
+# __ANAHTAR__ rakam sayfasının gizli adresidir, bu depoya YAZILMAZ (depo herkese açık).
+
+# Yalnız /say istekleri kaydedilir; IP, tarayıcı bilgisi ve başlıklar kayda hiç girmez.
+log {
+	output file /var/log/caddy/sayac-__SITE__.log {
+		mode 0640
+		roll_size 5MiB
+		roll_keep 5
+	}
+	format filter {
+		wrap json
+		fields {
+			request>remote_ip delete
+			request>remote_port delete
+			request>client_ip delete
+			request>headers delete
+			request>tls delete
+			resp_headers delete
+			user_id delete
+		}
+	}
+}
+@sayac_disi not path /say
+log_skip @sayac_disi
+
+handle /say {
+	header Cache-Control "no-store"
+	respond 204
+}
+handle_path /rakamlar/__ANAHTAR__/* {
+	root * /var/lib/benimsite-sayac/__SITE__
+	header {
+		Cache-Control "no-store"
+		Referrer-Policy "no-referrer"
+		X-Robots-Tag "noindex, nofollow"
+	}
+	file_server
+}

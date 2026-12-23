@@ -1,0 +1,71 @@
+/* Sera simülasyonu (js/sera.js) */
+.sera { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 20px clamp(20px, 3vw, 40px); margin-top: clamp(32px, 4vw, 52px); }
+.sera__resim { align-self: start; }
+.sera__resim svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.sera__ayar { display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 3vw, 36px); }
+.sera__kod { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); border-radius: 18px; background: #211d1a; color: #d9cfc2; overflow: hidden; }
+
+.surgu { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; font-size: 1.15rem; }
+.surgu output { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.surgu input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: grab; touch-action: pan-y; }
+.surgu input:active { cursor: grabbing; }
+.surgu input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--bakir) var(--dolu, 50%), var(--line) var(--dolu, 50%)); }
+.surgu input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--bakir) var(--dolu, 50%), var(--line) var(--dolu, 50%)); }
+.surgu input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border: 4px solid var(--bakir); border-radius: 50%; background: var(--bg); box-shadow: 0 6px 14px -4px rgba(60, 30, 5, 0.5); }
+.surgu input::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border: 4px solid var(--bakir); border-radius: 50%; background: var(--bg); }
+
+.sera pre { margin: 0; padding: 22px 0; font: 400 0.95rem/1.7 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; overflow-x: auto; }
+.sera pre span { display: block; padding: 0 26px; white-space: pre; transition: background-color 0.3s, color 0.3s; }
+.sera pre span.is-on { background: rgba(240, 162, 60, 0.2); color: #ffc977; box-shadow: inset 4px 0 0 #f0a23c; }
+.sera__seri { padding: 24px 26px; background: #15120f; color: #7fe0c0; font: 400 1rem/1.5 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+.sera__seri b { display: block; margin-bottom: 8px; color: #a79b8c; font: 600 0.95rem var(--font); }
+
+/* --- Resmin canlı parçaları; değerler js'ten (--gun, --kuru, --civa) --- */
+.sera__gok { opacity: calc(0.08 + var(--gun, 0.7) * 0.92); }
+.sera__yildiz { opacity: calc(1 - var(--gun, 0.7) * 2.2); }
+.sera__gunes { opacity: calc(var(--gun, 0.7) * 1.6); transform: translateY(calc((1 - var(--gun, 0.7)) * 150px)); }
+.sera__sap { fill: none; stroke: #4c7a34; stroke-width: 5; stroke-linecap: round; }
+.sera__yaprak { fill: color-mix(in srgb, #4f9a3e, #b79a45 calc(var(--kuru, 0) * 100%)); transform: rotate(calc(var(--kuru, 0) * 62deg)); transform-origin: 0 0; transition: transform 0.9s var(--ease); }
+.sera__meyve { fill: #d8412f; }
+.sera__toprak { fill: color-mix(in srgb, #3d2414, #b98c5c calc(var(--kuru, 0) * 100%)); }
+.sera__civa { transform: scaleY(var(--civa, 0.6)); transform-origin: 483px 304px; }
+.sera__damla { fill: #49a7dc; opacity: 0; }
+.sera__huzme { opacity: 0; transition: opacity 0.4s; }
+.sera__ampul { fill: #8d969b; transition: fill 0.3s; }
+.sera__hava { opacity: 0; stroke-dasharray: 14 10; transition: opacity 0.3s; }
+.sera__kablo path { fill: none; stroke: #6f4a2a; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.sera__kablo .sera__akim { opacity: 0; stroke: #ffb648; stroke-dasharray: 7 13; }
+.sera__isik { fill: #35555a; }
+.sera__hale { fill: #ffd15c; opacity: 0; }
+
+.is-lamba .sera__huzme { opacity: 1; }
+.is-lamba .sera__ampul { fill: #ffe89a; }
+.is-fan .sera__hava, .is-pompa .sera__damla { opacity: 1; }
+.is-fan [data-k="fan"] .sera__akim, .is-pompa [data-k="pompa"] .sera__akim, .is-lamba [data-k="lamba"] .sera__akim { opacity: 1; animation: seraAkim 0.9s linear infinite; }
+.is-fan [data-k="fan"] .sera__isik, .is-pompa [data-k="pompa"] .sera__isik, .is-lamba [data-k="lamba"] .sera__isik { fill: #ffe27a; }
+.is-fan [data-k="fan"] .sera__hale, .is-pompa [data-k="pompa"] .sera__hale, .is-lamba [data-k="lamba"] .sera__hale { opacity: 0.45; }
+.sera__pervane { animation: seraDon 0.55s linear infinite paused; }
+.is-fan .sera__pervane { animation-play-state: running; }
+.is-fan .sera__hava { animation: seraHava 0.7s linear infinite; }
+.is-pompa .sera__damla { animation: seraDamla 0.9s linear infinite; }
+.is-dur * { animation-play-state: paused !important; }
+.sera__seri span { display: block; }
+.sera__seri span:nth-of-type(n + 2) { opacity: 0.62; }
+@keyframes seraAkim { to { stroke-dashoffset: -20; } }
+@keyframes seraDon { to { transform: rotate(360deg); } }
+@keyframes seraHava { to { stroke-dashoffset: -24; } }
+@keyframes seraDamla { from { transform: none; } 85% { opacity: 1; } to { transform: translateY(104px); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .sera { grid-template-columns: minmax(0, 1fr); }
+  .sera__ayar { gap: 14px; }
+  .sera__resim { margin: 0 calc(var(--gutter) * -1); overflow: hidden; }
+  .sera__kod { grid-template-columns: minmax(0, 1fr); }
+  .sera pre { font-size: 0.82rem; padding: 18px 0; }
+  .sera pre span { padding: 0 16px; }
+  .sera__seri { min-height: 196px; }
+}
+@media (max-width: 760px) {
+  /* Resim kenardan kenara ve biraz yakından: kart ile sera okunur kalsın */
+  .sera__resim svg { width: 112%; margin-left: -9%; }
+}

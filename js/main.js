@@ -61,8 +61,14 @@
     return value == null ? "" : value;
   }
 
+  // Hizmet sayfalarının (hizmetler/...) kendi başlığı ve mesaj metinleri var:
+  // <body data-page="web"> ise i18n-hizmet.js > I18N.pages.web
+  var pageName = document.body ? document.body.getAttribute("data-page") : null;
+  var pageText = (pageName && I18N.pages && I18N.pages[pageName]) || null;
+
   // JS'in ürettiği metinler (i18n.js > runtime)
   function rt(key) {
+    if (pageText && pageText[lang] && pageText[lang][key] != null) return pageText[lang][key];
     var table = I18N.runtime[lang] || I18N.runtime.tr;
     return table[key] != null ? table[key] : I18N.runtime.tr[key] || "";
   }
@@ -188,6 +194,9 @@
           esc(t(service.description)) +
           "</p>" +
           tagLine(service.tags) +
+          (service.page
+            ? '<p class="service__more"><a class="link" href="' + esc(safeUrl(service.page)) + '">' + esc(t(service.more)) + "</a></p>"
+            : "") +
           "</article>"
         );
       })

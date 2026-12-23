@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deniz Örnek Avukatlık Bürosu (örnek avukat sitesi) | Harun Reşit Karaca</title>
+    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek avukatlık bürosu sitesi. Büro ve kişi kurgudur." />
+    <!-- Kurgu bir büro olduğu için aramalara kapalı -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1c1815" />
+    <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ornek/ornek.css?v=1" />
+    <link rel="stylesheet" href="/ornek/avukat/avukat.css?v=1" />
+  </head>
+  <body>
+    <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
+      <p><b>Örnek çalışma.</b> Büro ve avukat kurgudur, siteyi Harun Reşit Karaca hazırladı.</p>
+      <nav aria-label="Örnek siteler">
+        <a href="/hizmetler/web-sitesi/#ornekler">Diğer örnekler</a>
+        <a href="/hizmetler/web-sitesi/#contact">Böyle bir site istiyorum</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="kapak">
+        <p class="kapak__ad">Av. Deniz Örnek</p>
+        <h1>Görüşmeye hazırlıklı gelin.</h1>
+        <p class="kapak__alt">Malatya'da avukatlık bürosu. İlk görüşmeye hangi belgeleri getireceğinizi aşağıdaki raftan öğrenebilirsiniz.</p>
+        <a class="kapak__bag" href="#raf">Konunuzu seçin</a>
+        <img src="/ornek/avukat/img/defter.webp" alt="Masada üst üste üç ciltli kitap ve açık bir not defteri" width="1300" height="731" fetchpriority="high" />
+      </section>
+
+      <section class="raf" id="raf">
+        <h2>Konunuzun cildini çekin</h2>
+        <div class="raf__kitaplar" role="group" aria-label="Hukuk alanları"></div>
+        <div class="raf__tahta" aria-hidden="true"></div>
+        <article class="sayfa" id="sayfa" aria-live="polite"></article>
+        <p class="raf__not">Bu liste genel bilgi içindir, hukuki görüş yerine geçmez.</p>
+      </section>
+
+      <section class="buro">
+        <div>
+          <h2>Büro</h2>
+          <p>Görüşmeler randevuyla yapılır. Randevu alırken konunuzu bir iki cümleyle anlatmanız yeterlidir; ayrıntılar görüşmede konuşulur.</p>
+          <p>Anlattıklarınız avukatlık mesleğinin sır saklama yükümlülüğü altındadır.</p>
+        </div>
+        <dl>
+          <div><dt>Adres</dt><dd>Örnek Mahallesi, Deneme Caddesi 1, Malatya</dd></div>
+          <div><dt>Görüşme saatleri</dt><dd>Hafta içi 09.00 ile 18.00 arası</dd></div>
+          <div><dt>Baro kaydı</dt><dd>Gerçek sitede sicil numarası burada yer alır</dd></div>
+        </dl>
+        <button type="button" data-ornek="Gerçek sitede burada randevu talebi e-postayla büroya gider.">Randevu iste</button>
+      </section>
+    </main>
+
+    <script src="/ornek/ornek.js?v=1"></script>
+    <script src="/ornek/avukat/avukat.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

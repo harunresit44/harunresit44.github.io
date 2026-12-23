@@ -1,0 +1,8 @@
+[Unit]
+Description=benimsite: ziyaret rakamlari, bes dakikada bir (%i)
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=20s
+[Install]
+WantedBy=timers.target

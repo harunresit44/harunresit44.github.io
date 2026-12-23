@@ -1,0 +1,70 @@
+/* Denenebilir uygulama (js/telefon.js): örnek kafenin sipariş uygulaması */
+.dene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 48px clamp(32px, 6vw, 96px); margin-top: clamp(36px, 5vw, 60px); }
+
+.tel {
+  --civit: #222c3d; --safran: #f2b134; --krem: #f8ecd4; --kahve: #33180f; --kirmizi: #a81e28;
+  position: relative; justify-self: center; width: min(100%, 340px); height: 690px;
+  border: 11px solid #17191d; border-radius: 52px; background: var(--krem); color: var(--kahve);
+  box-shadow: 0 0 0 2px #6d7076, inset 0 0 0 2px #000, 0 50px 80px -36px rgba(20, 16, 12, 0.75);
+  overflow: hidden; line-height: 1.35; font-size: 1rem;
+}
+.tel::before { content: ""; position: absolute; top: 10px; left: 50%; z-index: 6; width: 96px; height: 27px; border-radius: 14px; background: #0b0c0e; transform: translateX(-50%); }
+.tel button { font: inherit; color: inherit; cursor: pointer; }
+.tel :focus-visible { outline-color: var(--kirmizi); }
+.tel__ust { padding: 50px 20px 16px; background: var(--civit); color: var(--krem); }
+.tel__marka { display: block; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.04em; color: var(--safran); }
+.tel__damga { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.85rem; }
+.tel__damga i { width: 17px; height: 17px; border: 2px solid var(--safran); border-radius: 50%; }
+.tel__damga i.is-dolu { background: var(--safran); }
+.tel__damga span { margin-left: 5px; }
+
+.tel__liste { margin: 0; padding: 4px 16px 100px; list-style: none; }
+.tel__liste li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(51, 24, 15, 0.18); }
+.tel__liste img { width: 62px; height: 62px; border-radius: 14px; object-fit: cover; }
+.tel__liste b { display: block; font-weight: 600; }
+.tel__liste small { font-size: 0.9rem; color: #6d4a3b; }
+.tel__adet { display: flex; align-items: center; }
+.tel__adet button { width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.tel__adet button span { display: grid; place-items: center; width: 34px; height: 34px; margin: auto; border-radius: 50%; background: var(--kirmizi); color: #fff; font-size: 1.3rem; line-height: 1; }
+.tel__adet output { min-width: 1ch; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tel__siparis {
+  position: absolute; left: 14px; right: 14px; bottom: 20px; min-height: 56px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border: 0; border-radius: 18px; background: var(--kirmizi); color: #fff !important; font-weight: 600 !important; box-shadow: 0 12px 24px -10px rgba(120, 10, 20, 0.8);
+  transition: transform 0.4s var(--ease), opacity 0.3s;
+}
+.tel__siparis:disabled { opacity: 0; transform: translateY(80px); }
+
+.tel__durum { display: flex; flex-direction: column; align-items: center; padding: 26px 22px 0; text-align: center; }
+.tel__halka { position: relative; width: 176px; height: 176px; }
+.tel__halka img { position: absolute; inset: 13px; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+.tel__halka svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 6; stroke: rgba(51, 24, 15, 0.15); }
+.tel__halka svg .is-dolu { stroke: var(--kirmizi); stroke-dasharray: 100; stroke-linecap: round; transition: stroke-dashoffset 1.9s linear; }
+.tel__durum ol { width: 100%; margin: 20px 0 0; padding: 0; list-style: none; text-align: left; }
+.tel__durum li { padding: 9px 0 9px 32px; position: relative; opacity: 0.45; transition: opacity 0.3s; }
+.tel__durum li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 12px; height: 12px; border: 2.5px solid currentColor; border-radius: 50%; }
+.tel__durum li.is-on { opacity: 1; font-weight: 600; }
+.tel__durum li.is-on::before { background: var(--kirmizi); border-color: var(--kirmizi); }
+.tel__yeni { min-height: 48px; margin-top: 12px; padding: 0 22px; border: 2px solid var(--kahve); border-radius: 24px; background: none; font-weight: 600 !important; }
+
+.tel__bildirim {
+  position: absolute; top: 46px; left: 10px; right: 10px; z-index: 5; display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; align-items: center;
+  padding: 13px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.97); color: #1c1815; box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.5);
+  font-size: 0.92rem; transform: translateY(-170%); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+.tel__bildirim:empty { visibility: hidden; }
+.tel__bildirim.is-on { transform: none; }
+.tel__bildirim i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--civit); color: var(--safran); font-style: normal; font-weight: 600; font-size: 1.3rem; }
+.tel__bildirim b { display: block; }
+
+/* Arkada ne oluyor: etkin adım öne çıkar */
+.arkasi { margin: 0; padding: 0; list-style: none; }
+.arkasi li { padding: 22px 0 22px 26px; border-left: 3px solid var(--line); opacity: 0.55; transition: opacity 0.4s, border-color 0.4s; }
+.arkasi li.is-on { border-left-color: var(--bakir); opacity: 1; }
+.arkasi h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+.arkasi p { margin-top: 8px; max-width: 30em; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .dene { grid-template-columns: minmax(0, 1fr); }
+  .arkasi li { opacity: 1; }
+}

@@ -741,6 +741,23 @@ a {
   font-size: 0.9rem;
 }
 
+/* Hizmet sayfalarına bağlantılar */
+.footer__hizmet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  padding-top: 12px;
+}
+
+.footer__hizmet .link {
+  font-size: 0.95rem;
+}
+
+.footer__hizmet [aria-current] {
+  color: var(--muted);
+  text-decoration: none;
+}
+
 .footer__rule {
   height: 1px;
   background: var(--line);

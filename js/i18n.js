@@ -43,6 +43,10 @@ const I18N = {
       "A few sentences are enough. We will sort out the scope, process and timing together.",
 
     "footer.toTop": "Back to top",
+    "footer.sayac": "No cookies. Visits are counted without identifying anyone.",
+    "alt.web": "Websites",
+    "alt.mob": "Mobile apps",
+    "alt.ard": "Arduino and ESP32",
   },
 
   /* --- JavaScript'in ürettiği metinler (HTML'de karşılığı yok) --- */

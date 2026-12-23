@@ -20,15 +20,17 @@
   var hero = document.querySelector(".hero");
   var svc = document.getElementById("services");
   var grid = document.getElementById("services-grid");
-  if (!hero || !svc || !grid) return;
+  if (!hero) return;
+  var home = !!(svc && grid); // hizmet sayfalarında yalnız giriş nesnesi var
 
   var script = document.currentScript;
   var BASE = script && script.src ? script.src.replace(/js\/sahne\.js.*$/, "") : "";
   var IMG = BASE + "assets/img/sahne/";
   var V = "?v=5"; // görseller 30 gün önbellekte: video/görsel değişince artır
   var FILES = { esp: "esp32", web: "laptop", mob: "telefon", ard: "arduino" };
-  var HERO = ["esp", "web", "mob", "ard"];
-  var ABOUT = ["ard", "mob", "esp", "web"];
+  // Hizmet sayfası kendi nesnesini söyler: <section class="hero" data-sahne="ard,esp">
+  var HERO = (hero.getAttribute("data-sahne") || "esp,web,mob,ard").split(",");
+  var ABOUT = home ? ["ard", "mob", "esp", "web"] : HERO.slice().reverse();
   var SWAP_MS = 1100; // css/sahne.css'teki değişim süresinden biraz uzun
 
   var lite = window.matchMedia("(max-width: 760px)");
@@ -112,7 +114,7 @@
       flush(p);
     };
     im.onerror = function () {
-      if (k === "esp") kill(); // görseller yoksa sahne hiç olmasın
+      if (k === HERO[0]) kill(); // görseller yoksa sahne hiç olmasın
     };
     im.src = IMG + FILES[k] + ".webp" + V;
     return p;
@@ -287,9 +289,10 @@
   var heroRay = el("div", "sahne__ray sahne__ray--hero", scene);
   buildSky(heroRay);
   var heroRig = el("div", "sahne__rig", heroRay);
-  var svcRay = el("div", "sahne__ray sahne__ray--svc", scene);
-  var svcRig = el("div", "sahne__rig", el("div", "sahne__pin", svcRay));
-  var about = document.getElementById("about");
+  var svcRay = home && el("div", "sahne__ray sahne__ray--svc", scene);
+  var svcRig = home && el("div", "sahne__rig", el("div", "sahne__pin", svcRay));
+  // Geniş ekranda ikinci nesne: ana sayfada Hakkımda'nın, hizmet sayfasında İletişim'in sağında
+  var about = document.getElementById(home ? "about" : "contact");
   var aboutRay = about && el("div", "sahne__ray sahne__ray--about", scene);
   var aboutRig = about && el("div", "sahne__rig", aboutRay);
   document.body.insertBefore(scene, document.body.firstChild);
@@ -382,7 +385,7 @@
   }
 
   function rowsReady() {
-    if (killed) return;
+    if (killed || !home) return;
     clear();
     var rows = [].slice.call(grid.querySelectorAll(".service"));
     if (!rows.length) return;
@@ -426,14 +429,14 @@
   }
 
   function build() {
-    heroD = new Doner(heroRig, still ? ["esp"] : HERO);
-    if (aboutRig) aboutD = new Doner(aboutRig, still ? ["ard"] : ABOUT); // dar ekranda gizli: hiçbir şey inmez
+    heroD = new Doner(heroRig, still ? [HERO[0]] : HERO);
+    if (aboutRig) aboutD = new Doner(aboutRig, still ? [ABOUT[0]] : ABOUT); // dar ekranda gizli: hiçbir şey inmez
     rowsReady();
   }
 
   function start() {
     build();
-    if ("MutationObserver" in window) {
+    if (home && "MutationObserver" in window) {
       new MutationObserver(rowsReady).observe(grid, { childList: true }); // dil değişince satırlar yeniden çizilir
     }
   }
@@ -463,7 +466,8 @@
       if (svcD) svcD.destroy();
       if (aboutD) aboutD.destroy();
       svcD = aboutD = null;
-      heroRig.textContent = svcRig.textContent = "";
+      heroRig.textContent = "";
+      if (svcRig) svcRig.textContent = "";
       if (aboutRig) aboutRig.textContent = "";
       build();
     });

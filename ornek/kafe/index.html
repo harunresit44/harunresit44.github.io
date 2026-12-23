@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telveli Kahve (örnek kafe sitesi) | Harun Reşit Karaca</title>
+    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek kafe sitesi. Telveli Kahve gerçek bir işletme değildir." />
+    <!-- Kurgu bir işletme olduğu için aramalara kapalı -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1c1815" />
+    <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ornek/ornek.css?v=1" />
+    <link rel="stylesheet" href="/ornek/kafe/kafe.css?v=1" />
+  </head>
+  <body>
+    <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
+      <p><b>Örnek çalışma.</b> Telveli Kahve gerçek bir işletme değil, siteyi Harun Reşit Karaca hazırladı.</p>
+      <nav aria-label="Örnek siteler">
+        <a href="/hizmetler/web-sitesi/#ornekler">Diğer örnekler</a>
+        <a href="/hizmetler/web-sitesi/#contact">Böyle bir site istiyorum</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="giris">
+        <img class="giris__foto" src="/ornek/kafe/img/masa.webp" alt="Mavi masada iki fincan Türk kahvesi ve bakır cezve" width="1130" height="1065" fetchpriority="high" />
+        <div class="giris__yazi">
+          <p class="giris__ad">Telveli</p>
+          <h1>Kahveyi közde pişiriyoruz, acele etmiyoruz.</h1>
+          <p class="giris__alt">Her gün 08.00 ile 23.00 arası. Kahvenin yanına lokum bizden.</p>
+          <div class="giris__dugmeler">
+            <a class="dugme" href="#menu">Menüye bak</a>
+            <a class="dugme dugme--bos" href="#fal">Falıma bak</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="kilim" aria-hidden="true"></div>
+
+      <section class="menu" id="menu">
+        <div class="menu__liste">
+          <h2>Menü</h2>
+          <h3>Cezveden</h3>
+          <dl>
+            <div><dt>Türk kahvesi<span>Az, orta, şekerli</span></dt><dd>90 ₺</dd></div>
+            <div><dt>Menengiç kahvesi<span>Sütle pişer, kafeinsiz</span></dt><dd>110 ₺</dd></div>
+            <div><dt>Dibek kahvesi<span>Taş dibekte dövülmüş</span></dt><dd>100 ₺</dd></div>
+          </dl>
+          <h3>Yanına</h3>
+          <dl>
+            <div><dt>Fıstıklı baklava<span>İki dilim</span></dt><dd>180 ₺</dd></div>
+            <div><dt>Kayısılı kek<span>Malatya kayısısıyla, günlük</span></dt><dd>130 ₺</dd></div>
+            <div><dt>Lokum tabağı<span>Güllü, fıstıklı, damla sakızlı</span></dt><dd>95 ₺</dd></div>
+          </dl>
+          <p class="menu__not">Fiyatlar örnektir. Gerçek sitede menüyü telefonundan güncellersin, masadaki karekod aynı sayfayı açar.</p>
+        </div>
+        <figure class="menu__foto menu__foto--buyuk"><img src="/ornek/kafe/img/kilim.webp" alt="Kırmızı kilim üstünde desenli üç kahve fincanı" width="1200" height="747" loading="lazy" /></figure>
+        <figure class="menu__foto"><img src="/ornek/kafe/img/baklava.webp" alt="Tepside fıstıklı baklava" width="1100" height="733" loading="lazy" /></figure>
+      </section>
+
+      <section class="fal" id="fal">
+        <div class="fal__sahne">
+          <div class="fincan" id="fincan">
+            <div class="fincan__ic"><img src="/ornek/kafe/img/fal.webp" alt="İçinde telve kalmış kahve fincanı" width="432" height="432" loading="lazy" /></div>
+            <div class="fincan__alt" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="fal__yazi">
+          <h2>Neyse halin, çıksın falın</h2>
+          <p id="fal-metin" aria-live="polite">Fincanı kapat, biraz soğusun. Sonra birlikte açıp bakalım.</p>
+          <button class="dugme" id="fal-dugme" type="button">Fincanı kapat</button>
+        </div>
+      </section>
+
+      <section class="ocak">
+        <img src="/ornek/kafe/img/kor.webp" alt="Közün üstünde pişen cezve" width="1100" height="733" loading="lazy" />
+        <div class="ocak__yazi">
+          <h2>Közün başında on dakika</h2>
+          <p>Makineden iki dakikada çıkan kahveyi herkes yapar. Bizde cezve kuma, kum köze oturur; köpük kendi hızında kabarır. Beklerken sobanın yanındaki masaya geç.</p>
+        </div>
+      </section>
+
+      <section class="yer" id="yer">
+        <h2>Yolun düşerse</h2>
+        <div class="yer__satir">
+          <p><b>Adres</b>Örnek Mahallesi, Deneme Sokak 1, Malatya</p>
+          <p><b>Saatler</b>Her gün 08.00 ile 23.00 arası</p>
+          <p><b>Masa ayırt</b>Altı kişiden kalabalıksanız haber verin, yerinizi hazırlayalım.</p>
+        </div>
+        <div class="giris__dugmeler">
+          <button class="dugme" type="button" data-ornek="Gerçek sitede burada kafenin WhatsApp'ı açılır.">WhatsApp'tan masa ayırt</button>
+          <button class="dugme dugme--bos" type="button" data-ornek="Gerçek sitede burada harita ve yol tarifi açılır.">Yol tarifi al</button>
+        </div>
+      </section>
+      <div class="kilim" aria-hidden="true"></div>
+    </main>
+
+    <script src="/ornek/ornek.js?v=1"></script>
+    <script src="/ornek/kafe/kafe.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

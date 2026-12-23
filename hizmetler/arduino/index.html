@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Türkçe metinler bu dosyada, İngilizceleri js/i18n-hizmet.js içinde -->
+    <title>Malatya Arduino ve ESP32 Projeleri, Robotik Kodlama | Harun Reşit Karaca</title>
+    <meta name="description" content="Arduino ve ESP32 ile sensörlü ölçüm ve kontrol sistemleri, prototip ve robotik kodlama dersleri. Sera simülasyonunda sıcaklığı değiştir, kartın ne yaptığını gör." />
+    <meta name="author" content="Harun Reşit Karaca" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f6f3ee" />
+
+    <link rel="canonical" href="https://harunresitkaraca.com.tr/hizmetler/arduino/" />
+    <link rel="alternate" hreflang="tr" href="https://harunresitkaraca.com.tr/hizmetler/arduino/" />
+    <link rel="alternate" hreflang="en" href="https://harunresitkaraca.com.tr/hizmetler/arduino/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://harunresitkaraca.com.tr/hizmetler/arduino/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Harun Reşit Karaca" />
+    <meta property="og:url" content="https://harunresitkaraca.com.tr/hizmetler/arduino/" />
+    <meta property="og:title" content="Malatya Arduino ve ESP32 Projeleri, Robotik Kodlama | Harun Reşit Karaca" />
+    <meta property="og:description" content="Arduino ve ESP32 ile sensörlü ölçüm ve kontrol sistemleri, prototip ve robotik kodlama dersleri. Sera simülasyonunda sıcaklığı değiştir, kartın ne yaptığını gör." />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:image" content="https://harunresitkaraca.com.tr/assets/og-image.png?v=3" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css?v=6" />
+    <link rel="stylesheet" href="/css/sahne.css?v=9" />
+    <link rel="stylesheet" href="/css/hizmet.css?v=1" />
+    <link rel="stylesheet" href="/css/sera.css?v=1" />
+    <script src="/js/boot.js"></script>
+  </head>
+
+  <body data-page="ard">
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg?v=3" alt="Harun Reşit Karaca, ana sayfa" width="40" height="40" /></a>
+
+        <nav class="nav" id="nav" aria-label="Site menüsü">
+          <a class="nav__link" href="/#services" data-i18n="nav.services">Hizmetler</a>
+          <a class="nav__link" href="/#work" data-i18n="nav.work">Çalışmalar</a>
+          <a class="nav__link" href="/#about" data-i18n="nav.about">Hakkımda</a>
+          <a class="nav__link" href="#contact" data-i18n="nav.contact">İletişim</a>
+        </nav>
+
+        <div class="header__tools">
+          <button
+            class="tool-btn lang-btn"
+            id="lang-toggle"
+            type="button"
+            title="Siteyi İngilizce görüntüle"
+          >
+            <span id="lang-label">EN</span>
+          </button>
+
+          <button
+            class="tool-btn"
+            id="theme-toggle"
+            type="button"
+            data-i18n-title="a11y.themeToggle"
+            title="Temayı değiştir"
+          >
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <span class="sr-only" data-i18n="a11y.themeToggle">Temayı değiştir</span>
+          </button>
+
+          <button
+            class="tool-btn nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon icon-close" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="sr-only" data-i18n="a11y.menuToggle">Menüyü aç/kapat</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <span id="top"></span>
+
+      <!-- data-sahne: girişte dönen nesne(ler), js/sahne.js -->
+      <section class="hero container" data-sahne="ard,esp">
+        <h1 class="hero__title" data-i18n="ard.h1">Ölçen, karar veren, çalıştıran devreler.</h1>
+        <p class="hero__lead" data-i18n="ard.lead">Arduino ve ESP32 ile sensörlü kontrol sistemleri, prototipler ve robotik kodlama dersleri.</p>
+        <div class="hero__actions">
+          <a class="btn" id="hero-mail" href="#contact" data-i18n="btn.brief">Projeni anlat</a>
+          <a class="link wa-link" rel="noopener noreferrer nofollow" target="_blank" hidden data-i18n="btn.whatsapp">WhatsApp'tan yaz</a>
+        </div>
+      </section>
+
+      <!-- ============ SERA SİMÜLASYONU ============ Mantığı: js/sera.js -->
+      <section class="bolum container" id="sera-bolum">
+        <div class="bolum__ust">
+          <h2 class="bolum__baslik" data-i18n="ard.db">Bu serayı kart yönetiyor</h2>
+          <p data-i18n="ard.dd">Havayı ısıt, toprağı kurut, ışığı kıs. Kart ölçer, koda bakar ve fanı, pompayı ya da lambayı kendisi çalıştırır.</p>
+        </div>
+        <div class="sera" id="sera">
+          <div class="sera__resim" id="sera-resim"></div>
+          <div class="sera__ayar">
+            <label class="surgu">
+              <span data-i18n="ard.isi">Sıcaklık</span>
+              <output id="isi-d"></output>
+              <input type="range" id="isi" min="10" max="45" step="1" value="34" />
+            </label>
+            <label class="surgu">
+              <span data-i18n="ard.nem">Toprak nemi</span>
+              <output id="nem-d"></output>
+              <input type="range" id="nem" min="0" max="100" step="1" value="58" />
+            </label>
+            <label class="surgu">
+              <span data-i18n="ard.isik">Gün ışığı</span>
+              <output id="isik-d"></output>
+              <input type="range" id="isik" min="0" max="100" step="1" value="75" />
+            </label>
+          </div>
+          <div class="sera__kod">
+            <pre id="sera-kod" aria-hidden="true"></pre>
+            <p class="sera__seri" id="sera-seri" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum container">
+        <h2 class="bolum__baslik" data-i18n="ard.kapsam">Neler yapıyorum</h2>
+        <dl class="kapsam">
+          <div>
+            <dt data-i18n="ard.k1t">Ölçüm ve kayıt</dt>
+            <dd data-i18n="ard.k1d">Sıcaklık, nem, ışık, mesafe ya da ağırlık. Değerler ekranda görünür ya da kaydedilir.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ard.k2t">Otomatik kontrol</dt>
+            <dd data-i18n="ard.k2d">Eşik aşılınca motor, pompa, fan ya da ışık kendiliğinden çalışır.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ard.k3t">Uzaktan izleme</dt>
+            <dd data-i18n="ard.k3d">ESP32 internete bağlanır, ölçümü telefonundan ya da bir siteden takip edersin.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ard.k4t">Prototip</dt>
+            <dd data-i18n="ard.k4d">Aklındaki cihazın çalışan ilk halini kurarım. Üretime geçmeden önce fikri masada denersin.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ard.k5t">Robotik kodlama dersi</dt>
+            <dd data-i18n="ard.k5d">Öğrenciler için Scratch ve Arduino ile uygulamalı ders. Okulda ders verme deneyimim var.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="bolum container">
+        <h2 class="bolum__baslik" data-i18n="ard.surec">İş nasıl ilerliyor</h2>
+        <ol class="surec">
+          <li>
+            <h3 data-i18n="ard.s1t">Konuşuruz</h3>
+            <p data-i18n="ard.s1d">Neyi ölçeceğimizi, neyin çalışacağını ve cihazın nerede duracağını konuşuruz.</p>
+          </li>
+          <li>
+            <h3 data-i18n="ard.s2t">Parçaları seçeriz</h3>
+            <p data-i18n="ard.s2d">İşe uyan kartı ve sensörleri listelerim. Neyi neden seçtiğimi de yazarım.</p>
+          </li>
+          <li>
+            <h3 data-i18n="ard.s3t">Masada çalışır</h3>
+            <p data-i18n="ard.s3d">Devreyi önce deney tahtasında kurarım, çalıştığını görürsün.</p>
+          </li>
+          <li>
+            <h3 data-i18n="ard.s4t">Yerine takılır</h3>
+            <p data-i18n="ard.s4d">Lehimlenir, kutusuna girer. Açıklamalı kodu ve bağlantı şemasını da alırsın.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="bolum container">
+        <h2 class="bolum__baslik" data-i18n="ard.kb">Arduino mu, ESP32 mi?</h2>
+        <div class="ikili">
+          <div>
+            <h3>Arduino Uno</h3>
+            <ul>
+              <li data-i18n="ard.k1a">Öğrenmek ve tek başına çalışan işler için</li>
+              <li data-i18n="ard.k1b">5 voltla çalışır, yaygın sensörlerin çoğu doğrudan bağlanır</li>
+              <li data-i18n="ard.k1c">İnternete çıkması için ek modül gerekir</li>
+            </ul>
+          </div>
+          <div>
+            <h3>ESP32</h3>
+            <ul>
+              <li data-i18n="ard.k2a">Ölçümü telefona ya da siteye gönderecek işler için</li>
+              <li data-i18n="ard.k2b">Wi-Fi ve Bluetooth kartın üstünde gelir</li>
+              <li data-i18n="ard.k2c">3,3 voltla çalışır, bazı parçalar için seviye dönüştürücü gerekir</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum container sss">
+        <h2 class="bolum__baslik" data-i18n="alt.sss">Sık sorulanlar</h2>
+        <div class="sss__liste">
+          <details>
+            <summary data-i18n="ard.q1t">Ne kadar sürer?</summary>
+            <p data-i18n="ard.q1d">Parçaların bulunmasına ve cihazın nerede çalışacağına göre değişir. Takvimi parça listesiyle birlikte belirleriz.</p>
+          </details>
+          <details>
+            <summary data-i18n="ard.q2t">Devrem hazır, yalnız kod yazar mısın?</summary>
+            <p data-i18n="ard.q2d">Olur. Kartın modelini ve bağlantı şemasını ya da net bir fotoğrafını gönder.</p>
+          </details>
+          <details>
+            <summary data-i18n="ard.q3t">Kombi, motor gibi 220 voltluk bir cihazı çalıştırabilir mi?</summary>
+            <p data-i18n="ard.q3d">Röleyle çalıştırabilir. Şebeke tarafındaki bağlantıyı bir elektrikçinin yapması gerekir.</p>
+          </details>
+          <details>
+            <summary data-i18n="ard.q4t">Dersler kimler için?</summary>
+            <p data-i18n="ard.q4d">Scratch ile yeni başlayan çocuklar ve Arduino'ya geçmek isteyen öğrenciler için. Seviyeyi ilk derste birlikte görürüz.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="bolum container" id="contact">
+        <h2 class="contact__statement" data-i18n="ard.son">Neyi ölçelim, neyi çalıştıralım?</h2>
+        <p class="contact__lead" data-i18n="contact.lead">Birkaç cümle yeterli. Kapsamı, süreci ve zamanı birlikte netleştiririz.</p>
+        <a class="contact__mail" id="contact-mail" href="#"></a>
+        <p class="contact__links">
+          <a class="link wa-link" rel="noopener noreferrer nofollow" target="_blank" hidden>WhatsApp</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__rule" aria-hidden="true"></div>
+        <nav class="footer__hizmet" aria-label="Hizmet sayfaları">
+          <a class="link" href="/hizmetler/web-sitesi/" data-i18n="alt.web">Web sitesi</a>
+          <a class="link" href="/hizmetler/mobil-uygulama/" data-i18n="alt.mob">Mobil uygulama</a>
+          <a class="link" href="/hizmetler/arduino/" aria-current="page" data-i18n="alt.ard">Arduino ve ESP32</a>
+        </nav>
+        <div class="footer__inner">
+          <span id="footer-copy"></span>
+          <span data-i18n="footer.sayac">Çerez yok. Ziyaretler kimlik tutulmadan sayılır.</span>
+          <a class="link" href="#top" data-i18n="footer.toTop">Başa dön</a>
+        </div>
+      </div>
+    </footer>
+
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </symbol>
+
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+      </symbol>
+
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 8h16M4 16h16" />
+      </symbol>
+
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+    </svg>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://harunresitkaraca.com.tr/hizmetler/arduino/#hizmet",
+            "name": "Arduino ve ESP32 Projeleri",
+            "serviceType": "Arduino ve ESP32 Projeleri",
+            "description": "Arduino ve ESP32 ile sensörlü ölçüm ve kontrol sistemleri, prototip ve robotik kodlama dersleri. Sera simülasyonunda sıcaklığı değiştir, kartın ne yaptığını gör.",
+            "url": "https://harunresitkaraca.com.tr/hizmetler/arduino/",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://harunresitkaraca.com.tr/#harun",
+              "name": "Harun Reşit Karaca",
+              "url": "https://harunresitkaraca.com.tr/"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Malatya"
+              },
+              {
+                "@type": "Country",
+                "name": "Türkiye"
+              }
+            ],
+            "availableLanguage": [
+              "tr",
+              "en"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Ana sayfa",
+                "item": "https://harunresitkaraca.com.tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Arduino ve ESP32 Projeleri",
+                "item": "https://harunresitkaraca.com.tr/hizmetler/arduino/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="/js/data.js?v=7"></script>
+    <script src="/js/i18n.js?v=5"></script>
+    <script src="/js/i18n-hizmet.js?v=1"></script>
+    <script src="/js/main.js?v=7"></script>
+    <script src="/js/sahne.js?v=10"></script>
+    <script src="/js/sera.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>
