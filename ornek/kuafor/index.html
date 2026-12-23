@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Salon Ayna (örnek kuaför sitesi) | Harun Reşit Karaca</title>
-    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek kuaför sitesi. Salon Ayna gerçek bir işletme değildir." />
+    <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek kuaför sitesi. Saçını aynada dene, randevu mesajın hazır olsun. Salon Ayna gerçek bir işletme değildir." />
     <!-- Kurgu bir işletme olduğu için aramalara kapalı -->
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#1c1815" />
     <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="stylesheet" href="/ornek/ornek.css?v=2" />
-    <link rel="stylesheet" href="/ornek/kuafor/kuafor.css?v=2" />
+    <link rel="stylesheet" href="/ornek/kuafor/kuafor.css?v=4" />
   </head>
   <body>
     <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
@@ -22,60 +22,126 @@
     </aside>
 
     <main>
-      <section class="vitrin">
-        <div class="aynalar" aria-hidden="true">
-          <div class="ayna ayna--1"><img src="/ornek/kuafor/img/bakir.webp" alt="" width="900" height="1350" fetchpriority="high" /></div>
-          <div class="ayna ayna--2"><img src="/ornek/kuafor/img/salon.webp" alt="" width="988" height="871" /></div>
-          <div class="ayna ayna--3"><img src="/ornek/kuafor/img/dalga.webp" alt="" width="1000" height="1777" /></div>
+      <section class="studyo" aria-labelledby="baslik">
+        <div class="studyo__baslik">
+          <h1 id="baslik">Salon Ayna</h1>
+          <p>Makas değmeden önce aynada dene.</p>
+          <p class="studyo__ipucu">Modeli ve rengi seç. Boy için aynadaki makası tutup yukarı aşağı sürükle.</p>
         </div>
-        <div class="vitrin__yazi">
-          <h1>Salon Ayna</h1>
-          <p>Kesim, renk ve bakım. Koltuğa oturmadan önce konuşuruz, aynaya birlikte bakarız.</p>
-          <a class="hap" href="#randevu">Saatini seç</a>
+
+        <div class="ayna-sutun">
+          <figure class="ayna" id="ayna">
+            <div class="ayna__ic">
+              <img class="ayna__oda" src="/ornek/kuafor/img/salon.webp" alt="" width="988" height="871" />
+              <div class="ayna__bust" id="bust"></div>
+              <div class="ayna__cam" aria-hidden="true"></div>
+              <div class="makas" id="makas" role="slider" tabindex="0" aria-label="Saç boyu, makası sürükle" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100">
+                <svg viewBox="0 0 64 40" aria-hidden="true">
+                  <g class="makas__kol makas__kol--1"><path d="M2 18 L40 17 L40 23 Z" /><circle cx="52" cy="29" r="8" /><path d="M38 20 L46 26" /></g>
+                  <g class="makas__kol makas__kol--2"><path d="M2 22 L40 17 L40 23 Z" /><circle cx="52" cy="11" r="8" /><path d="M38 20 L46 14" /></g>
+                  <circle class="makas__vida" cx="38" cy="20" r="2.5" />
+                </svg>
+              </div>
+              <div class="makas__cizgi" id="cizgi" aria-hidden="true"></div>
+            </div>
+            <figcaption id="tarif" aria-live="polite"></figcaption>
+            <p class="ayna__ipucu" aria-hidden="true">Makası yukarı aşağı sürükle</p>
+          </figure>
         </div>
-        <div class="vitrin__yansi" aria-hidden="true">
-          <div class="vitrin__yazi">
-            <p class="h1">Salon Ayna</p>
-            <p>Kesim, renk ve bakım. Koltuğa oturmadan önce konuşuruz, aynaya birlikte bakarız.</p>
-            <span class="hap">Saatini seç</span>
+
+        <div class="tezgah">
+          <fieldset class="tz tz--model">
+            <legend>Model</legend>
+            <div class="secenek secenek--model" id="s-model"></div>
+          </fieldset>
+          <div class="tz tz--boy">
+            <label for="boy"><b id="boy-baslik">Boy</b> <output id="boy-adi" for="boy"></output></label>
+            <input type="range" id="boy" min="0" max="100" step="1" />
           </div>
+          <fieldset class="tz tz--renk">
+            <legend>Renk <span id="renk-adi"></span></legend>
+            <div class="boncuklar" id="s-renk"></div>
+          </fieldset>
+          <fieldset class="tz tz--teknik">
+            <legend>Boyama</legend>
+            <div class="secenek" id="s-teknik"></div>
+            <div class="ikinci" id="ikinci" hidden>
+              <p>İkinci ton <span id="ton-adi"></span></p>
+              <div class="boncuklar" id="s-ton"></div>
+            </div>
+          </fieldset>
+          <p class="tz tz--son"><a class="hap" href="#randevu">Bunu istiyorum</a></p>
         </div>
       </section>
 
-      <section class="randevu" id="randevu">
+      <section class="randevu" id="randevu" aria-labelledby="r-baslik">
         <div class="randevu__secim">
-          <h2>Randevunu üç dokunuşta al</h2>
-          <fieldset><legend>Ne yaptıralım?</legend><div class="secenek" id="r-hizmet"></div></fieldset>
-          <fieldset><legend>Hangi gün?</legend><div class="secenek" id="r-gun"></div></fieldset>
+          <h2 id="r-baslik">Aynadakini randevuya çevir</h2>
+          <p class="randevu__giris">Seçtiklerine göre işlemleri işaretledik. İstediğini ekle, istemediğini kaldır.</p>
+          <fieldset><legend>İşlemler</legend><div class="secenek" id="r-hizmet"></div></fieldset>
+          <fieldset><legend>Kimin koltuğu?</legend><div class="secenek" id="r-usta"></div></fieldset>
+          <fieldset><legend>Hangi gün?</legend><div class="secenek secenek--gun" id="r-gun"></div></fieldset>
           <fieldset><legend>Saat kaçta?</legend><div class="secenek" id="r-saat"></div></fieldset>
         </div>
-        <div class="kadran" aria-live="polite">
-          <svg viewBox="0 0 300 300" aria-hidden="true">
-            <circle class="kadran__iz" cx="150" cy="150" r="140" />
-            <circle class="kadran__dolu" id="kadran" cx="150" cy="150" r="140" pathLength="100" />
-          </svg>
-          <div class="kadran__ic">
-            <p id="r-ozet"></p>
-            <button class="hap" id="r-onay" type="button" disabled>Randevuyu iste</button>
-          </div>
+        <div class="fis">
+          <h3>Mesajın hazır</h3>
+          <p class="balon" id="mesaj" aria-live="polite"></p>
+          <dl class="toplam">
+            <div><dt>Süre</dt><dd id="sure"></dd></div>
+            <div><dt>Örnek fiyat</dt><dd id="tutar"></dd></div>
+          </dl>
+          <p class="uyari" id="uyari" role="alert"></p>
+          <button class="hap hap--wa" id="gonder" type="button">WhatsApp'tan gönder</button>
+          <button class="hap hap--cizgi" id="kopyala" type="button">Mesajı kopyala</button>
         </div>
       </section>
 
-      <section class="galeri">
-        <img src="/ornek/kuafor/img/salon.webp" alt="Koyu yeşil duvarda yuvarlak aynalar ve siyah kuaför koltukları" width="988" height="871" loading="lazy" />
-        <img src="/ornek/kuafor/img/kose.webp" alt="Salonun girişinde bitkiler" width="870" height="580" loading="lazy" />
-        <div class="galeri__yazi">
-          <h2>Üç koltuk, tek tek ilgi</h2>
-          <p>Aynı saate iki kişi yazmıyoruz. Bu yüzden beklemezsin, biz de acele etmeyiz.</p>
-          <p>Salı ile pazar arası, 10.00 ile 20.00 arası açığız.</p>
-          <p>Örnek Mahallesi, Deneme Sokak 3, Malatya</p>
-          <button class="hap hap--cizgi" type="button" data-ornek="Gerçek sitede burada harita ve yol tarifi açılır.">Yol tarifi al</button>
+      <section class="menu" aria-labelledby="m-baslik">
+        <div class="menu__yazi">
+          <h2 id="m-baslik">Ne yapıyoruz</h2>
+          <p>Fiyatlar örnektir. Saçın boyuna ve yoğunluğuna göre koltukta netleşir, başlamadan söyleriz.</p>
+        </div>
+        <img class="menu__foto menu__foto--1" src="/ornek/kuafor/img/bakir.webp" alt="Işıkta parlayan bakır tonlu saç telleri" width="900" height="1350" loading="lazy" />
+        <dl class="liste" id="liste"></dl>
+        <img class="menu__foto menu__foto--2" src="/ornek/kuafor/img/dalga.webp" alt="Dalgalı kahverengi saç" width="1000" height="1777" loading="lazy" />
+      </section>
+
+      <section class="ustalar" aria-labelledby="u-baslik">
+        <h2 id="u-baslik">Üç koltuk, üç el</h2>
+        <p class="ustalar__giris">Her aynada o ustanın en sık yaptığı iş duruyor. Beğendiğini kendi aynana al.</p>
+        <ul id="ustalar"></ul>
+      </section>
+
+      <section class="salon" aria-labelledby="s-baslik">
+        <img class="salon__foto" src="/ornek/kuafor/img/salon.webp" alt="Koyu yeşil duvarda yuvarlak aynalar ve siyah kuaför koltukları" width="988" height="871" loading="lazy" />
+        <div class="salon__saat">
+          <h2 id="s-baslik">Aynı saate iki kişi yazmıyoruz</h2>
+          <p>Bu yüzden beklemezsin, biz de acele etmeyiz.</p>
+          <table>
+            <caption>Açık olduğumuz saatler</caption>
+            <tbody id="saatler"></tbody>
+          </table>
+        </div>
+        <div class="salon__yer">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Salonun yerini gösteren çizim harita">
+            <rect width="400" height="300" fill="#dfe6e2" />
+            <g fill="#cdd8d3"><rect x="18" y="20" width="96" height="70" rx="6" /><rect x="142" y="20" width="120" height="70" rx="6" /><rect x="290" y="20" width="92" height="96" rx="6" /><rect x="18" y="122" width="96" height="66" rx="6" /><rect x="18" y="214" width="150" height="66" rx="6" /><rect x="196" y="214" width="66" height="66" rx="6" /><rect x="290" y="178" width="92" height="102" rx="6" /></g>
+            <rect x="142" y="122" width="120" height="66" rx="33" fill="#a9c3ac" />
+            <g stroke="#fbfdfc" stroke-linecap="round" fill="none"><path d="M0 201 H400" stroke-width="18" /><path d="M128 0 V300" stroke-width="14" /><path d="M276 0 V300" stroke-width="14" /><path d="M0 106 L400 140" stroke-width="10" /></g>
+            <g transform="translate(214 201)"><ellipse cy="3" rx="14" ry="5" fill="#12201e" opacity=".25" /><path d="M0 0 C-5 -14 -20 -22 -20 -38 a20 20 0 1 1 40 0 C20 -22 5 -14 0 0 Z" fill="#b4552d" /><circle cy="-38" r="10" fill="#eef3f1" /><path d="M-6 -41 a8 8 0 0 1 9 -3" stroke="#b4552d" stroke-width="2" fill="none" /></g>
+          </svg>
+          <address>Örnek Mahallesi, Deneme Sokak 3, Malatya</address>
+          <div class="salon__dugme">
+            <button class="hap hap--cizgi" type="button" data-ornek="Gerçek sitede burada harita ve yol tarifi açılır.">Yol tarifi al</button>
+            <button class="hap hap--cizgi" type="button" data-ornek="Gerçek sitede burada salonun telefonu aranır: 0500 000 00 00">Salonu ara</button>
+          </div>
         </div>
       </section>
     </main>
 
     <script src="/ornek/ornek.js?v=1"></script>
-    <script src="/ornek/kuafor/kuafor.js?v=1"></script>
+    <script src="/ornek/kuafor/sac.js?v=1"></script>
+    <script src="/ornek/kuafor/kuafor.js?v=2"></script>
     <script src="/js/sayac.js?v=1"></script>
   </body>
 </html>

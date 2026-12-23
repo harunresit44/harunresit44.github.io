@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#1c1815" />
     <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="stylesheet" href="/ornek/ornek.css?v=2" />
-    <link rel="stylesheet" href="/ornek/avukat/avukat.css?v=1" />
+    <link rel="stylesheet" href="/ornek/avukat/avukat.css?v=2" />
   </head>
   <body>
     <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
@@ -22,39 +22,215 @@
     </aside>
 
     <main>
-      <section class="kapak">
-        <p class="kapak__ad">Av. Deniz Örnek</p>
-        <h1>Görüşmeye hazırlıklı gelin.</h1>
-        <p class="kapak__alt">Malatya'da avukatlık bürosu. İlk görüşmeye hangi belgeleri getireceğinizi aşağıdaki raftan öğrenebilirsiniz.</p>
-        <a class="kapak__bag" href="#raf">Konunuzu seçin</a>
-        <img src="/ornek/avukat/img/defter.webp" alt="Masada üst üste üç ciltli kitap ve açık bir not defteri" width="1300" height="731" fetchpriority="high" />
-      </section>
+      <div class="masa" id="masa">
+        <div class="masa__isik" aria-hidden="true"></div>
 
-      <section class="raf" id="raf">
-        <h2>Konunuzun cildini çekin</h2>
-        <div class="raf__kitaplar" role="group" aria-label="Hukuk alanları"></div>
-        <div class="raf__tahta" aria-hidden="true"></div>
-        <article class="sayfa" id="sayfa" aria-live="polite"></article>
-        <p class="raf__not">Bu liste genel bilgi içindir, hukuki görüş yerine geçmez.</p>
-      </section>
+        <header class="antet">
+          <a class="antet__ad" href="#masa"><b>Av. Deniz Örnek</b> <span>Avukatlık Bürosu, Malatya</span></a>
+          <nav aria-label="Sayfa bölümleri">
+            <a href="#alanlar">Çalışma alanları</a>
+            <a href="#gorusme">Görüşme</a>
+            <a href="#buro">Büro</a>
+            <a href="#adres">Saatler ve adres</a>
+          </nav>
+        </header>
 
-      <section class="buro">
-        <div>
-          <h2>Büro</h2>
-          <p>Görüşmeler randevuyla yapılır. Randevu alırken konunuzu bir iki cümleyle anlatmanız yeterlidir; ayrıntılar görüşmede konuşulur.</p>
-          <p>Anlattıklarınız avukatlık mesleğinin sır saklama yükümlülüğü altındadır.</p>
+        <div class="masa__duzen">
+          <div class="giris">
+            <h1>Görüşmeye hazırlıklı gelin.</h1>
+            <p>Konunuzu seçin, masada dosyanız açılsın. Elinizde olan belgelere dokunup dosyaya koyun.</p>
+            <h2 class="giris__soru" id="konu-baslik">Konunuz nedir?</h2>
+            <div class="konular" role="group" aria-labelledby="konu-baslik"></div>
+          </div>
+
+          <div class="sumen" id="sumen">
+            <svg class="esya esya--lamba" viewBox="0 0 300 190" aria-hidden="true">
+<defs>
+<linearGradient id="lcam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b22"/><stop offset=".22" stop-color="#2f7a5c"/><stop offset=".36" stop-color="#6fbf98"/><stop offset=".55" stop-color="#1f5c45"/><stop offset="1" stop-color="#0a2019"/></linearGradient>
+<linearGradient id="lpir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".35" stop-color="#c9a056"/><stop offset=".62" stop-color="#8a6529"/><stop offset=".82" stop-color="#e2c079"/><stop offset="1" stop-color="#6d4c1c"/></linearGradient>
+<radialGradient id="lgolge"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="190" cy="66" rx="92" ry="66" fill="url(#lgolge)"/>
+<ellipse cx="160" cy="142" rx="150" ry="44" fill="url(#lgolge)"/>
+<circle cx="184" cy="48" r="40" fill="url(#lpir)"/><circle cx="184" cy="48" r="30" fill="none" stroke="#5b3f16" stroke-width="1.5" opacity=".7"/><circle cx="184" cy="48" r="11" fill="url(#lpir)" stroke="#4a3210"/>
+<path d="M180 52 C172 78 158 84 152 104" fill="none" stroke="#5b3f16" stroke-width="13" stroke-linecap="round"/>
+<path d="M180 52 C172 78 158 84 152 104" fill="none" stroke="url(#lpir)" stroke-width="9" stroke-linecap="round"/>
+<rect x="34" y="90" width="236" height="66" rx="33" fill="url(#lcam)"/>
+<rect x="34" y="90" width="236" height="66" rx="33" fill="none" stroke="#06150f" stroke-width="1.5"/>
+<path d="M66 106 Q152 96 238 106" fill="none" stroke="#d8fff0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<path d="M80 146 Q152 153 224 146" fill="none" stroke="#f7e3a8" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<rect x="28" y="106" width="17" height="34" rx="6" fill="url(#lpir)"/><rect x="259" y="106" width="17" height="34" rx="6" fill="url(#lpir)"/>
+<rect x="138" y="96" width="28" height="18" rx="7" fill="url(#lpir)"/>
+<path d="M232 152 q4 14 1 22" fill="none" stroke="#c9a056" stroke-width="2" stroke-dasharray="1 3.4" stroke-linecap="round"/><circle cx="233" cy="177" r="4.5" fill="url(#lpir)"/>
+</svg>
+            <svg class="esya esya--kitap" viewBox="0 0 200 250" aria-hidden="true">
+<defs>
+<linearGradient id="kd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3b2e"/><stop offset=".55" stop-color="#55231b"/><stop offset="1" stop-color="#32120d"/></linearGradient>
+<linearGradient id="kd2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34496e"/><stop offset=".6" stop-color="#1c2a45"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
+<filter id="ktbul" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect x="30" y="34" width="156" height="206" rx="6" fill="#000" opacity=".55" filter="url(#ktbul)"/>
+<g transform="rotate(5 100 125)"><rect x="22" y="22" width="152" height="208" rx="5" fill="url(#kd2)"/><path d="M170 28V224M166 28V224" stroke="#d9d2bf" stroke-width="2.5"/></g>
+<g transform="rotate(-4 95 115)"><rect x="24" y="20" width="142" height="192" rx="5" fill="#e6e0cd"/><path d="M28 209H160M28 205H160" stroke="#b9b09a" stroke-width="1.2"/>
+<rect x="20" y="14" width="142" height="190" rx="5" fill="url(#kd1)"/><path d="M38 14V204" stroke="#000" stroke-opacity=".35" stroke-width="3"/><path d="M41 15V203" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+<g fill="none" stroke="#d7b46c"><rect x="52" y="28" width="96" height="162" stroke-width="2"/><rect x="58" y="34" width="84" height="150" stroke-width=".8"/></g>
+<rect x="70" y="60" width="60" height="30" fill="#1a0a07" opacity=".55"/><path d="M78 71h44M86 80h28" stroke="#d7b46c" stroke-width="2.5"/></g>
+</svg>
+            <svg class="esya esya--yaprak" viewBox="0 0 180 230" aria-hidden="true">
+<rect x="14" y="14" width="156" height="208" fill="#000" opacity=".3"/>
+<rect x="8" y="6" width="156" height="208" fill="#f6f7f5"/>
+<path d="M28 34h62M28 62h116M28 78h108M28 94h114M28 110h72" stroke="#aab3c1" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<path d="M28 146c6-13 11-12 11-3s8 3 13-5 4 7 20 1 16-6 22-2" fill="none" stroke="#1d3a66" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+            <svg class="esya esya--gozluk" viewBox="0 0 220 120" aria-hidden="true">
+<defs><linearGradient id="gcam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#9fc" stop-opacity=".06"/></linearGradient>
+<filter id="gbul" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+<g fill="none" stroke="#000" stroke-width="7" opacity=".38" filter="url(#gbul)" transform="translate(9 13)"><rect x="24" y="52" width="74" height="54" rx="25"/><rect x="122" y="52" width="74" height="54" rx="25"/><path d="M27 66 L6 14 M193 66 L214 14"/></g>
+<g stroke="#4a2a14" stroke-width="6" fill="url(#gcam)" stroke-linejoin="round"><rect x="24" y="52" width="74" height="54" rx="25"/><rect x="122" y="52" width="74" height="54" rx="25"/></g>
+<g fill="none" stroke="#4a2a14" stroke-width="5" stroke-linecap="round"><path d="M98 70 Q110 60 122 70"/><path d="M27 66 L8 16 Q5 8 14 7"/><path d="M193 66 L212 16 Q215 8 206 7"/></g>
+<g fill="none" stroke="#e8b878" stroke-width="1.2" opacity=".65"><path d="M36 60 Q60 50 86 60"/><path d="M134 60 Q158 50 184 60"/><path d="M26 63 L9 17 M194 63 L211 17"/></g>
+</svg>
+            <svg class="esya esya--hokka" viewBox="0 0 120 120" aria-hidden="true">
+<defs><radialGradient id="hcam" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8ea6d8" stop-opacity=".95"/><stop offset=".45" stop-color="#1c2b55"/><stop offset="1" stop-color="#070b18"/></radialGradient>
+<radialGradient id="hpir" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#b98f45"/><stop offset="1" stop-color="#5c3f15"/></radialGradient>
+<radialGradient id="hgol"><stop offset=".3" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="68" cy="72" rx="52" ry="48" fill="url(#hgol)"/>
+<rect x="20" y="20" width="74" height="74" rx="20" fill="url(#hcam)" stroke="#9db2dc" stroke-opacity=".45" stroke-width="1.5"/>
+<circle cx="57" cy="57" r="24" fill="url(#hpir)"/><circle cx="57" cy="57" r="17" fill="none" stroke="#6a4a1a" stroke-width="1.5"/>
+<path d="M28 44 Q30 28 48 27" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>
+            <svg class="esya esya--kalem" viewBox="0 0 320 60" aria-hidden="true">
+<defs>
+<linearGradient id="kgov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070d"/><stop offset=".28" stop-color="#3b4d72"/><stop offset=".36" stop-color="#9fb4dd"/><stop offset=".46" stop-color="#1b2742"/><stop offset="1" stop-color="#04060b"/></linearGradient>
+<linearGradient id="kalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4c1c"/><stop offset=".3" stop-color="#fff2c8"/><stop offset=".55" stop-color="#c39a4e"/><stop offset="1" stop-color="#5a3e14"/></linearGradient>
+<filter id="kbul" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect x="20" y="30" width="286" height="20" rx="10" fill="#000" opacity=".45" filter="url(#kbul)"/>
+<path d="M8 30 L46 22 V38 Z" fill="url(#kalt)"/><path d="M8 30 H34" stroke="#4a3210" stroke-width="1"/><circle cx="35" cy="30" r="2" fill="#4a3210"/>
+<rect x="44" y="20" width="22" height="20" rx="3" fill="url(#kgov)"/><rect x="64" y="17" width="7" height="26" rx="2" fill="url(#kalt)"/>
+<rect x="71" y="16" width="100" height="28" rx="6" fill="url(#kgov)"/><rect x="171" y="15" width="12" height="30" fill="url(#kalt)"/>
+<path d="M183 15 H292 Q312 17 312 30 Q312 43 292 45 H183 Z" fill="url(#kgov)"/>
+<rect x="276" y="15.5" width="5" height="29" fill="url(#kalt)"/>
+<rect x="190" y="11" width="80" height="7" rx="3.5" fill="url(#kalt)"/><circle cx="268" cy="14.5" r="5" fill="url(#kalt)"/>
+</svg>
+            <div class="sumen__isik" aria-hidden="true"></div>
+            <div class="dosya dosya--arka" aria-hidden="true"><span class="dosya__sirt" id="dosya-sirt"></span></div>
+            <div class="dosya dosya--cep" aria-hidden="true"><span id="dosya-sayi">Boş</span></div>
+            <div class="dosya dosya--kapak" aria-hidden="true">
+              <span class="dosya__etiket"><b>Görüşme dosyası</b><i>Konunuzu seçin</i></span>
+            </div>
+            <div class="kagitlar" id="kagitlar" role="group" aria-label="Görüşmeye getirmeniz iyi olacak belgeler">
+              <div class="durum" id="durum" hidden>
+                <p id="durum-yazi" aria-live="polite"></p>
+                <a href="#not">Listeme bak</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <dl>
-          <div><dt>Adres</dt><dd>Örnek Mahallesi, Deneme Caddesi 1, Malatya</dd></div>
-          <div><dt>Görüşme saatleri</dt><dd>Hafta içi 09.00 ile 18.00 arası</dd></div>
-          <div><dt>Baro kaydı</dt><dd>Gerçek sitede sicil numarası burada yer alır</dd></div>
-        </dl>
-        <button type="button" data-ornek="Gerçek sitede burada randevu talebi e-postayla büroya gider.">Randevu iste</button>
+      </div>
+
+      <section class="not" id="not" aria-labelledby="not-baslik">
+        <div class="not__giris">
+          <h2 id="not-baslik">Hazırlık listeniz</h2>
+          <p>Masada seçtikleriniz buraya yazılır. Mesajı kopyalayıp gönderebilir, listeyi yazdırıp yanınızda getirebilirsiniz.</p>
+          <p class="not__uyari"><b>Mesaja ayrıntı yazmayın.</b> Ad, kimlik numarası, karşı taraf ve olayın anlatımı mesajda yer almasın. Belgeleri mesajla göndermeyin, görüşmeye getirin.</p>
+        </div>
+        <div class="yaprak">
+          <p class="yaprak__antet"><b>Av. Deniz Örnek</b> <span>Avukatlık Bürosu, Malatya</span></p>
+          <div id="bos">
+            <p>Henüz bir konu seçmediniz.</p>
+            <a class="dugme" href="#masa">Konunuzu seçin</a>
+          </div>
+          <div id="dolu" hidden>
+            <h3 id="y-konu"></h3>
+            <div class="yaprak__listeler">
+              <div><h4>Elimde olanlar</h4><ul class="var" id="y-var"></ul></div>
+              <div><h4>Henüz elimde olmayanlar</h4><ul class="yok" id="y-yok"></ul></div>
+            </div>
+            <div class="yaprak__mesaj">
+              <h4>Hazır mesaj</h4>
+              <p id="mesaj"></p>
+              <small>Mesaja ad, karşı taraf ya da olay ayrıntısı eklemeyin.</small>
+            </div>
+            <div class="yaprak__dugmeler">
+              <button type="button" class="dugme" id="gonder">WhatsApp ile gönder</button>
+              <button type="button" class="dugme dugme--cizgi" id="kopyala">Mesajı kopyala</button>
+              <button type="button" class="dugme dugme--cizgi" id="yazdir">Listeyi yazdır</button>
+            </div>
+            <p class="yaprak__sonuc" id="sonuc" role="status"></p>
+          </div>
+          <p class="yaprak__dip">Bu liste genel bilgi içindir, hukuki görüş yerine geçmez.</p>
+        </div>
+      </section>
+
+      <section class="alanlar" id="alanlar" aria-labelledby="alan-baslik">
+        <h2 id="alan-baslik">Çalışma alanları</h2>
+        <ul id="alan-liste"></ul>
+      </section>
+
+      <section class="gorusme" id="gorusme" aria-labelledby="gorusme-baslik">
+        <h2 id="gorusme-baslik">Görüşme nasıl olur</h2>
+        <div class="gorusme__akis">
+          <div><h3>Görüşmeden önce</h3><p>Randevu alınır. Konunuzu tek cümleyle söylemeniz yeterlidir. Elinizdeki belgeleri bir dosyada toplayın, olayları tarih sırasıyla kendiniz için not edin.</p></div>
+          <div><h3>Görüşmede</h3><p>Yaşananları anlatırsınız, belgeler birlikte incelenir. Sorularınız yanıtlanır, eksik belgeler ve nereden alınacağı konuşulur.</p></div>
+          <div><h3>Görüşmeden sonra</h3><p>Büroyla çalışmak isterseniz yazılı sözleşme ve vekâletname hazırlanır. Dosyanızdaki gelişmeler size bildirilir.</p></div>
+        </div>
+      </section>
+
+      <section class="buro" id="buro" aria-labelledby="buro-baslik">
+        <div class="isimlik" aria-hidden="true"><span><b>Av. Deniz Örnek</b></span></div>
+        <div class="buro__yazi">
+          <h2 id="buro-baslik">Büro ve avukat</h2>
+          <p>Av. Deniz Örnek, Malatya'daki büromuzda dava ve danışmanlık işlerini yürütür. Görüşmeler randevuyla, kapalı bir odada yapılır.</p>
+          <p>Anlattıklarınız ve getirdiğiniz belgeler avukatlık mesleğinin sır saklama yükümlülüğü altındadır.</p>
+          <dl>
+            <div><dt>Baro kaydı</dt><dd>Gerçek sitede baro adı ve sicil numarası burada yer alır</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="adres" id="adres" aria-labelledby="adres-baslik">
+        <div>
+          <h2 id="adres-baslik">Saatler ve adres</h2>
+          <table>
+            <caption class="gizli">Görüşme saatleri</caption>
+            <tbody id="saatler">
+              <tr><th scope="row">Pazartesi</th><td>09.00 - 18.00</td></tr>
+              <tr><th scope="row">Salı</th><td>09.00 - 18.00</td></tr>
+              <tr><th scope="row">Çarşamba</th><td>09.00 - 18.00</td></tr>
+              <tr><th scope="row">Perşembe</th><td>09.00 - 18.00</td></tr>
+              <tr><th scope="row">Cuma</th><td>09.00 - 18.00</td></tr>
+              <tr><th scope="row">Hafta sonu</th><td>Kapalı</td></tr>
+            </tbody>
+          </table>
+          <address>Örnek Mahallesi, Deneme Caddesi 1, Malatya</address>
+          <p class="adres__iletisim"><span>+90 500 000 00 00</span> <span>buro@ornek.example</span></p>
+          <div class="adres__dugmeler">
+            <button type="button" class="dugme" data-ornek="Gerçek sitede burada randevu talebi büroya iletilir.">Randevu iste</button>
+            <button type="button" class="dugme dugme--cizgi" data-ornek="Gerçek sitede telefon araması başlar.">Telefonla ara</button>
+            <button type="button" class="dugme dugme--cizgi" data-ornek="Gerçek sitede haritada yol tarifi açılır.">Yol tarifi al</button>
+          </div>
+        </div>
+        <svg class="kroki" viewBox="0 0 440 300" role="img" aria-label="Büronun yerini gösteren örnek çizim: Deneme Caddesi üzerinde, meydana yakın köşe bina">
+<rect width="440" height="300" fill="#fff"/>
+<g fill="#eceef0" stroke="#aeb6c2" stroke-width="1.2"><path d="M20 20h120v80H20zM170 20h90v80h-90zM290 20h130v80H290zM20 180h90v100H20zM140 180h120v45H140zM320 180h100v100H320zM140 245h70v35h-70z"/></g>
+<g stroke="#c9ced6" stroke-width="26" fill="none"><path d="M0 140H440"/><path d="M155 0V140M290 140V300M275 0V140"/></g>
+<path d="M170 140H440" stroke="#fff" stroke-width="2" stroke-dasharray="12 10" fill="none"/>
+<circle cx="370" cy="140" r="22" fill="#dfe5df" stroke="#8fa08f"/>
+<rect x="170" y="56" width="90" height="44" fill="#1d3a5f"/>
+<path d="M215 34c-11 0-18 8-18 18 0 13 18 30 18 30s18-17 18-30c0-10-7-18-18-18z" fill="#b8924e" stroke="#5c3f15" stroke-width="1.5"/><circle cx="215" cy="52" r="6" fill="#fff"/>
+<g font-family="Instrument Sans, sans-serif" font-size="14" fill="#141a22"><text x="18" y="145">Deneme Caddesi</text><text x="344" y="115">Meydan</text><text x="178" y="118" font-weight="600">Büro</text></g>
+<text x="420" y="294" font-family="Instrument Sans, sans-serif" font-size="12" fill="#4a5462" text-anchor="end">Örnek çizim</text>
+</svg>
       </section>
     </main>
 
+    <footer class="dip">
+      <p>Bu sitedeki bilgiler tanıtım ve genel bilgilendirme amaçlıdır, hukuki görüş yerine geçmez.</p>
+    </footer>
+
     <script src="/ornek/ornek.js?v=1"></script>
-    <script src="/ornek/avukat/avukat.js?v=1"></script>
+    <script src="/ornek/avukat/avukat.js?v=2"></script>
     <script src="/js/sayac.js?v=1"></script>
   </body>
 </html>

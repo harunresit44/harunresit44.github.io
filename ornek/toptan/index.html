@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şirehan Kuru Meyve (örnek toptan ve ihracat firması sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek toptan satış ve ihracat sitesi. Şirehan Kuru Meyve gerçek bir işletme değildir." />
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0e2a38">
+  <link rel="icon" href="/ornek/toptan/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/toptan/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/toptan/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/toptan/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#yuk" data-t="atla">İçeriğe geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#yuk">
+      <img src="/ornek/toptan/favicon.svg?v=1" alt="" width="40" height="40">
+      <span data-ayar="ad">Şirehan Kuru Meyve</span>
+    </a>
+    <nav data-t-aria="bolumler" aria-label="Sayfa bölümleri">
+      <a href="#yuk" data-t="nYuk">Yükünü hazırla</a>
+      <a href="#urunler" data-t="nUrun">Ürünler</a>
+      <a href="#surec" data-t="nSurec">Bahçeden sevkiyata</a>
+      <a href="#takvim" data-t="nTakvim">Hasat takvimi</a>
+      <a href="#numune" data-t="nNumune">Numune</a>
+      <a href="#iletisim" data-t="nIletisim">İletişim</a>
+    </nav>
+    <div class="dil" role="group" data-t-aria="dilSec" aria-label="Dil seçimi">
+      <button type="button" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-dil="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="dugme ust-teklif" href="#teklif" data-t="teklifIste">Teklif iste</a>
+  </header>
+
+  <main>
+    <section class="yuk" id="yuk" aria-labelledby="baslik">
+      <!-- Gerçek sitede buraya gelecekler: kuruluş yılı, sertifika logoları, ihracat yapılan ülkeler.
+           Yalnız belgesi olanlar yazılır. -->
+      <div class="yuk-bas">
+        <div>
+          <h1 id="baslik" data-t="h1">Yükünüzü hazırlayın, teklifini isteyin.</h1>
+          <p data-t="giris">Malatya'dan toptan kayısı, kuruyemiş ve pestil.</p>
+        </div>
+        <div class="araclar" role="group" data-t-aria="aracSec" aria-label="Araç" id="araclar"></div>
+      </div>
+
+      <div class="sahne">
+        <canvas id="tuval" role="img" data-t-aria="sahneAd" aria-label="Araca dizilen paletlerin çizimi"></canvas>
+      </div>
+
+      <dl class="sayilar">
+        <div><dt data-t="tKg">Net ağırlık</dt><dd><span id="s-kg">0</span> <small>kg</small></dd></div>
+        <div><dt data-t="tKoli">Koli</dt><dd id="s-koli">0</dd></div>
+        <div><dt data-t="tPalet">Palet</dt><dd><span id="s-palet">0</span><small id="s-kap">/10</small></dd></div>
+        <div class="doluluk"><dt data-t="tDolu">Doluluk</dt><dd id="s-dolu">0%</dd><i aria-hidden="true"><b id="s-cubuk"></b></i></div>
+      </dl>
+      <p class="durum" id="durum" role="status"></p>
+
+      <noscript><p class="durum">Yük hazırlama için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+
+      <div class="kumanda">
+        <div class="secim">
+          <h2 class="kucuk" id="l-urun" data-t="urunSec">Ürün</h2>
+          <div class="urun-secici" id="urun-secici" role="group" aria-labelledby="l-urun"></div>
+
+          <div class="adet">
+            <label for="adet" data-t="adet">Koli adedi</label>
+            <div class="palet-satir">
+              <button type="button" id="palet-ekle" class="vurgu" data-t="paletDugme">1 palet ekle</button>
+              <button type="button" id="palet-cikar" data-t="paletCikar">1 palet çıkar</button>
+            </div>
+            <div class="adet-satir">
+              <button type="button" data-ekle="-10" data-t-aria="cikar10">−10</button>
+              <button type="button" data-ekle="-1" data-t-aria="cikar1">−1</button>
+              <input id="adet" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0">
+              <button type="button" data-ekle="1" data-t-aria="ekle1">+1</button>
+              <button type="button" data-ekle="10" data-t-aria="ekle10">+10</button>
+            </div>
+            <button type="button" id="doldur" data-t="doldur">Kalan yeri bununla doldur</button>
+          </div>
+
+          <div class="boy-ambalaj">
+            <fieldset><legend id="boy-ad">Boy</legend><div class="cipler" id="boylar"></div></fieldset>
+            <fieldset><legend data-t="ambalajSec">Ambalaj</legend><div class="cipler" id="ambalajlar"></div></fieldset>
+          </div>
+        </div>
+
+        <figure class="yakin">
+          <figcaption><strong data-t="yakin">Seçtiğiniz ürünün paleti</strong><span id="yakin-not"></span></figcaption>
+          <div class="yakin-kap"><canvas id="yakin" aria-hidden="true"></canvas></div>
+        </figure>
+
+        <div class="liste">
+          <div class="liste-bas">
+            <h2 class="kucuk" data-t="yukListesi">Araçtaki yük</h2>
+            <button type="button" id="temizle" class="yazi-dugme" data-t="temizle">Aracı boşalt</button>
+          </div>
+          <ul id="liste"></ul>
+          <p id="liste-bos" data-t="bos" hidden>Araç boş.</p>
+          <a class="dugme" href="#teklif" data-t="devam">Varışı seçin ve teklif isteyin</a>
+        </div>
+      </div>
+      <p class="kaba" data-t="kaba">Hesap yaklaşıktır.</p>
+    </section>
+
+    <section class="teklif" id="teklif" aria-labelledby="t-baslik">
+      <form id="form" novalidate>
+        <h2 id="t-baslik" data-t="tBaslik">Nereye gidecek?</h2>
+        <p data-t="tAlt">Varış yerini seçin, mesaj yanda hazırlansın.</p>
+        <fieldset>
+          <legend class="gizli" data-t="varisTur">Varış türü</legend>
+          <div class="cipler">
+            <label><input type="radio" name="tur" value="ic" checked><span data-t="yurtIci">Yurt içi</span></label>
+            <label><input type="radio" name="tur" value="dis"><span data-t="yurtDisi">Yurt dışı</span></label>
+          </div>
+        </fieldset>
+        <div class="alan">
+          <label for="varis" id="varis-ad">İl</label>
+          <select id="varis"></select>
+        </div>
+        <div class="alan" id="diger-alan" hidden>
+          <label for="diger" data-t="digerYaz">Varış yeri</label>
+          <input id="diger" type="text" maxlength="80">
+        </div>
+        <div class="iki">
+          <div class="alan">
+            <label for="firma"><span data-t="firma">Firma adı</span> <small data-t="istege">(isterseniz)</small></label>
+            <input id="firma" type="text" autocomplete="organization" maxlength="80">
+          </div>
+          <div class="alan">
+            <label for="kisi"><span data-t="kisi">Adınız</span> <small data-t="istege">(isterseniz)</small></label>
+            <input id="kisi" type="text" autocomplete="name" maxlength="60">
+          </div>
+        </div>
+        <div class="alan">
+          <label for="not"><span data-t="not">Notunuz</span> <small data-t="istege">(isterseniz)</small></label>
+          <textarea id="not" rows="2" maxlength="300"></textarea>
+        </div>
+      </form>
+
+      <div class="belge">
+        <div class="belge-bas">
+          <h3 data-t="mesajBaslik">Gönderilecek teklif isteği</h3>
+          <div class="dil mesaj-dili" role="group" data-t-aria="mesajDili" aria-label="Mesaj dili">
+            <button type="button" data-mdil="tr" lang="tr">Türkçe</button>
+            <button type="button" data-mdil="en" lang="en">English</button>
+          </div>
+        </div>
+        <p id="mesaj"></p>
+        <p class="hata" id="mesaj-hata" role="alert" hidden></p>
+        <div class="isler">
+          <button type="button" class="dugme" id="gonder-wa" data-t="wa">WhatsApp'ta gönder</button>
+          <button type="button" class="dugme koyu" id="gonder-ep" data-t="ep">E-posta ile gönder</button>
+          <button type="button" class="yazi-dugme" id="kopyala" data-t="kopyala">Metni kopyala</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="urunler" id="urunler" aria-labelledby="u-baslik">
+      <div class="bolum-bas">
+        <h2 id="u-baslik" data-t="uBaslik">Ürünler</h2>
+        <p data-t="uAlt">Altı ürün, hepsi aynı yüke girebilir.</p>
+      </div>
+      <!-- Gerçek sitede: çizimlerin yerine tesiste çekilmiş ürün fotoğrafları, kayısıda da firmanın kendi fotoğrafları. -->
+      <div class="urun-listesi" id="urun-listesi"></div>
+    </section>
+
+    <section class="surec" id="surec" aria-labelledby="s-baslik">
+      <figure>
+        <img src="/ornek/kayisi/img/dal.webp" width="1200" height="798" loading="lazy" data-t-alt="bahceAlt" alt="Dalında olgunlaşan kayısılar">
+      </figure>
+      <div>
+        <h2 id="s-baslik" data-t="sBaslik">Bahçeden sevkiyata</h2>
+        <p data-t="sAlt">Kayısının yolu.</p>
+        <!-- Gerçek sitede her adımın yanına tesisten bir fotoğraf; gıda güvenliği belgeleri de buraya. -->
+        <ol id="adimlar"></ol>
+      </div>
+    </section>
+
+    <section class="takvim" id="takvim" aria-labelledby="tk-baslik">
+      <div class="bolum-bas">
+        <h2 id="tk-baslik" data-t="tkBaslik">Hangi ayda ne hazır?</h2>
+        <p data-t="tkAlt">Kuru ürün yıl boyu depodan yüklenir.</p>
+      </div>
+      <div class="tablo-kap"><table id="takvim-tablo"></table></div>
+      <ul class="aciklama">
+        <li><i class="h"></i><span data-t="tkHasat">Hasat</span></li>
+        <li><i class="y"></i><span data-t="tkYeni">Yeni mahsul hazır</span></li>
+        <li><i class="d"></i><span data-t="tkDepo">Depodan yükleme</span></li>
+        <li><i class="s"></i><span data-t="tkSimdi">Bu ay</span></li>
+      </ul>
+    </section>
+
+    <section class="numune" id="numune" aria-labelledby="n-baslik">
+      <div class="bolum-bas">
+        <h2 id="n-baslik" data-t="nBaslik">Önce numune isteyin</h2>
+        <p data-t="nAlt">Büyük sipariş vermeden ürünü elinize alın.</p>
+      </div>
+      <form id="numune-form" novalidate>
+        <fieldset>
+          <legend data-t="nUrunler">Numune istenen ürünler</legend>
+          <div class="cipler" id="numune-urunler"></div>
+        </fieldset>
+        <div class="iki">
+          <div class="alan"><label for="n-yer" data-t="nAdres">Şehir ve ülke</label><input id="n-yer" type="text" maxlength="100" autocomplete="address-level2"></div>
+          <div class="alan"><label for="n-firma"><span data-t="firma">Firma adı</span> <small data-t="istege">(isterseniz)</small></label><input id="n-firma" type="text" maxlength="80" autocomplete="organization"></div>
+        </div>
+        <p class="hata" id="n-hata" role="alert" hidden></p>
+        <button type="submit" class="dugme" data-t="nGonder">Numune isteğini hazırla</button>
+        <div id="n-sonuc" hidden>
+          <h3 data-t="nOnizle">Numune isteği</h3>
+          <p id="n-metin"></p>
+          <div class="isler">
+            <button type="button" class="dugme" id="n-wa" data-t="wa">WhatsApp'ta gönder</button>
+            <button type="button" class="dugme koyu" id="n-ep" data-t="ep">E-posta ile gönder</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="iletisim" id="iletisim" aria-labelledby="i-baslik">
+      <h2 id="i-baslik" data-t="iBaslik">İletişim</h2>
+      <div>
+        <h3 data-t="adresBaslik">Adres</h3>
+        <address data-ayar="adres"></address>
+        <p data-ayar="telefon"></p>
+        <p data-ayar="eposta"></p>
+      </div>
+      <div>
+        <h3 data-t="saatBaslik">Çalışma saatleri</h3>
+        <p data-t="saat1">Pazartesi-Cuma 08.30-18.00</p>
+        <p data-t="saat2">Cumartesi 08.30-13.00</p>
+      </div>
+      <div class="isler">
+        <button type="button" class="dugme" data-iletisim="telefon" data-t="ara">Telefonla ara</button>
+        <button type="button" class="dugme cizgili" data-iletisim="eposta" data-t="eposta">E-posta yaz</button>
+        <button type="button" class="dugme cizgili" data-iletisim="harita" data-t="harita">Haritada aç</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong data-ayar="ad">Şirehan Kuru Meyve</strong></p>
+    <p data-t="gizli">Bu sayfa bilgi toplamaz ve saklamaz.</p>
+  </footer>
+
+  <script src="/ornek/toptan/ayar.js?v=1"></script>
+  <script src="/ornek/toptan/temel.js?v=1"></script>
+  <script src="/ornek/toptan/sahne.js?v=1"></script>
+  <script src="/ornek/toptan/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

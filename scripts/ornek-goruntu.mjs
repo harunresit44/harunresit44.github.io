@@ -14,7 +14,7 @@ const ONCE = {
   oto: "document.querySelectorAll('.dinle__sesler button')[2].click()",
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi", "oto", "emlak", "dis", "otel", "spor"]).map(async (ad, i) => {
+await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi", "oto", "emlak", "dis", "otel", "spor", "toptan", "restoran", "dugun", "veteriner"]).map(async (ad, i) => {
   const port = 9511 + i;
   const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), "ornek-"))}`, "about:blank"], { stdio: "ignore" });
   let u;

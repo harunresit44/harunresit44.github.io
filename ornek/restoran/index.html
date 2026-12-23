@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Közbaşı Sofrası (örnek restoran sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek restoran sitesi. Közbaşı Sofrası gerçek bir işletme değildir.">
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#1d100a">
+  <link rel="icon" href="/ornek/restoran/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/restoran/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/restoran/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/restoran/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#ayirt">Masa ayırtmaya geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#sofra">
+      <img src="/ornek/restoran/favicon.svg?v=1" alt="" width="38" height="38">
+      <span data-ayar="ad">Közbaşı Sofrası</span>
+    </a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#menu">Menü</a>
+      <a href="#gunun">Bugün ne var</a>
+      <a href="#paket">Paket ve davet</a>
+      <a href="#adres">Saatler ve adres</a>
+    </nav>
+    <button type="button" class="ara" data-is="telefon">Ara</button>
+  </header>
+
+  <main>
+    <section class="sofra" id="sofra" aria-labelledby="baslik">
+      <div class="sofra-ust">
+        <div class="sofra-yazi">
+          <h1 id="baslik">Sofranı kur</h1>
+          <div class="alt-satir"><p class="tarif">Kaç kişisiniz? Yemeğe dokunun, masanıza gelsin.</p><p id="kisa" aria-hidden="true"></p></div>
+        </div>
+        <fieldset class="kisi">
+          <legend>Kişi sayısı</legend>
+          <div id="kisiler"></div>
+        </fieldset>
+      </div>
+
+      <div class="masa-alani">
+        <div class="masa" id="masa">
+          <canvas id="tahta" aria-hidden="true"></canvas>
+          <div class="ortu" aria-hidden="true"></div>
+          <div id="servisler" aria-hidden="true"></div>
+          <div id="kaplar" role="group" aria-label="Masadaki yemekler. Kaldırmak için Enter, yerini değiştirmek için ok tuşları."></div>
+          <p class="bos-not" id="bos-not">Masanız hazır. İlk yemeği seçin.</p>
+        </div>
+        <p class="masa-ipucu">Tabağa dokununca kalkar, sürükleyince yer değiştirir.</p>
+        <div class="durum"><p id="durum" role="status"></p><button type="button" id="geri-koy" hidden>Geri koy</button></div>
+      </div>
+
+      <div class="secici">
+        <h2 class="gizli">Yemek seçin</h2>
+        <ul id="secici"></ul>
+      </div>
+
+      <div class="hesap">
+        <div class="yeter" id="yeter">
+          <p id="yeter-metni"></p>
+          <div class="olcek" aria-hidden="true"><span id="olcek-dolu"></span></div>
+        </div>
+        <p class="toplam"><span>Örnek toplam</span> <strong id="toplam">0 ₺</strong></p>
+      </div>
+
+      <form class="ayirt" id="ayirt" novalidate>
+        <h2>Bu sofrayı ayırtın</h2>
+        <fieldset id="gun-alani">
+          <legend>Hangi gün?</legend>
+          <div class="cipler" id="gunler"></div>
+        </fieldset>
+        <fieldset id="saat-alani">
+          <legend>Saat kaçta?</legend>
+          <div class="cipler" id="saatler-secim"></div>
+        </fieldset>
+        <label class="isim">Adınız <input id="isim" type="text" autocomplete="name" maxlength="40" placeholder="İsterseniz yazın"></label>
+        <div class="mesaj">
+          <h3>Gidecek mesaj</h3>
+          <p id="mesaj-metni"></p>
+        </div>
+        <p class="hata" id="hata" role="alert" hidden></p>
+        <div class="dugmeler">
+          <button type="submit" class="dugme">WhatsApp ile masa ayırt</button>
+          <button type="button" class="dugme dugme--bos" id="kopyala">Mesajı kopyala</button>
+        </div>
+      </form>
+      <noscript><p class="noscript">Masayı kurmak için tarayıcınızda JavaScript açık olmalı. Yer ayırtmak için bizi arayabilirsiniz.</p></noscript>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-baslik">
+      <div class="bolum-bas">
+        <h2 id="menu-baslik">Menü</h2>
+        <p>Fiyatların hepsi örnek fiyattır. Alerjiniz varsa sipariş verirken söyleyin, mutfak aynı tezgâhta un, süt, ceviz ve fıstık da işliyor.</p>
+      </div>
+      <div class="menu-govde" id="menu-govde"></div>
+    </section>
+
+    <section class="gunun" id="gunun" aria-labelledby="gunun-baslik" data-ogun="oglen">
+      <div class="bolum-bas">
+        <h2 id="gunun-baslik">Bugün ne var</h2>
+        <p id="simdi"></p>
+      </div>
+      <div class="ogun-sekme" id="ogun-sekme" role="group" aria-label="Öğün seçin"></div>
+      <div class="ogun-govde">
+        <div class="ogun-sahne" id="ogun-sahne" aria-hidden="true"></div>
+        <div class="ogun-yazi" aria-live="polite">
+          <h3 id="ogun-baslik"></h3>
+          <p id="ogun-metin"></p>
+          <ul id="ogun-liste"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="paket" id="paket" aria-labelledby="paket-baslik">
+      <div class="bolum-bas">
+        <h2 id="paket-baslik">Kalabalık mı geliyor?</h2>
+        <p>Mevlit, taziye, işyeri yemeği, misafir sofrası. Tencereyle hazırlayalım, siz alın ya da biz getirelim. Bir gün önceden haber vermeniz yeter.</p>
+      </div>
+      <form class="paket-form" id="paket-form" novalidate>
+        <ul id="paket-liste"></ul>
+        <div class="paket-alt">
+          <fieldset>
+            <legend>Teslim</legend>
+            <div class="cipler">
+              <label class="cip"><input type="radio" name="teslim" value="gelip alacağım" checked><span>Gelip alacağım</span></label>
+              <label class="cip"><input type="radio" name="teslim" value="adrese getirin"><span>Adrese getirin</span></label>
+            </div>
+          </fieldset>
+          <label class="isim">Hangi gün <input type="date" id="paket-gun"></label>
+          <p class="toplam"><span>Örnek toplam</span> <strong id="paket-toplam">0 ₺</strong></p>
+          <div class="mesaj"><h3>Gidecek mesaj</h3><p id="paket-mesaj"></p></div>
+          <p class="hata" id="paket-hata" role="alert" hidden></p>
+          <button type="submit" class="dugme">WhatsApp ile sipariş yaz</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="adres" id="adres" aria-labelledby="adres-baslik">
+      <div class="adres-saat">
+        <h2 id="adres-baslik">Saatler ve adres</h2>
+        <p class="acik" id="acik"></p>
+        <table><caption class="gizli">Haftalık çalışma saatleri</caption><tbody id="hafta"></tbody></table>
+      </div>
+      <div class="adres-yer">
+        <!-- Gerçek sitede buraya harita görüntüsü ya da dükkânın dış cephe fotoğrafı gelir. -->
+        <svg viewBox="0 0 520 320" role="img" aria-label="Dükkânın yerini gösteren temsili kroki">
+          <rect width="520" height="320" fill="#3b261a"/>
+          <g fill="#4d3424"><rect x="18" y="20" width="132" height="96" rx="6"/><rect x="196" y="20" width="150" height="96" rx="6"/><rect x="392" y="20" width="110" height="96" rx="6"/><rect x="18" y="178" width="132" height="122" rx="6"/><rect x="392" y="178" width="110" height="122" rx="6"/></g>
+          <rect x="196" y="178" width="150" height="122" rx="6" fill="#3e5a2a"/>
+          <g fill="#6f9440"><circle cx="228" cy="212" r="17"/><circle cx="304" cy="206" r="22"/><circle cx="262" cy="262" r="19"/><circle cx="322" cy="270" r="14"/></g>
+          <path d="M0 147H520M173 0V320M369 0V320" stroke="#d9b48a" stroke-width="30" fill="none"/>
+          <path d="M0 147H520" stroke="#8f6a48" stroke-width="2" stroke-dasharray="12 10"/>
+          <rect x="16" y="137" width="120" height="21" rx="4" fill="#d9b48a"/><text x="24" y="153" font-size="15" fill="#2a160c">Deneme Sokak</text>
+          <rect x="212" y="54" width="118" height="62" rx="6" fill="#b4371f"/>
+          <g transform="translate(271 72)"><path d="M0 -46c16 0 28 12 28 27C28 0 0 22 0 22S-28 0-28-19c0-15 12-27 28-27z" fill="#fff4e2"/><path d="M0-35c3 7 11 10 11 18a11 11 0 0 1-22 0c0-8 8-11 11-18z" fill="#b4371f"/></g>
+          <text x="271" y="111" text-anchor="middle" font-size="16" font-weight="700" fill="#fff4e2">Közbaşı</text>
+        </svg>
+        <address data-ayar="adres"></address>
+        <div class="dugmeler">
+          <button type="button" class="dugme" data-is="harita">Yol tarifi al</button>
+          <button type="button" class="dugme dugme--bos" data-is="telefon">Telefonla ara</button>
+          <button type="button" class="dugme dugme--bos" data-is="whatsapp" data-mesaj="Merhaba, bir şey soracaktım.">WhatsApp'tan yaz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <p class="marka-yazi" data-ayar="ad">Közbaşı Sofrası</p>
+    <p>Bu, örnek olarak hazırlanmış bir sitedir. İşletme, adres ve fiyatlar gerçek değildir.</p>
+  </footer>
+
+  <script src="/ornek/restoran/ayar.js?v=1"></script>
+  <script src="/ornek/restoran/temel.js?v=1"></script>
+  <script src="/ornek/restoran/cizim.js?v=1"></script>
+  <script src="/ornek/restoran/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

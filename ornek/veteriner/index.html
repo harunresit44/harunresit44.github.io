@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pati Durağı Veteriner Kliniği (örnek veteriner sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek veteriner kliniği sitesi. Pati Durağı Veteriner Kliniği gerçek bir işletme değildir.">
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#bfe6f7">
+  <link rel="icon" href="/ornek/veteriner/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/veteriner/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/veteriner/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/veteriner/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#randevu">Randevu mesajına geç</a>
+
+  <div class="gok">
+    <header class="ust">
+      <a class="marka" href="#kim">
+        <img src="/ornek/veteriner/favicon.svg?v=1" alt="" width="40" height="40">
+        <span data-ayar="ad">Pati Durağı Veteriner Kliniği</span>
+      </a>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#takvim">Aşı ve kontrol</a>
+        <a href="#ilk">İlk ziyaret</a>
+        <a href="#hekimler">Hekimler</a>
+        <a href="#ulasim">Saatler ve adres</a>
+      </nav>
+      <button type="button" class="dugme acik" data-is="telefon">Telefonla ara</button>
+    </header>
+
+    <main id="kim" class="kim">
+      <div class="giris">
+        <h1>Kim hasta?</h1>
+        <p>Dostunuzu seçin, rahatsız görünen yerine dokunun. Randevu mesajınız kendiliğinden yazılsın.</p>
+        <a class="acil-bag" href="#acil">Durum acilse önce bunu okuyun</a>
+        <fieldset class="turler">
+          <legend class="gizli">Hayvanınız</legend>
+          <div id="turler"></div>
+        </fieldset>
+      </div>
+
+      <div class="sahne-alani">
+        <div class="sahne" id="sahne">
+          <svg id="hayvan" viewBox="0 0 600 640" role="img" aria-label="Kedi çizimi"></svg>
+          <div id="isaretler" aria-hidden="true"></div>
+          <p class="ses" id="ses" aria-hidden="true"></p>
+        </div>
+        <div class="bolgeler" id="bolgeler" role="group" aria-label="Rahatsız olan yer"></div>
+        <noscript><p>Çizimin ve mesajın çalışması için JavaScript açık olmalı. Randevu için bizi arayabilirsiniz.</p></noscript>
+      </div>
+
+      <form class="panel" id="form" novalidate>
+        <fieldset class="gozlem" id="gozlem">
+          <legend id="gozlem-baslik">Neresi rahatsız?</legend>
+          <p class="ipucu" id="ipucu">Çizimde bir yere dokunun ya da altındaki düğmelerden seçin.</p>
+          <p class="hata" id="hata" role="alert" hidden></p>
+          <div class="secenekler" id="gozlemler"></div>
+        </fieldset>
+        <label class="kontrol"><input type="checkbox" id="yalniz"><span>Bir şikayeti yok, kontrol ya da aşı için geleceğiz</span></label>
+
+        <div class="alan">
+          <label for="isim">Adı ne? (isterseniz)</label>
+          <input id="isim" type="text" maxlength="30" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend>Ne zaman gelebilirsiniz?</legend>
+          <div class="secenekler" id="gunler"></div>
+          <div class="secenekler" id="dilimler"></div>
+        </fieldset>
+
+        <div class="mesaj" id="randevu">
+          <h2>Kliniğe gidecek mesaj</h2>
+          <p id="mesaj-metni"></p>
+          <div class="mesaj-isleri">
+            <button type="submit" class="dugme dolu">WhatsApp'ta gönder</button>
+            <button type="button" class="dugme" id="kopyala">Mesajı kopyala</button>
+          </div>
+          <p class="not">Bu mesaj teşhis yerine geçmez, hekim muayenede bakar.</p>
+        </div>
+      </form>
+
+      <div class="acil" id="acil">
+        <h2>Mesaj yazmayın, hemen arayın</h2>
+        <p>Nefes almakta zorlanıyorsa, zehirli bir şey yemiş olabilirse, kanaması durmuyorsa, bayıldıysa, nöbet geçiriyorsa, hiç idrar yapamıyorsa ya da tavşanınız yemeyi veya dışkılamayı kestiyse beklemeyin. Kliniğimiz kapalıysa en yakın açık veteriner kliniğine gidin.</p>
+        <button type="button" class="dugme kirmizi" data-is="telefon">Kliniği ara</button>
+      </div>
+    </main>
+  </div>
+
+  <section class="hizmetler" id="hizmetler" aria-labelledby="h-baslik">
+    <h2 id="h-baslik">Klinikte neler yapıyoruz?</h2>
+    <div id="hizmet-listesi"></div>
+    <p class="ayrica">Ayrıca mikroçip takma, diş taşı temizliği, parazit uygulaması ve beslenme danışmanlığı için de yazabilirsiniz.</p>
+  </section>
+
+  <section class="takvim" id="takvim" aria-labelledby="t-baslik">
+    <h2 id="t-baslik">Bu yaşta neye bakılır?</h2>
+    <p class="alt-baslik">Yaşı kaydırın. Bunlar genel hatırlatmalardır, aşı ve kontrol takvimini hekiminiz belirler.</p>
+    <div class="takvim-govde">
+      <div class="takvim-resim">
+        <svg id="yas-resim" viewBox="60 0 480 640" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <div class="takvim-turler" id="takvim-turler" role="group" aria-label="Takvimi gösterilen hayvan"></div>
+        <label for="yas" class="yas-etiket"><span id="yas-adi"></span> <strong id="yas-deger"></strong></label>
+        <input type="range" id="yas" min="0" max="4" step="1" value="1">
+        <ul id="yas-listesi" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ilk" id="ilk" aria-labelledby="i-baslik">
+    <div class="ilk-baslik">
+      <h2 id="i-baslik">İlk gelişte yanınıza ne alın?</h2>
+      <p>Çantaya koyduklarınızı işaretleyin, kapıdan eksiksiz çıkın.</p>
+      <svg id="canta-resim" viewBox="0 0 420 320" aria-hidden="true"></svg>
+      <p class="sayac-yazi" id="canta-durum" role="status"></p>
+    </div>
+    <ul id="canta-listesi"></ul>
+  </section>
+
+  <section class="hekimler" id="hekimler" aria-labelledby="k-baslik">
+    <h2 id="k-baslik">Hekimlerimiz</h2>
+    <!-- Gerçek işte: yaka kartındaki pati yerine hekimin klinikte çekilmiş fotoğrafı konur. -->
+    <ul id="hekim-listesi"></ul>
+  </section>
+
+  <section class="ulasim" id="ulasim" aria-labelledby="u-baslik">
+    <div>
+      <h2 id="u-baslik">Saatler</h2>
+      <table><tbody id="saatler"></tbody></table>
+    </div>
+    <div>
+      <h2>Adres</h2>
+      <address data-ayar="adres"></address>
+      <svg class="harita" viewBox="0 0 520 260" role="img" aria-label="Temsili kroki: klinik, parkın karşısında köşe binada">
+        <rect width="520" height="260" rx="28" fill="#dcefd9"/>
+        <path d="M0 92H520M0 204H520M150 0V260M390 0V260" stroke="#fff" stroke-width="30"/>
+        <path d="M0 92H520" stroke="#f6bb33" stroke-width="3" stroke-dasharray="14 12"/>
+        <rect x="178" y="14" width="184" height="50" rx="10" fill="#c5d8ea"/><rect x="18" y="122" width="102" height="54" rx="10" fill="#c5d8ea"/><rect x="418" y="14" width="84" height="50" rx="10" fill="#c5d8ea"/><rect x="418" y="224" width="84" height="30" rx="8" fill="#c5d8ea"/>
+        <rect x="178" y="120" width="184" height="58" rx="14" fill="#a5d197"/>
+        <g fill="#5c9a53"><circle cx="205" cy="148" r="17"/><circle cx="232" cy="140" r="13"/><circle cx="322" cy="150" r="19"/><circle cx="345" cy="138" r="11"/></g>
+        <rect x="412" y="118" width="86" height="64" rx="10" fill="#14324a"/>
+        <path d="M455 96c-15 0-26 11-26 25 0 18 26 40 26 40s26-22 26-40c0-14-11-25-26-25z" fill="#e5604a" stroke="#fff" stroke-width="4"/>
+        <circle cx="455" cy="121" r="9" fill="#fff"/>
+        <g font-size="17" font-weight="600" fill="#14324a" text-anchor="middle"><text x="270" y="200">Park</text><text x="455" y="202">Klinik</text></g>
+      </svg>
+      <div class="mesaj-isleri">
+        <button type="button" class="dugme dolu" data-is="harita">Yol tarifi al</button>
+        <button type="button" class="dugme" data-is="telefon">Telefonla ara</button>
+        <button type="button" class="dugme" data-is="eposta">E-posta yaz</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="Alt menü">
+      <a href="#kim">Randevu mesajı</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#hekimler">Hekimler</a>
+      <a href="#ulasim">Saatler ve adres</a>
+    </nav>
+    <p><strong data-ayar="ad"></strong> <span data-ayar="telefon"></span></p>
+    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
+  </footer>
+
+  <script src="/ornek/veteriner/ayar.js?v=1"></script>
+  <script src="/ornek/veteriner/temel.js?v=1"></script>
+  <script src="/ornek/veteriner/hayvan.js?v=1"></script>
+  <script src="/ornek/veteriner/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

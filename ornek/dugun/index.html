@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avlu Davet (örnek düğün salonu sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek düğün ve davet salonu sitesi. Avlu Davet gerçek bir işletme değildir.">
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#2a0710">
+  <link rel="icon" href="/ornek/dugun/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/dugun/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/dugun/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/dugun/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#davet">Tarih sorma formuna geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#kur">
+      <img src="/ornek/dugun/favicon.svg?v=1" alt="" width="34" height="34">
+      <span data-ayar="ad">Avlu Davet</span>
+    </a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#salonlar">Salonlar</a>
+      <a href="#akis">Düğün günü</a>
+      <a href="#paket">Neler dahil</a>
+      <a href="#sorular">Sorular</a>
+      <a href="#yol">Yol ve otopark</a>
+    </nav>
+    <a class="dugme ince" href="#davet">Tarih sor</a>
+  </header>
+
+  <main>
+    <section class="kur" id="kur" aria-labelledby="baslik">
+      <div class="sahne" id="sahne">
+        <canvas id="tuval" role="img" aria-label="Işıkları yanan davet salonu"></canvas>
+        <div class="giris">
+          <h1 id="baslik">O geceyi şimdiden görün</h1>
+          <p>Davetli sayısını kaydırın, ışığı ve masaları seçin. Salon gözünüzün önünde kurulsun.</p>
+        </div>
+        <button type="button" class="kis" id="kis" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.7 8.7 0 019.4 3.5a8.7 8.7 0 1011.1 11.1z"/></svg>
+          <span id="kis-yazi">Işıkları kıs</span>
+        </button>
+      </div>
+
+      <div class="pano" id="pano">
+        <div class="kisi">
+          <label for="davetli">Davetli sayısı</label>
+          <p class="sayi"><output id="davetli-sayi" for="davetli">250</output> <span id="masa-sayi">25 masa</span></p>
+          <input type="range" id="davetli" min="50" max="600" step="10" value="250">
+        </div>
+        <div class="sekmeler" role="group" aria-label="Neyi seçeceksiniz">
+          <button type="button" data-sekme="isik" aria-pressed="true">Işık</button>
+          <button type="button" data-sekme="duzen" aria-pressed="false">Masa düzeni</button>
+          <button type="button" data-sekme="cicek" aria-pressed="false">Çiçek</button>
+        </div>
+        <fieldset class="secim acik" data-grup="isik"><legend>Işık</legend><div id="s-isik"></div></fieldset>
+        <fieldset class="secim" data-grup="duzen"><legend>Masa düzeni</legend><div id="s-duzen"></div></fieldset>
+        <fieldset class="secim" data-grup="cicek"><legend>Çiçek</legend><div id="s-cicek"></div></fieldset>
+        <a class="dugme altin" href="#davet">Bu salon için tarih sor</a>
+      </div>
+      <noscript><p class="noscript">Salon çizimi ve form için JavaScript gerekir.</p></noscript>
+    </section>
+
+    <!-- Gerçek sitede: çizimlerin yerine salonun ve avlunun akşam ışığında çekilmiş yatay fotoğrafları (webp) gelir. -->
+    <section class="salonlar" id="salonlar" aria-labelledby="salonlar-baslik">
+      <h2 id="salonlar-baslik" class="gizli">Salonlar</h2>
+      <div id="salon-listesi"></div>
+    </section>
+
+    <section class="akis" id="akis" aria-labelledby="akis-baslik">
+      <div class="akis-bas">
+        <h2 id="akis-baslik">Düğün günü saat saat</h2>
+        <p>Örnek bir cumartesi akışı. Sizinkini nikâh saatine ve âdetlerinize göre birlikte yazarız.</p>
+      </div>
+      <ol id="akis-listesi"></ol>
+    </section>
+
+    <section class="paket" id="paket" aria-labelledby="paket-baslik">
+      <div class="ic">
+        <h2 id="paket-baslik">Teklifte neler olabilir?</h2>
+        <p class="paket-not">Her düğün ayrı kurulur. Hangisinin dahil olduğu ve ücreti teklifte netleşir.</p>
+        <div class="paket-iki">
+          <div><h3>Salonla birlikte gelenler</h3><ul id="paket-salonla"></ul></div>
+          <div><h3>İsterseniz eklenenler</h3><ul id="paket-ek"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sorular" id="sorular" aria-labelledby="sorular-baslik">
+      <div class="ic dar">
+        <h2 id="sorular-baslik">Sık sorulanlar</h2>
+        <div id="soru-listesi"></div>
+      </div>
+    </section>
+
+    <section class="yol" id="yol" aria-labelledby="yol-baslik">
+      <div class="ic">
+        <div>
+          <h2 id="yol-baslik">Yol ve otopark</h2>
+          <p class="adres" data-ayar="adres"></p>
+          <dl id="yol-listesi"></dl>
+          <button type="button" class="dugme ince koyu" data-is="harita">Yol tarifi al</button>
+        </div>
+        <figure class="harita">
+          <svg id="kroki" viewBox="0 0 600 460" role="img" aria-label="Kroki: caddeden taş kemerle girilir, avlu ve salon yan yana, otopark arkadadır"></svg>
+          <figcaption>Kroki ölçekli değildir.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="davet" id="davet" aria-labelledby="davet-baslik">
+      <div class="ic">
+        <form id="form" novalidate>
+          <h2 id="davet-baslik">Tarihiniz boş mu, soralım</h2>
+          <fieldset class="tur"><legend>Ne kutluyoruz?</legend><div id="s-tur"></div></fieldset>
+          <div class="ikili">
+            <label>Hangi ay?<select id="ay" name="ay"></select></label>
+            <label>Belli bir gün varsa<input type="date" id="gun" name="gun"></label>
+          </div>
+          <label>Hangi alan?
+            <select id="alan" name="alan">
+              <option value="salon">Sedir Salon (kapalı)</option>
+              <option value="avlu">Taş Avlu (açık)</option>
+              <option value="">Henüz karar vermedik</option>
+            </select>
+          </label>
+          <label>Adınız (isterseniz)<input type="text" id="isim" name="isim" autocomplete="name" maxlength="60"></label>
+          <p class="uyari" id="uyari" role="alert" hidden></p>
+          <button type="submit" class="dugme altin buyuk">Bu tarih için bilgi al</button>
+          <p class="kucuk">Gönderince WhatsApp açılır, mesajı orada değiştirebilirsiniz.</p>
+        </form>
+
+        <div class="davetiye" aria-live="polite">
+          <div class="davetiye-ic">
+            <p class="dv-ad" data-ayar="ad"></p>
+            <p class="dv-tur" id="dv-tur"></p>
+            <p class="dv-tarih" id="dv-tarih"></p>
+            <p class="dv-ayrinti" id="dv-ayrinti"></p>
+            <h3>Gidecek mesaj</h3>
+            <p class="mesaj" id="mesaj"></p>
+            <button type="button" class="kopyala" id="kopyala">Mesajı kopyala</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="ic">
+      <div>
+        <p class="alt-ad" data-ayar="ad"></p>
+        <p data-ayar="adres"></p>
+        <p data-ayar="telefon"></p>
+        <p data-ayar="eposta"></p>
+      </div>
+      <ul id="saatler" aria-label="Görüşme saatleri"></ul>
+      <div class="alt-dugmeler">
+        <button type="button" class="dugme ince" data-is="whatsapp" data-mesaj="Merhaba, salonu görmek istiyoruz. Uygun olduğunuz bir gün var mı?">WhatsApp'tan yaz</button>
+        <button type="button" class="dugme ince" data-is="telefon">Telefonla ara</button>
+        <button type="button" class="dugme ince" data-is="eposta">E-posta gönder</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/ornek/dugun/ayar.js?v=1"></script>
+  <script src="/ornek/dugun/temel.js?v=1"></script>
+  <script src="/ornek/dugun/salon.js?v=1"></script>
+  <script src="/ornek/dugun/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

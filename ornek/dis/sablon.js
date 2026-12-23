@@ -115,12 +115,13 @@
   /* ---------- Çizim ---------- */
   var TANIM =
     '<defs>' +
-    '<radialGradient id="g-porselen" cx=".4" cy=".34" r=".72"><stop offset="0" stop-color="#fffefa"/><stop offset=".55" stop-color="#f8f2e3"/><stop offset="1" stop-color="#e0d0ab"/></radialGradient>' +
+    '<radialGradient id="g-porselen" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#fdfaf1"/><stop offset=".76" stop-color="#efe6d0"/><stop offset=".92" stop-color="#dfe3dc"/><stop offset="1" stop-color="#bfc8c6"/></radialGradient>' +
+    '<pattern id="g-benek" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#fff" opacity=".3"/><circle cx="9.5" cy="8" r="1.2" fill="#8e3f46" opacity=".16"/><circle cx="10" cy="2" r=".7" fill="#fff" opacity=".22"/></pattern>' +
     '<radialGradient id="g-secili" cx=".4" cy=".34" r=".72"><stop offset="0" stop-color="#ffc9c2"/><stop offset=".55" stop-color="#f48d8c"/><stop offset="1" stop-color="#e06570"/></radialGradient>' +
     '<radialGradient id="g-isik"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
     '<radialGradient id="g-cukur"><stop offset=".3" stop-color="#b89d68" stop-opacity=".55"/><stop offset="1" stop-color="#b89d68" stop-opacity="0"/></radialGradient>' +
-    '<radialGradient id="g-damak" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#f1d0c9"/><stop offset="1" stop-color="#dfaaa5"/></radialGradient>' +
-    '<radialGradient id="g-dil" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#eab2ae"/><stop offset=".7" stop-color="#de9b9a"/><stop offset="1" stop-color="#cb8383"/></radialGradient>' +
+    '<radialGradient id="g-damak" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fbded7"/><stop offset=".6" stop-color="#eeb2ab"/><stop offset="1" stop-color="#cd7c7c"/></radialGradient>' +
+    '<radialGradient id="g-dil" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f6bcb6"/><stop offset=".6" stop-color="#e59694"/><stop offset="1" stop-color="#b9626a"/></radialGradient>' +
     '</defs>';
 
   function disCiz(no, yer, etkin) {
@@ -131,7 +132,7 @@
     /* görünmeyen dokunma alanı: dişin kapladığı kutunun tamamı, derinlikte en az 48px */
     var pay = etkin ? Math.max(1.04, 48 / yer.d) : 1;
     var alan = egri([[-.5,-.4],[0,-.52],[.5,-.4],[.52,0],[.5,.4],[0,.52],[-.5,.4],[-.52,0]].map(function (p) { return T([p[0], p[1] * pay]); }), true);
-    var ic = (etkin ? '<path class="alan" d="' + alan + '"/>' : "") + '<path class="golge" d="' + dis + '" transform="translate(1.5 3.5)"/><path class="yuz" d="' + dis + '"/>';
+    var ic = (etkin ? '<path class="alan" d="' + alan + '"/>' : "") + '<path class="golge genis" d="' + dis + '" transform="translate(2.5 6)"/><path class="golge" d="' + dis + '" transform="translate(1.2 3)"/><path class="yuz" d="' + dis + '"/>';
     yz.tepe.forEach(function (t) {
       var c = T([t[0], t[1]]), r = (t[2] * yer.w + t[3] * yer.d) * .44;
       ic += '<circle cx="' + f(c[0] + r * .16) + '" cy="' + f(c[1] + r * .22) + '" r="' + f(r * 1.45) + '" class="cukur"/>' +
@@ -142,6 +143,12 @@
       ic += '<path class="sirt-golge" d="' + d + '"/><path class="sirt" d="' + d + '"/>';
     });
     yz.oluk.forEach(function (c) { ic += '<path class="oluk" d="' + egri(c.map(T), false) + '"/>'; });
+    /* mine parlaklığı: üst soldan gelen reflektör ışığının izi */
+    var mk = [yer.c[0], yer.c[1]], nk = BICIM[bicim].map(T).map(function (q) { return [mk[0] + (q[0] - mk[0]) * .76, mk[1] + (q[1] - mk[1]) * .76]; });
+    var enIsik = 0;
+    nk.forEach(function (q, k) { if (q[0] + q[1] < nk[enIsik][0] + nk[enIsik][1]) enIsik = k; });
+    var n = nk.length;
+    ic += '<path class="parilti" d="' + egri([nk[(enIsik + n - 1) % n], nk[enIsik], nk[(enIsik + 1) % n]], false) + '"/>';
     ic += '<g class="tik" transform="translate(' + pt(yer.c) + ')"><circle r="12"/><path d="M-5.5 .5l3.8 3.8 7-8"/></g>';
     var ozellik = etkin
       ? ' role="button" tabindex="-1" aria-pressed="false" aria-label="' + esc(disAdi(no)) + ', ' + no + ' numara"'
@@ -158,7 +165,10 @@
   function disEti(noktalar, kalin) {
     var d = egri(noktalar.filter(function (_, i) { return i % 6 === 0; }), false);
     return '<path class="eti-kenar" d="' + d + '" stroke-width="' + f(kalin + 5) + '"/>' +
-           '<path class="eti" d="' + d + '" stroke-width="' + f(kalin) + '"/>';
+           '<path class="eti" d="' + d + '" stroke-width="' + f(kalin) + '"/>' +
+           '<path class="eti-isik" d="' + d + '" stroke-width="' + f(kalin * .62) + '"/>' +
+           '<path class="eti-isik" d="' + d + '" stroke-width="' + f(kalin * .3) + '"/>' +
+           '<path class="eti-doku" d="' + d + '" stroke-width="' + f(kalin) + '"/>';
   }
 
   function damak(noktalar, merkez, cene) {
@@ -188,7 +198,8 @@
       } else {
         var t = y - derin * .66, u = y - b * .9, g = a * .52;
         zemin += '<path class="dil" d="' + egri([[W/2, t], [W/2 + g * .62, t - b * .09], [W/2 + g * .95, t - b * .36], [W/2 + g * .84, u + b * .08], [W/2 + g * .4, u - b * .03], [W/2, u + b * .02], [W/2 - g * .4, u - b * .03], [W/2 - g * .84, u + b * .08], [W/2 - g * .95, t - b * .36], [W/2 - g * .62, t - b * .09]], true) + '"/>' +
-                 '<path class="kivrim" d="' + egri([[W/2, u + b * .12], [W/2 + 1.5, t - b * .4], [W/2, t - b * .22]], false) + '"/>';
+                 '<path class="kivrim" d="' + egri([[W/2, u + b * .12], [W/2 + 1.5, t - b * .4], [W/2, t - b * .22]], false) + '"/>' +
+                 '<ellipse opacity=".55" fill="url(#g-isik)" cx="' + f(W / 2 - g * .4) + '" cy="' + f((t + u) / 2) + '" rx="' + f(g * .24) + '" ry="' + f(Math.abs(t - u) * .2) + '"/>';
       }
       yazi += etiket(W / 2, ym + (cene === "ust" ? 8 : 0), [cene === "ust" ? "Üst çene" : "Alt çene"]);
       /* ekranda soldan sağa sıra: 18..11 21..28 ve 48..41 31..38 */
@@ -235,7 +246,7 @@
   function ciz(zorla) {
     var W = Math.floor(kutu.clientWidth);
     if (!W) return;
-    var bas = $("sorun").offsetTop + 56;
+    var bas = $("sorun").getBoundingClientRect().top + window.scrollY + 56;
     var b = Math.round(Math.max(208, Math.min(300, (window.innerHeight - bas - 250) / 2)));
     var anahtar = W + "/" + b + "/" + durum.ceyrek;
     if (!zorla && anahtar === sonOlcu) return;
@@ -430,7 +441,12 @@
     return false;
   }
 
-  form.addEventListener("input", mesajYaz);
+  /* saat tercihi, odadaki gün ışığını da değiştirir */
+  form.addEventListener("input", function () {
+    mesajYaz();
+    var z = secilen("zaman");
+    $("oda").setAttribute("data-isik", z === "öğleden sonra" ? "aksam" : z ? "sabah" : "");
+  });
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (hazirMi()) Sablon.whatsapp(mesaj());
@@ -446,27 +462,55 @@
   var GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
   var KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
-  $("tedavi-listesi").innerHTML = A.tedaviler.map(function (t) {
-    return "<div><dt>" + esc(t.ad) + "</dt><dd>" + esc(t.metin) + '</dd><dd class="seans">' + esc(t.seans) + "</dd></div>";
+  /* İlk muayene: adıma basınca sahnede ilgili köşe aydınlanır */
+  var sahne = $("kl-sahne"), adim = 1;
+  var KADRAJ = { 1: "200 66 440 350", 2: "230 60 440 350", 3: "540 40 440 350", 4: "560 140 440 350" };
+  var darMi = window.matchMedia("(max-width: 699px)");
+  function adimSec(n) {
+    adim = n;
+    sahne.setAttribute("data-adim", n);
+    sahne.setAttribute("viewBox", darMi.matches ? KADRAJ[n] : "-100 30 1200 480");
+    $("adimlar").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.adim === n); });
+  }
+  $("adimlar").innerHTML = A.ilkMuayene.map(function (a, i) {
+    return '<li><button type="button" data-adim="' + (i + 1) + '"><b aria-hidden="true">' + (i + 1) + "</b><strong>" + esc(a.baslik) + "</strong><span>" + esc(a.metin) + "</span></button></li>";
   }).join("");
+  $("adimlar").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (b) adimSec(+b.dataset.adim);
+  });
+  if (darMi.addEventListener) darMi.addEventListener("change", function () { adimSec(adim); });
+  adimSec(1);
 
-  $("adimlar").innerHTML = A.ilkMuayene.map(function (a) {
-    return "<li><h3>" + esc(a.baslik) + "</h3><p>" + esc(a.metin) + "</p></li>";
-  }).join("");
-
-  $("hekim-listesi").innerHTML = A.hekimler.map(function (h) {
-    var serit = KISA.map(function (g, i) {
-      var var_ = h.gunler.indexOf(i + 1) > -1;
-      return '<li class="' + (var_ ? "var" : "yok") + '"><span aria-hidden="true">' + g + '</span><span class="gizli">' + GUN[i] + (var_ ? " klinikte" : " yok") + "</span></li>";
+  /* Portre çerçevesi: gerçek sitede buraya hekimin klinikte, doğal ışıkta çekilmiş fotoğrafı gelir */
+  function portre(h, i) {
+    return '<svg class="hk-portre" viewBox="0 0 200 250" aria-hidden="true">' +
+      '<defs><linearGradient id="hk-g' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + (i % 2 ? "#4a95a9" : "#3b9a80") + '"/><stop offset="1" stop-color="' + (i % 2 ? "#154d5f" : "#0d5548") + '"/></linearGradient></defs>' +
+      '<path fill="url(#hk-g' + i + ')" d="M0 100C0 44 45 0 100 0s100 44 100 100v150H0z"/>' +
+      '<path fill="#fff" opacity=".14" d="M22 250L150 8c14 8 25 19 33 31L70 250z"/>' +
+      '<path fill="#fff" opacity=".08" d="M92 250L192 62c5 10 8 22 8 36L122 250z"/>' +
+      '<path fill="none" stroke="#fff" stroke-width="1.5" opacity=".8" d="M12 250V100c0-49 39-88 88-88s88 39 88 88v150"/>' +
+      '<text x="100" y="142">' + esc(h.harf) + "</text>" +
+      '<path class="hk-dis" d="M86 176c5-4 9 0 14 0s9-4 14 0c6 5 3 14 0 19-2 5-2 17-6 17s-3-11-8-11-4 11-8 11-4-12-6-17c-3-5-6-14 0-19z"/></svg>';
+  }
+  $("hekim-listesi").innerHTML = A.hekimler.map(function (h, i) {
+    var serit = KISA.map(function (g, k) {
+      var var_ = h.gunler.indexOf(k + 1) > -1;
+      return '<li class="' + (var_ ? "var" : "yok") + '"><span aria-hidden="true">' + g + '</span><span class="gizli">' + GUN[k] + (var_ ? " klinikte" : " yok") + "</span></li>";
     }).join("");
-    return "<li><h3>" + esc(h.ad) + "</h3><p>" + esc(h.metin) + '</p><ul class="hafta" aria-label="Klinikte olduğu günler">' + serit + "</ul></li>";
+    return "<li>" + portre(h, i) + "<div><h3>" + esc(h.ad) + "</h3><p>" + esc(h.metin) + '</p><ul class="hafta" aria-label="Klinikte olduğu günler">' + serit + "</ul></div></li>";
   }).join("");
 
   var bugun = (new Date().getDay() + 6) % 7 + 1;
+  function saatSayi(m) { var p = String(m).split("."); return +p[0] + (+p[1] || 0) / 60; }
   $("saatler").innerHTML = A.saatler.map(function (s) {
-    var b = s.gun === bugun;
+    var b = s.gun === bugun, cubuk = "";
+    if (s.ac) {
+      var sol = (saatSayi(s.ac) - 8) / 12 * 100, gen = (saatSayi(s.kapa) - saatSayi(s.ac)) / 12 * 100;
+      cubuk = '<svg class="cubuk" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="yol" width="100" height="8"/><rect class="acik" x="' + sol.toFixed(1) + '" width="' + gen.toFixed(1) + '" height="8"/></svg>';
+    }
     return "<tr" + (b ? ' class="bugun"' : "") + '><th scope="row">' + GUN[s.gun - 1] + (b ? " <em>bugün</em>" : "") + "</th><td>" +
-           (s.ac ? esc(s.ac) + " ile " + esc(s.kapa) + " arası" : "Kapalı") + "</td></tr>";
+      (s.ac ? esc(s.ac) + " ile " + esc(s.kapa) + " arası" : "Kapalı") + cubuk + "</td></tr>";
   }).join("");
 
   $("yollar").innerHTML = A.ulasim.map(function (u) {

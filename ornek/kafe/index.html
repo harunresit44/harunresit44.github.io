@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#1c1815" />
     <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="stylesheet" href="/ornek/ornek.css?v=2" />
-    <link rel="stylesheet" href="/ornek/kafe/kafe.css?v=1" />
+    <link rel="stylesheet" href="/ornek/kafe/kafe.css?v=2" />
   </head>
   <body>
     <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
@@ -22,15 +22,58 @@
     </aside>
 
     <main>
-      <section class="giris">
-        <img class="giris__foto" src="/ornek/kafe/img/masa.webp" alt="Mavi masada iki fincan Türk kahvesi ve bakır cezve" width="1130" height="1065" fetchpriority="high" />
-        <div class="giris__yazi">
-          <p class="giris__ad">Telveli</p>
-          <h1>Kahveyi közde pişiriyoruz, acele etmiyoruz.</h1>
-          <p class="giris__alt">Her gün 08.00 ile 23.00 arası. Kahvenin yanına lokum bizden.</p>
-          <div class="giris__dugmeler">
-            <a class="dugme" href="#menu">Menüye bak</a>
-            <a class="dugme dugme--bos" href="#fal">Falıma bak</a>
+      <section class="pisir" id="pisir" data-durum="hazir">
+        <header class="pisir__bas">
+          <p class="pisir__ad">Telveli</p>
+          <h1>Kahveni közde sen pişir, masana biz getirelim.</h1>
+        </header>
+
+        <div class="sahne" id="sahne">
+          <canvas id="tuval" role="img" aria-label="Közlü ocak ve bakır cezve"></canvas>
+          <button type="button" class="cezve-tut" id="cezve" aria-label="Cezve. Basınca ateşe koyar ya da ateşten alır; sürükleyebilirsin."></button>
+        </div>
+
+        <div class="kumanda">
+          <div class="olcer" id="olcer" aria-hidden="true">
+            <span class="olcer__ad">Köpük</span>
+            <span class="olcer__yol"><i class="olcer__tam">tam kıvam</i><i class="olcer__ok" id="olcer-ok"></i></span>
+          </div>
+          <p class="durum" id="durum" role="status">Cezveyi közün üstüne sürükle ya da düğmeye bas. Köpük kabarınca kaldır.</p>
+          <button type="button" class="dugme dugme--buyuk" id="ana">Ateşe koy</button>
+
+          <div class="secim" id="secim">
+            <fieldset class="seker">
+              <legend>Şekerin</legend>
+              <label><input type="radio" name="seker" value="şekersiz" /><span>şekersiz</span></label>
+              <label><input type="radio" name="seker" value="az şekerli" /><span>az</span></label>
+              <label><input type="radio" name="seker" value="orta şekerli" checked /><span>orta</span></label>
+              <label><input type="radio" name="seker" value="çok şekerli" /><span>çok</span></label>
+            </fieldset>
+            <fieldset class="fincanlar">
+              <legend>Kaç fincan</legend>
+              <label><input type="radio" name="fincan" value="1" /><span>1</span></label>
+              <label><input type="radio" name="fincan" value="2" checked /><span>2</span></label>
+              <label><input type="radio" name="fincan" value="3" /><span>3</span></label>
+              <label><input type="radio" name="fincan" value="4" /><span>4</span></label>
+            </fieldset>
+          </div>
+
+          <div class="siparis" id="siparis" hidden>
+            <fieldset class="yeri">
+              <legend>Nerede oturursun?</legend>
+              <label><input type="radio" name="masa" value="soba yanındaki masada" checked /><span>Soba yanı</span></label>
+              <label><input type="radio" name="masa" value="cam kenarında" /><span>Cam kenarı</span></label>
+              <label><input type="radio" name="masa" value="bahçede" /><span>Bahçe</span></label>
+            </fieldset>
+            <label class="saat">Kaçta gelirsin?
+              <select id="saat">
+                <option>10.00</option><option>12.00</option><option>14.00</option><option selected>16.00</option>
+                <option>18.00</option><option>20.00</option><option>22.00</option>
+              </select>
+            </label>
+            <p class="balon" id="mesaj"></p>
+            <button type="button" class="dugme dugme--buyuk" id="gonder">WhatsApp'tan gönder</button>
+            <button type="button" class="yazi-dugme" id="yeniden">Baştan pişir</button>
           </div>
         </div>
       </section>
@@ -38,24 +81,49 @@
       <div class="kilim" aria-hidden="true"></div>
 
       <section class="menu" id="menu">
-        <div class="menu__liste">
-          <h2>Menü</h2>
-          <h3>Cezveden</h3>
-          <dl>
-            <div><dt>Türk kahvesi<span>Az, orta, şekerli</span></dt><dd>90 ₺</dd></div>
-            <div><dt>Menengiç kahvesi<span>Sütle pişer, kafeinsiz</span></dt><dd>110 ₺</dd></div>
-            <div><dt>Dibek kahvesi<span>Taş dibekte dövülmüş</span></dt><dd>100 ₺</dd></div>
-          </dl>
-          <h3>Yanına</h3>
-          <dl>
-            <div><dt>Fıstıklı baklava<span>İki dilim</span></dt><dd>180 ₺</dd></div>
-            <div><dt>Kayısılı kek<span>Malatya kayısısıyla, günlük</span></dt><dd>130 ₺</dd></div>
-            <div><dt>Lokum tabağı<span>Güllü, fıstıklı, damla sakızlı</span></dt><dd>95 ₺</dd></div>
-          </dl>
-          <p class="menu__not">Fiyatlar örnektir. Gerçek sitede menüyü telefonundan güncellersin, masadaki karekod aynı sayfayı açar.</p>
+        <h2>Ocaktan ne içersin?</h2>
+        <ul class="kahveler">
+          <li>
+            <span class="tepeden tepeden--turk" aria-hidden="true"></span>
+            <h3>Türk kahvesi</h3>
+            <p>Şekersiz, az, orta, çok</p>
+            <b>90 ₺</b>
+          </li>
+          <li>
+            <span class="tepeden tepeden--menengic" aria-hidden="true"></span>
+            <h3>Menengiç kahvesi</h3>
+            <p>Sütle pişer, kafeinsiz</p>
+            <b>110 ₺</b>
+          </li>
+          <li>
+            <span class="tepeden tepeden--dibek" aria-hidden="true"></span>
+            <h3>Dibek kahvesi</h3>
+            <p>Taş dibekte dövülmüş</p>
+            <b>100 ₺</b>
+          </li>
+        </ul>
+        <div class="yanina">
+          <figure><img src="/ornek/kafe/img/baklava.webp" alt="Tepside fıstıklı baklava" width="1100" height="733" loading="lazy" /></figure>
+          <div class="adisyon">
+            <h3>Yanına</h3>
+            <dl>
+              <div><dt>Fıstıklı baklava<span>İki dilim</span></dt><dd>180 ₺</dd></div>
+              <div><dt>Kayısılı kek<span>Malatya kayısısıyla, günlük</span></dt><dd>130 ₺</dd></div>
+              <div><dt>Lokum tabağı<span>Güllü, fıstıklı, damla sakızlı</span></dt><dd>95 ₺</dd></div>
+            </dl>
+            <p>Fiyatlar örnektir.</p>
+          </div>
         </div>
-        <figure class="menu__foto menu__foto--buyuk"><img src="/ornek/kafe/img/kilim.webp" alt="Kırmızı kilim üstünde desenli üç kahve fincanı" width="1200" height="747" loading="lazy" /></figure>
-        <figure class="menu__foto"><img src="/ornek/kafe/img/baklava.webp" alt="Tepside fıstıklı baklava" width="1100" height="733" loading="lazy" /></figure>
+      </section>
+
+      <section class="mekan" aria-labelledby="mekan-bas">
+        <div class="mekan__yazi">
+          <h2 id="mekan-bas">İçeride köz kokar</h2>
+          <p>Cezve kuma, kum köze oturur; köpük kendi hızında kabarır. Beklerken sobanın yanındaki masaya geç, kilimli sedir senin.</p>
+        </div>
+        <figure class="kare kare--kor"><img src="/ornek/kafe/img/kor.webp" alt="Közün üstünde pişen cezveler" width="1100" height="733" loading="lazy" /><figcaption>Cezveler kumda, köz altında</figcaption></figure>
+        <figure class="kare kare--kilim"><img src="/ornek/kafe/img/kilim.webp" alt="Kırmızı kilim üstünde desenli üç kahve fincanı" width="1200" height="747" loading="lazy" /><figcaption>Sedirde üç kişilik</figcaption></figure>
+        <figure class="kare kare--masa"><img src="/ornek/kafe/img/masa.webp" alt="Mavi masada fincanlar ve bakır cezve" width="1130" height="1065" loading="lazy" /><figcaption>Cam kenarındaki masa</figcaption></figure>
       </section>
 
       <section class="fal" id="fal">
@@ -72,31 +140,47 @@
         </div>
       </section>
 
-      <section class="ocak">
-        <img src="/ornek/kafe/img/kor.webp" alt="Közün üstünde pişen cezve" width="1100" height="733" loading="lazy" />
-        <div class="ocak__yazi">
-          <h2>Közün başında on dakika</h2>
-          <p>Makineden iki dakikada çıkan kahveyi herkes yapar. Bizde cezve kuma, kum köze oturur; köpük kendi hızında kabarır. Beklerken sobanın yanındaki masaya geç.</p>
-        </div>
-      </section>
-
       <section class="yer" id="yer">
-        <h2>Yolun düşerse</h2>
-        <div class="yer__satir">
-          <p><b>Adres</b>Örnek Mahallesi, Deneme Sokak 1, Malatya</p>
-          <p><b>Saatler</b>Her gün 08.00 ile 23.00 arası</p>
-          <p><b>Masa ayırt</b>Altı kişiden kalabalıksanız haber verin, yerinizi hazırlayalım.</p>
+        <div class="yer__yazi">
+          <h2>Yolun düşerse</h2>
+          <p class="acik" id="acik">Her gün 08.00 ile 23.00 arası açığız.</p>
+          <div class="gun" aria-hidden="true">
+            <div class="gun__yol"><i class="gun__acik"></i><i class="gun__simdi" id="simdi" hidden></i></div>
+            <div class="gun__saat"><span>00.00</span><span>08.00</span><span>23.00</span></div>
+          </div>
+          <p class="yer__adres">Örnek Mahallesi, Deneme Sokak 1, Malatya</p>
+          <p>Altı kişiden kalabalıksanız haber verin, yerinizi hazırlayalım.</p>
+          <div class="yer__dugmeler">
+            <button class="dugme dugme--koyu" type="button" data-ornek="Gerçek sitede burada kafenin WhatsApp'ı açılır.">WhatsApp'tan masa ayırt</button>
+            <button class="dugme dugme--cerceve" type="button" data-ornek="Gerçek sitede burada harita ve yol tarifi açılır.">Yol tarifi al</button>
+          </div>
         </div>
-        <div class="giris__dugmeler">
-          <button class="dugme" type="button" data-ornek="Gerçek sitede burada kafenin WhatsApp'ı açılır.">WhatsApp'tan masa ayırt</button>
-          <button class="dugme dugme--bos" type="button" data-ornek="Gerçek sitede burada harita ve yol tarifi açılır.">Yol tarifi al</button>
-        </div>
+        <svg class="harita" viewBox="0 0 400 340" role="img" aria-label="Kafenin sokağını gösteren çizim harita">
+          <rect width="400" height="340" rx="18" fill="#f8ecd4" />
+          <g fill="#ead7ae">
+            <rect x="18" y="18" width="112" height="92" rx="8" /><rect x="162" y="18" width="92" height="92" rx="8" /><rect x="286" y="18" width="96" height="62" rx="8" />
+            <rect x="18" y="146" width="62" height="88" rx="8" /><rect x="286" y="112" width="96" height="122" rx="8" />
+            <rect x="18" y="268" width="150" height="54" rx="8" /><rect x="200" y="268" width="182" height="54" rx="8" />
+          </g>
+          <rect x="112" y="146" width="142" height="88" rx="12" fill="#b9c98f" />
+          <g fill="#6f8a46"><circle cx="136" cy="170" r="13" /><circle cx="164" cy="208" r="16" /><circle cx="226" cy="172" r="15" /><circle cx="205" cy="212" r="10" /></g>
+          <path d="M0 128H400M0 251H400M96 128V340M270 0V251M146 0V128" stroke="#fffaf0" stroke-width="22" fill="none" />
+          <path d="M20 340 C 60 290 96 290 96 251 L96 128 L270 128 L270 96" stroke="#a81e28" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" fill="none" />
+          <g transform="translate(270 96)">
+            <ellipse cy="3" rx="14" ry="5" fill="#000" opacity=".22" />
+            <path d="M0 0C-8-18-26-28-26-48a26 26 0 1 1 52 0C26-28 8-18 0 0Z" fill="#a81e28" />
+            <path d="M-12-52h20v8a10 10 0 0 1-20 0Z M8-50h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#fff6e2" stroke-width="3" stroke-linejoin="round" />
+          </g>
+          <g font-family="Instrument Sans, sans-serif" font-size="14" font-weight="600" fill="#33180f">
+            <text x="140" y="256">Deneme Sokak</text><text x="300" y="56">Telveli</text><text x="158" y="194">Park</text>
+          </g>
+        </svg>
       </section>
       <div class="kilim" aria-hidden="true"></div>
     </main>
 
     <script src="/ornek/ornek.js?v=1"></script>
-    <script src="/ornek/kafe/kafe.js?v=1"></script>
+    <script src="/ornek/kafe/kafe.js?v=2"></script>
     <script src="/js/sayac.js?v=1"></script>
   </body>
 </html>

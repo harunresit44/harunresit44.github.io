@@ -45,21 +45,35 @@ window.AYAR = {
     { baslik: "Asansör", metin: "Binada asansör vardır. Tekerlekli sandalye ile gelecekseniz önceden haber verin." }
   ],
 
-  // Portre yerine hafta şeridi gösterilir. gunler: 1 Pazartesi ... 6 Cumartesi
+  // Portre yerine baş harfler gösterilir, gerçek sitede fotoğraf gelir. gunler: 1 Pazartesi ... 6 Cumartesi
   hekimler: [
-    { ad: "Dt. Elif Karataş", metin: "Dolgu, kanal tedavisi ve çocuk muayenesiyle ilgilenir.", gunler: [1, 2, 4, 5, 6] },
-    { ad: "Dt. Mert Aksoy", metin: "Diş çekimi, implant ve kaplama işleriyle ilgilenir.", gunler: [1, 3, 4, 5] }
+    { ad: "Dt. Elif Karataş", harf: "EK", metin: "Dolgu, kanal tedavisi ve çocuk muayenesiyle ilgilenir.", gunler: [1, 2, 4, 5, 6] },
+    { ad: "Dt. Mert Aksoy", harf: "MA", metin: "Diş çekimi, implant ve kaplama işleriyle ilgilenir.", gunler: [1, 3, 4, 5] }
   ],
 
   // Fiyat yazmayın (yukarıdaki mevzuat notu). Seans sayıları "genellikle" anlamındadır.
   tedaviler: [
-    { ad: "Dolgu", metin: "Çürüyen kısım temizlenir, boşluk diş renginde bir malzemeyle kapatılır.", seans: "1 seans" },
-    { ad: "Kanal tedavisi", metin: "Dişin içindeki sinir dokusu temizlenir, kanal doldurulur. Amaç dişi ağızda tutmaktır.", seans: "1 ile 3 seans" },
-    { ad: "Diş taşı temizliği", metin: "Dişin ve diş eti kenarının üzerinde sertleşen tabaka alınır.", seans: "1 seans" },
-    { ad: "Diş çekimi", metin: "Kurtarılamayan diş yerinden alınır. Sonrasında neye dikkat edeceğiniz anlatılır.", seans: "1 seans ve kontrol" },
-    { ad: "Kaplama", metin: "Çok madde kaybetmiş dişin üstü, ölçüye göre hazırlanan bir başlıkla örtülür.", seans: "2 ile 3 seans" },
-    { ad: "İmplant", metin: "Eksik dişin yerine çene kemiğine bir vida yerleştirilir. Kemikle kaynaşınca üstüne diş takılır.", seans: "3 ya da daha çok, birkaç aya yayılır" },
-    { ad: "Çocuk muayenesi", metin: "Süt dişleri ve yeni çıkan dişler kontrol edilir, fırçalama birlikte gösterilir.", seans: "1 seans" }
+    { ad: "Dolgu", tur: "dolgu",
+      nasil: ["Gerekirse bölge uyuşturulur.", "Çürük doku temizlenir.", "Boşluk doldurulur, yüzeyi ısırışınıza göre düzeltilir."],
+      metin: "Çürüyen kısım temizlenir, boşluk diş renginde bir malzemeyle kapatılır.", seans: "1 seans" },
+    { ad: "Kanal tedavisi", tur: "kanal",
+      nasil: ["Bölge uyuşturulur, dişin içine üstten ulaşılır.", "Kanallar temizlenir ve biçimlendirilir.", "Kanallar doldurulur, dişin üstü kapatılır."],
+      metin: "Dişin içindeki sinir dokusu temizlenir, kanal doldurulur. Amaç dişi ağızda tutmaktır.", seans: "1 ile 3 seans" },
+    { ad: "Diş taşı temizliği", tur: "tas",
+      nasil: ["İnce uçlu bir aletle taşlar yerinden ayrılır.", "Su, ucu soğutur ve parçaları yıkar.", "Yüzeyler parlatılır, evde bakım anlatılır."],
+      metin: "Dişin ve diş eti kenarının üzerinde sertleşen tabaka alınır.", seans: "1 seans" },
+    { ad: "Diş çekimi", tur: "cekim",
+      nasil: ["Bölge uyuşturulur.", "Diş yuvasından gevşetilerek alınır.", "Tampon konur, sonraki saatlerde ne yapacağınız anlatılır."],
+      metin: "Kurtarılamayan diş yerinden alınır. Sonrasında neye dikkat edeceğiniz anlatılır.", seans: "1 seans ve kontrol" },
+    { ad: "Kaplama", tur: "kaplama",
+      nasil: ["Diş, başlığa yer açacak kadar küçültülür.", "Ölçü alınır, başlık hazırlanır.", "Ağızda denenir, uyumu görülünce yapıştırılır."],
+      metin: "Çok madde kaybetmiş dişin üstü, ölçüye göre hazırlanan bir başlıkla örtülür.", seans: "2 ile 3 seans" },
+    { ad: "İmplant", tur: "implant",
+      nasil: ["Film ve muayeneyle kemiğe bakılır.", "Vida yerleştirilir, kemikle kaynaşması beklenir.", "Ara parça ve üstündeki diş takılır."],
+      metin: "Eksik dişin yerine çene kemiğine bir vida yerleştirilir. Kemikle kaynaşınca üstüne diş takılır.", seans: "3 ya da daha çok, birkaç aya yayılır" },
+    { ad: "Çocuk muayenesi", tur: "cocuk",
+      nasil: ["Çocuk önce odayı ve aletleri tanır.", "Süt dişleri ve yeni çıkanlar sayılır, kontrol edilir.", "Fırçalama birlikte denenir."],
+      metin: "Süt dişleri ve yeni çıkan dişler kontrol edilir, fırçalama birlikte gösterilir.", seans: "1 seans" }
   ],
 
   // Sıralı anlatım: ilk gelişte olanlar

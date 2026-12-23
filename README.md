@@ -31,7 +31,7 @@ benimsite/
 ├─ css/hizmet.css      Hizmet sayfalarının ortak stili; js/i18n-hizmet.js İngilizceleri
 ├─ js/telefon.js       Mobil uygulama sayfasındaki denenebilir telefon (+ css/telefon.css)
 ├─ js/sera.js          Arduino sayfasındaki sera simülasyonu (+ css/sera.css)
-├─ ornek/              Örnek siteler: kafe, avukat, kuafor, kayisi, oto, emlak, dis, otel, spor (kurgu işletmeler, Google'a kapalı)
+├─ ornek/              Örnek siteler: kafe, avukat, kuafor, kayisi, oto, emlak, dis, otel, spor, toptan, restoran, dugun, veteriner (kurgu işletmeler, Google'a kapalı)
 ├─ js/sayac.js         Çerezsiz ziyaret sayacı; sunucu tarafı sunucu/ klasöründe
 ├─ robots.txt          Tarama izni + sitemap adresi
 └─ sitemap.xml         Site haritası
