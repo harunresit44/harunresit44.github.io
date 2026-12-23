@@ -2,7 +2,7 @@
    SERA: Arduino sayfasındaki simülasyon
    -------------------------------------------------------------
    Ziyaretçi sıcaklığı, toprak nemini ve gün ışığını değiştirir;
-   "kart" koddaki kurallara göre fanı, pompayı, lambayı çalıştırır.
+   cihaz kurallara göre fanı, pompayı, lambayı çalıştırır.
    Fan havayı soğutur, pompa toprağı ıslatır: sürgüler kendiliğinden
    normale döner. "Hareketi azalt" açıksa yalnız açık/kapalı değişir.
    ============================================================= */
@@ -10,34 +10,25 @@
   "use strict";
   var kok = document.getElementById("sera");
   var resim = document.getElementById("sera-resim");
-  var kod = document.getElementById("sera-kod");
-  var seri = document.getElementById("sera-seri");
-  if (!kok || !resim || !kod || !seri) return;
+  var kural = document.getElementById("sera-kural");
+  var olay = document.getElementById("sera-olay");
+  if (!kok || !resim || !kural || !olay) return;
 
   var TEXT = {
-    tr: { fan: "FAN", pompa: "POMPA", lamba: "LAMBA", seri: "Seri monitör",
+    tr: { fan: "FAN", pompa: "POMPA", lamba: "LAMBA", olay: "Serada neler oluyor",
       fan1: "hava ısındı, fan açıldı", fan0: "hava serinledi, fan durdu",
       pompa1: "toprak kurudu, pompa açıldı", pompa0: "toprak ıslandı, pompa durdu",
-      lamba1: "ışık azaldı, lamba yandı", lamba0: "gün ışığı yeterli, lamba söndü", bos: "her şey yolunda, kart ölçmeye devam ediyor" },
-    en: { fan: "FAN", pompa: "PUMP", lamba: "LAMP", seri: "Serial monitor",
+      lamba1: "ışık azaldı, lamba yandı", lamba0: "gün ışığı yeterli, lamba söndü", bos: "her şey yolunda" },
+    en: { fan: "FAN", pompa: "PUMP", lamba: "LAMP", olay: "What is happening",
       fan1: "air is hot, fan on", fan0: "air has cooled, fan off",
       pompa1: "soil is dry, pump on", pompa0: "soil is wet, pump off",
-      lamba1: "light is low, lamp on", lamba0: "enough daylight, lamp off", bos: "all good, the board keeps measuring" },
+      lamba1: "light is low, lamp on", lamba0: "enough daylight, lamp off", bos: "all is well" },
   };
-  // Ekranda görünen kod. Üçüncü alan: satırın yandığı durum
-  var KOD = [
-    ["void loop() {"],
-    ["  float isi  = dht.readTemperature();"],
-    ["  int   nem  = toprakOku();"],
-    ["  int   isik = isikOku();"],
-    [""],
-    ["  if (isi > 28) ac(FAN);", "fan", true],
-    ["  if (isi < 24) kapat(FAN);", "fan", false],
-    ["  if (nem < 35) ac(POMPA);", "pompa", true],
-    ["  if (nem > 60) kapat(POMPA);", "pompa", false],
-    ["  if (isik < 30) ac(LAMBA);", "lamba", true],
-    ["  else kapat(LAMBA);", "lamba", false],
-    ["}"],
+  // Resmin altındaki üç kural; çalışan yanar
+  var KURAL = [
+    { k: "fan", tr: ["Hava ısınırsa", "fan açılır"], en: ["If the air gets hot", "the fan starts"] },
+    { k: "pompa", tr: ["Toprak kurursa", "pompa sular"], en: ["If the soil dries out", "the pump waters it"] },
+    { k: "lamba", tr: ["Işık azalırsa", "lamba yanar"], en: ["If the light fades", "the lamp comes on"] },
   ];
 
   var hareketsiz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -116,11 +107,11 @@
     return TEXT[document.documentElement.lang === "en" ? "en" : "tr"];
   }
 
-  KOD.forEach(function (s) {
-    var satir = document.createElement("span");
-    satir.textContent = s[0] || " ";
-    kod.appendChild(satir);
-    s.el = satir;
+  KURAL.forEach(function (r) {
+    r.el = document.createElement("li");
+    r.eger = r.el.appendChild(document.createElement("span"));
+    r.o = r.el.appendChild(document.createElement("b"));
+    kural.appendChild(r.el);
   });
 
   function etiketler() {
@@ -128,19 +119,24 @@
     resim.querySelectorAll(".sera__led").forEach(function (x) {
       x.querySelector("text").textContent = T[x.getAttribute("data-k")];
     });
-    resim.querySelector("title").textContent = T === TEXT.en ? "Greenhouse with a fan, pump and lamp wired to a board" : "Karta bağlı fanı, pompası ve lambası olan sera";
-    yazSeri();
+    resim.querySelector("title").textContent = T === TEXT.en ? "Greenhouse with a fan, pump and lamp that run on their own" : "Kendi çalışan fanı, pompası ve lambası olan sera";
+    KURAL.forEach(function (r) {
+      var m = T === TEXT.en ? r.en : r.tr;
+      r.eger.textContent = m[0] + " ";
+      r.o.textContent = m[1];
+    });
+    yazOlay();
   }
-  function yazSeri() {
+  function yazOlay() {
     var T = dil();
-    seri.textContent = "";
+    olay.textContent = "";
     var b = document.createElement("b");
-    b.textContent = T.seri;
-    seri.appendChild(b);
+    b.textContent = T.olay;
+    olay.appendChild(b);
     olaylar.forEach(function (o) {
       var s = document.createElement("span");
-      s.textContent = "> " + T[o];
-      seri.appendChild(s);
+      s.textContent = T[o].charAt(0).toLocaleUpperCase(document.documentElement.lang) + T[o].slice(1);
+      olay.appendChild(s);
     });
   }
 
@@ -154,7 +150,7 @@
       if (y[k] === acik[k]) return;
       acik[k] = y[k];
       olaylar = [k + (y[k] ? "1" : "0")].concat(olaylar).slice(0, 5);
-      yazSeri();
+      yazOlay();
     });
   }
 
@@ -172,8 +168,8 @@
     kok.style.setProperty("--gun", (g.isik / 100).toFixed(2));
     kok.style.setProperty("--kuru", Math.max(0, Math.min(1, (45 - g.nem) / 40)).toFixed(2));
     kok.style.setProperty("--civa", ((g.isi - 5) / 42).toFixed(2));
-    KOD.forEach(function (s) {
-      if (s.length > 1) s.el.classList.toggle("is-on", acik[s[1]] === s[2] && s[2]);
+    KURAL.forEach(function (r) {
+      r.el.classList.toggle("is-on", acik[r.k]);
     });
   }
 
@@ -181,18 +177,18 @@
     var x = girdi[k];
     x.value = g[k];
     x.addEventListener("pointerdown", function () { tut[k] = Infinity; });
-    ["pointerup", "pointercancel", "blur"].forEach(function (olay) {
-      x.addEventListener(olay, function () { tut[k] = Date.now() + 700; });
+    ["pointerup", "pointercancel", "blur"].forEach(function (tur) {
+      x.addEventListener(tur, function () { tut[k] = Date.now() + 700; });
     });
     x.addEventListener("input", function () {
       if (tut[k] !== Infinity) tut[k] = Date.now() + 1500; // klavye
       g[k] = +x.value;
-      seri.setAttribute("aria-live", "polite");
+      olay.setAttribute("aria-live", "polite");
       karar();
       ciz();
     });
   });
-  seri.setAttribute("aria-live", "off"); // ziyaretçi dokunana kadar ekran okuyucuyu meşgul etme
+  olay.setAttribute("aria-live", "off"); // ziyaretçi dokunana kadar ekran okuyucuyu meşgul etme
 
   function adim() {
     var n = Date.now();

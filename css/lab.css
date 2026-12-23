@@ -245,7 +245,7 @@
   padding: 3px 12px;
   border-bottom: 2px solid #f0a23c;
   color: #cfc5b6;
-  font: 0.7rem ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font: 600 0.78rem var(--font);
 }
 
 .lab__code {
@@ -255,7 +255,7 @@
   overflow: hidden;
   border-top: 1px solid #332c25;
   color: #e9e2d6;
-  font: 0.74rem/1.4 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font: 0.85rem/1.4 var(--font);
   white-space: nowrap;
 }
 

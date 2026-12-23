@@ -2,7 +2,7 @@
    ATÖLYE: "İşletmenizin adını yazın, sitenizi robot kursun"
    -------------------------------------------------------------
    Ziyaretçi adını yazıp tek düğmeye basar; robot kol dört parçayı sırayla
-   tarayıcı penceresine yerleştirir, komutlar kod olarak yazılır.
+   tarayıcı penceresine yerleştirir, yaptığı iş yanında yazılır.
    İlk görüldüğünde örnek bir adla sitenin tamamını kendisi kurar.
    Robotik, web sitesi ve yazılım tek sahnede.
    Kapatmak için: index.html'den css/lab.css ve js/lab.js satırlarını sil.
@@ -24,13 +24,12 @@
       mine: "İşletmem",
       nav: "Ana sayfa   Hizmetler   İletişim",
       about: ["Kaliteli hizmet, hızlı teslimat.", "Randevu ve sipariş için bize yazın."],
-      file: "site.js",
+      file: "Robot ne yapıyor?",
       parts: { head: "Ad", photo: "Fotoğraf", body: "Yazı", button: "İletişim" },
       finished: "tamamlandı",
-      code: { head: "baslik", photo: "fotograf", body: "metin", button: "dugme" },
-      call: "kol.yerlestir",
-      comment: "// komut bekleniyor",
-      publish: "site.yayinla();",
+      work: { head: "İsim yazılıyor", photo: "Fotoğraf yerleşiyor", body: "Tanıtım yazısı ekleniyor", button: "İletişim düğmesi takılıyor" },
+      wait: "Başlamayı bekliyor",
+      publish: "Site hazır",
       url: "siteniz.com",
       site: "İşletmenizin adı",
       cta: "Bize ulaşın",
@@ -57,13 +56,12 @@
       mine: "My business",
       nav: "Home   Services   Contact",
       about: ["Quality service, fast delivery.", "Message us to book or order."],
-      file: "site.js",
+      file: "What the robot is doing",
       parts: { head: "Name", photo: "Photo", body: "Text", button: "Contact" },
       finished: "done",
-      code: { head: "header", photo: "photo", body: "text", button: "button" },
-      call: "arm.place",
-      comment: "// waiting for a command",
-      publish: "site.publish();",
+      work: { head: "Writing the name", photo: "Placing the photo", body: "Adding the text", button: "Fitting the contact button" },
+      wait: "Waiting to start",
+      publish: "The site is ready",
       url: "yoursite.com",
       site: "Your business",
       cta: "Contact us",
@@ -641,10 +639,10 @@
     });
 
     var lines = placed.concat(current ? [current] : []).map(function (k) {
-      return [x.call, '("' + x.code[k] + '")', ";"];
+      return [x.work[k], ""];
     });
-    if (!lines.length) lines = [[x.comment]];
-    if (done) lines.push(x.publish === "" ? [] : [x.publish.replace(/\(\);$/, ""), "()", ";"]);
+    if (!lines.length) lines = [[x.wait]];
+    if (done) lines.push(["", x.publish]);
     write(lines);
     led.classList.toggle("is-busy", !!current);
 
@@ -656,7 +654,7 @@
     root.classList.toggle("is-mine", mode === "own"); // adımlar yalnız kendi kurulumunda
   }
 
-  /* Kod harf harf yazılır: yalnız yeni eklenen satırlar */
+  /* Satırlar harf harf yazılır: yalnız yeni eklenen satırlar */
   var shown = 0; // yazılıp biten karakter sayısı
   var target = [];
   var typer = 0;

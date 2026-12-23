@@ -1,0 +1,12 @@
+# Koruyucu başlıklar. Sunucudaki yeri: /etc/caddy/benimsite/basliklar.caddy
+# (iki site dosyasında "import /etc/caddy/benimsite/basliklar.caddy"; yayınla gitmez, elle kopyalanır).
+# Siteye dışarıdan bir şey eklenirse (harita, video, yazı tipi) adresi aşağıdaki listeye de yazılmalı,
+# yoksa tarayıcı onu engeller. style-src'deki 'unsafe-inline': js ile çizilen öğelerin style özellikleri için.
+# Rakam sayfasının kendi satır içi betiği olduğu için içerik kuralı ona uygulanmaz.
+@icerik_kurali not path /rakamlar/*
+header @icerik_kurali Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+header {
+	X-Frame-Options "DENY"
+	Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	Cross-Origin-Opener-Policy "same-origin"
+}

@@ -6,7 +6,7 @@
 
     <!-- Türkçe metinler bu dosyada, İngilizceleri js/i18n-hizmet.js içinde -->
     <title>Malatya Arduino ve ESP32 Projeleri, Robotik Kodlama | Harun Reşit Karaca</title>
-    <meta name="description" content="Arduino ve ESP32 ile sensörlü ölçüm ve kontrol sistemleri, prototip ve robotik kodlama dersleri. Sera simülasyonunda sıcaklığı değiştir, kartın ne yaptığını gör." />
+    <meta name="description" content="Arduino ve ESP32 ile işi kendi yapan cihazlar, ürün fikrin için ilk örnekler ve robotik kodlama dersleri. Akıllı seranın sıcaklığını değiştir, ne olduğunu gör." />
     <meta name="author" content="Harun Reşit Karaca" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f6f3ee" />
@@ -20,7 +20,7 @@
     <meta property="og:site_name" content="Harun Reşit Karaca" />
     <meta property="og:url" content="https://harunresitkaraca.com.tr/hizmetler/arduino/" />
     <meta property="og:title" content="Malatya Arduino ve ESP32 Projeleri, Robotik Kodlama | Harun Reşit Karaca" />
-    <meta property="og:description" content="Arduino ve ESP32 ile sensörlü ölçüm ve kontrol sistemleri, prototip ve robotik kodlama dersleri. Sera simülasyonunda sıcaklığı değiştir, kartın ne yaptığını gör." />
+    <meta property="og:description" content="Arduino ve ESP32 ile işi kendi yapan cihazlar, ürün fikrin için ilk örnekler ve robotik kodlama dersleri. Akıllı seranın sıcaklığını değiştir, ne olduğunu gör." />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:image" content="https://harunresitkaraca.com.tr/assets/og-image.png?v=3" />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="/css/styles.css?v=8" />
     <link rel="stylesheet" href="/css/sahne.css?v=10" />
     <link rel="stylesheet" href="/css/hizmet.css?v=2" />
-    <link rel="stylesheet" href="/css/sera.css?v=1" />
+    <link rel="stylesheet" href="/css/sera.css?v=2" />
     <script src="/js/boot.js"></script>
   </head>
 
@@ -93,8 +93,8 @@
 
       <!-- data-sahne: girişte dönen nesne(ler), js/sahne.js -->
       <section class="hero container" data-sahne="ard,esp">
-        <h1 class="hero__title" data-i18n="ard.h1">Ölçen, karar veren, çalıştıran devreler.</h1>
-        <p class="hero__lead" data-i18n="ard.lead">Arduino ve ESP32 ile sensörlü kontrol sistemleri, prototipler ve robotik kodlama dersleri.</p>
+        <h1 class="hero__title" data-i18n="ard.h1">Ölçen, karar veren, çalışan cihazlar.</h1>
+        <p class="hero__lead" data-i18n="ard.lead">Arduino ve ESP32 ile işi kendi yapan cihazlar, ürün fikrin için ilk örnekler ve robotik kodlama dersleri.</p>
         <div class="hero__actions">
           <a class="btn" id="hero-mail" href="#contact" data-i18n="btn.brief">Projeni anlat</a>
           <a class="btn btn--cizgi wa-link" rel="noopener noreferrer nofollow" target="_blank" hidden data-i18n="btn.whatsapp">WhatsApp'tan yaz</a>
@@ -104,8 +104,8 @@
       <!-- ============ SERA SİMÜLASYONU ============ Mantığı: js/sera.js -->
       <section class="bolum container" id="sera-bolum">
         <div class="bolum__ust">
-          <h2 class="bolum__baslik" data-i18n="ard.db">Bu serayı kart yönetiyor</h2>
-          <p data-i18n="ard.dd">Havayı ısıt, toprağı kurut, ışığı kıs. Kart ölçer, koda bakar ve fanı, pompayı ya da lambayı kendisi çalıştırır.</p>
+          <h2 class="bolum__baslik" data-i18n="ard.db">Bu sera kendi kendine bakıyor</h2>
+          <p data-i18n="ard.dd">Havayı ısıt, toprağı kurut, ışığı kıs. Fan, pompa ve lamba gerektiği anda kendiliğinden çalışır.</p>
         </div>
         <div class="sera" id="sera">
           <div class="sera__resim" id="sera-resim"></div>
@@ -126,9 +126,9 @@
               <input type="range" id="isik" min="0" max="100" step="1" value="75" />
             </label>
           </div>
-          <div class="sera__kod">
-            <pre id="sera-kod" aria-hidden="true"></pre>
-            <p class="sera__seri" id="sera-seri" aria-live="polite"></p>
+          <div class="sera__alt">
+            <ul class="sera__kural" id="sera-kural"></ul>
+            <p class="sera__olay" id="sera-olay" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -137,24 +137,24 @@
         <h2 class="bolum__baslik" data-i18n="ard.kapsam">Neler yapıyorum</h2>
         <dl class="kapsam">
           <div>
-            <dt data-i18n="ard.k1t">Ölçüm ve kayıt</dt>
-            <dd data-i18n="ard.k1d">Sıcaklık, nem, ışık, mesafe ya da ağırlık. Değerler ekranda görünür ya da kaydedilir.</dd>
+            <dt data-i18n="ard.k1t">Ölçüm</dt>
+            <dd data-i18n="ard.k1d">Sıcaklık, nem, ışık, mesafe ya da ağırlık. Değeri ekranda görür, istersen geçmişine de bakarsın.</dd>
           </div>
           <div>
-            <dt data-i18n="ard.k2t">Otomatik kontrol</dt>
-            <dd data-i18n="ard.k2d">Eşik aşılınca motor, pompa, fan ya da ışık kendiliğinden çalışır.</dd>
+            <dt data-i18n="ard.k2t">Kendi kendine çalışma</dt>
+            <dd data-i18n="ard.k2d">Sen sınırı söylersin, o değere gelince motor, pompa, fan ya da ışık kendiliğinden çalışır.</dd>
           </div>
           <div>
             <dt data-i18n="ard.k3t">Uzaktan izleme</dt>
-            <dd data-i18n="ard.k3d">ESP32 internete bağlanır, ölçümü telefonundan ya da bir siteden takip edersin.</dd>
+            <dd data-i18n="ard.k3d">Başka bir şehirde olsan bile cihazının ne yaptığını telefonundan görürsün.</dd>
           </div>
           <div>
-            <dt data-i18n="ard.k4t">Prototip</dt>
-            <dd data-i18n="ard.k4d">Aklındaki cihazın çalışan ilk halini kurarım. Üretime geçmeden önce fikri masada denersin.</dd>
+            <dt data-i18n="ard.k4t">Ürün fikrin için ilk örnek</dt>
+            <dd data-i18n="ard.k4d">Aklındaki cihazın çalışan ilk halini yaparım. Üretime para harcamadan önce elinde denersin.</dd>
           </div>
           <div>
             <dt data-i18n="ard.k5t">Robotik kodlama dersi</dt>
-            <dd data-i18n="ard.k5d">Öğrenciler için Scratch ve Arduino ile uygulamalı ders. Okulda ders verme deneyimim var.</dd>
+            <dd data-i18n="ard.k5d">Öğrenciler kendi elleriyle yaparak öğrenir. Okulda ders verme deneyimim var.</dd>
           </div>
         </dl>
       </section>
@@ -168,36 +168,36 @@
           </li>
           <li>
             <h3 data-i18n="ard.s2t">Parçaları seçeriz</h3>
-            <p data-i18n="ard.s2d">İşe uyan kartı ve sensörleri listelerim. Neyi neden seçtiğimi de yazarım.</p>
+            <p data-i18n="ard.s2d">İşe uyan parçaları listelerim. Neyi neden seçtiğimi de yazarım.</p>
           </li>
           <li>
             <h3 data-i18n="ard.s3t">Masada çalışır</h3>
-            <p data-i18n="ard.s3d">Devreyi önce deney tahtasında kurarım, çalıştığını görürsün.</p>
+            <p data-i18n="ard.s3d">Cihazı önce masada kurarım, çalıştığını kendi gözünle görürsün.</p>
           </li>
           <li>
             <h3 data-i18n="ard.s4t">Yerine takılır</h3>
-            <p data-i18n="ard.s4d">Lehimlenir, kutusuna girer. Açıklamalı kodu ve bağlantı şemasını da alırsın.</p>
+            <p data-i18n="ard.s4d">Kutusuna girer, kullanıma hazır teslim ederim.</p>
           </li>
         </ol>
       </section>
 
       <section class="bolum container">
-        <h2 class="bolum__baslik" data-i18n="ard.kb">Arduino mu, ESP32 mi?</h2>
+        <h2 class="bolum__baslik" data-i18n="ard.kb">Nerede işine yarar?</h2>
         <div class="ikili">
           <div>
-            <h3>Arduino Uno</h3>
+            <h3 data-i18n="ard.k1">İşletmende</h3>
             <ul>
-              <li data-i18n="ard.k1a">Öğrenmek ve tek başına çalışan işler için</li>
-              <li data-i18n="ard.k1b">5 voltla çalışır, yaygın sensörlerin çoğu doğrudan bağlanır</li>
-              <li data-i18n="ard.k1c">İnternete çıkması için ek modül gerekir</li>
+              <li data-i18n="ard.k1a">Dolap ya da depo ısınınca telefonuna haber gelir</li>
+              <li data-i18n="ard.k1b">Biri içeri girince ışık kendiliğinden yanar</li>
+              <li data-i18n="ard.k1c">Su deposu dolunca pompa kendi durur</li>
             </ul>
           </div>
           <div>
-            <h3>ESP32</h3>
+            <h3 data-i18n="ard.k2">Evde ve bahçede</h3>
             <ul>
-              <li data-i18n="ard.k2a">Ölçümü telefona ya da siteye gönderecek işler için</li>
-              <li data-i18n="ard.k2b">Wi-Fi ve Bluetooth kartın üstünde gelir</li>
-              <li data-i18n="ard.k2c">3,3 voltla çalışır, bazı parçalar için seviye dönüştürücü gerekir</li>
+              <li data-i18n="ard.k2a">Toprak kuruyunca bahçe sulanır, ıslanınca durur</li>
+              <li data-i18n="ard.k2b">Sera ısınınca fan açılır</li>
+              <li data-i18n="ard.k2c">Evden uzaktayken sıcaklığa telefonundan bakarsın</li>
             </ul>
           </div>
         </div>
@@ -208,19 +208,19 @@
         <div class="sss__liste">
           <details>
             <summary data-i18n="ard.q1t">Ne kadar sürer?</summary>
-            <p data-i18n="ard.q1d">Parçaların bulunmasına ve cihazın nerede çalışacağına göre değişir. Takvimi parça listesiyle birlikte belirleriz.</p>
+            <p data-i18n="ard.q1d">Parçaların bulunmasına ve cihazın yapacağı işe göre değişir. Takvimi başta birlikte belirleriz.</p>
           </details>
           <details>
-            <summary data-i18n="ard.q2t">Devrem hazır, yalnız kod yazar mısın?</summary>
-            <p data-i18n="ard.q2d">Olur. Kartın modelini ve bağlantı şemasını ya da net bir fotoğrafını gönder.</p>
+            <summary data-i18n="ard.q2t">Yarım kalmış bir projem var, devam eder misin?</summary>
+            <p data-i18n="ard.q2d">Olur. Ne yapmak istediğini birkaç cümleyle anlat, bir de net bir fotoğrafını gönder.</p>
           </details>
           <details>
-            <summary data-i18n="ard.q3t">Motor, pompa gibi 220 voltluk bir cihazı çalıştırabilir mi?</summary>
-            <p data-i18n="ard.q3d">Röleyle çalıştırabilir. Şebeke tarafındaki bağlantıyı bir elektrikçinin yapması gerekir.</p>
+            <summary data-i18n="ard.q3t">Motor ya da pompa gibi büyük bir cihazı çalıştırabilir mi?</summary>
+            <p data-i18n="ard.q3d">Evet. Prize bağlanan cihazlarda elektrik bağlantısını bir elektrikçinin yapması gerekir.</p>
           </details>
           <details>
             <summary data-i18n="ard.q4t">Dersler kimler için?</summary>
-            <p data-i18n="ard.q4d">Scratch ile yeni başlayan çocuklar ve Arduino'ya geçmek isteyen öğrenciler için. Seviyeyi ilk derste birlikte görürüz.</p>
+            <p data-i18n="ard.q4d">Hiç bilmeyen çocuklar da daha önce denemiş öğrenciler de katılabilir. Seviyeyi ilk derste birlikte görürüz.</p>
           </details>
         </div>
       </section>
@@ -278,7 +278,7 @@
             "@id": "https://harunresitkaraca.com.tr/hizmetler/arduino/#hizmet",
             "name": "Arduino ve ESP32 Projeleri",
             "serviceType": "Arduino ve ESP32 Projeleri",
-            "description": "Arduino ve ESP32 ile sensörlü ölçüm ve kontrol sistemleri, prototip ve robotik kodlama dersleri. Sera simülasyonunda sıcaklığı değiştir, kartın ne yaptığını gör.",
+            "description": "Arduino ve ESP32 ile işi kendi yapan cihazlar, ürün fikrin için ilk örnekler ve robotik kodlama dersleri. Akıllı seranın sıcaklığını değiştir, ne olduğunu gör.",
             "url": "https://harunresitkaraca.com.tr/hizmetler/arduino/",
             "provider": {
               "@type": "Person",
@@ -322,12 +322,12 @@
       }
     </script>
 
-    <script src="/js/data.js?v=7"></script>
+    <script src="/js/data.js?v=8"></script>
     <script src="/js/i18n.js?v=5"></script>
-    <script src="/js/i18n-hizmet.js?v=3"></script>
+    <script src="/js/i18n-hizmet.js?v=4"></script>
     <script src="/js/main.js?v=8"></script>
     <script src="/js/sahne.js?v=10"></script>
-    <script src="/js/sera.js?v=1"></script>
+    <script src="/js/sera.js?v=2"></script>
     <script src="/js/sayac.js?v=1"></script>
   </body>
 </html>
