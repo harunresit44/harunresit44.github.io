@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ağırlık Atölyesi (örnek spor salonu sitesi) | Harun Reşit Karaca</title>
+<meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek spor salonu sitesi. Ağırlık Atölyesi gerçek bir işletme değildir." />
+<!-- Gerçek sitede bu satır silinir: -->
+<meta name="robots" content="noindex, follow">
+<!-- Gerçek sitede: og:url ve og:image (salonun gerçek fotoğrafı, 1200x630) eklenir. -->
+<meta name="theme-color" content="#ece7f1">
+<link rel="icon" href="/ornek/spor/favicon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="/ornek/spor/font.css?v=1">
+<link rel="stylesheet" href="/ornek/spor/temel.css?v=1">
+<link rel="stylesheet" href="/ornek/spor/stil.css?v=1">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="marka" href="#icerik"><span data-ayar="ad">Ağırlık Atölyesi</span></a>
+  <nav aria-label="Sayfa bölümleri">
+    <a href="#program">Program</a>
+    <a href="#ilk-gun">İlk gün</a>
+    <a href="#uyelik">Üyelik</a>
+    <a href="#egitmenler">Eğitmenler</a>
+    <a href="#adres">Adres</a>
+  </nav>
+  <button type="button" class="dugme ince" data-is="whatsapp" data-mesaj="Merhaba, salon hakkında bir şey sormak istiyorum.">WhatsApp'tan sor</button>
+</header>
+
+<main id="icerik">
+  <section class="giris" aria-labelledby="baslik">
+    <div class="giris-metin">
+      <h1 id="baslik">Haftanı bara diz.</h1>
+      <p>Gelebileceğin dersleri seç, ücretsiz denemeye o haftayla gel. Hiç ağırlık kaldırmamış olman sorun değil.</p>
+    </div>
+
+    <div class="platform" id="platform">
+      <p class="toplam" id="toplam" aria-live="polite">Bar şu an boş.</p>
+      <div class="bar-alan" id="bar-alan">
+        <svg id="bar" role="img" aria-label="Boş halter barı" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <p class="hizli-baslik" id="hizli-baslik">Denemek için bir plaka tak</p>
+      <div class="hizli" id="hizli" role="group" aria-labelledby="hizli-baslik"></div>
+      <p class="durum" id="durum" role="status"></p>
+      <ul class="secilenler" id="secilenler" aria-label="Bardaki dersler"></ul>
+      <p class="not" id="uyari" role="status" hidden></p>
+      <div class="eylem">
+        <button type="button" class="dugme" data-gonder>Bu haftayla deneme iste</button>
+        <a href="#program">Saat saat programa bak</a>
+        <button type="button" class="yazi" id="bosalt" hidden>Barı boşalt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="program" aria-labelledby="program-baslik">
+    <div class="bolum-bas">
+      <h2 id="program-baslik">Haftalık program</h2>
+      <p>Bir derse dokun, plakası bara otursun. Tekrar dokunursan iner. Saati çakışan iki ders birlikte seçilmez.</p>
+    </div>
+    <div class="izgara" id="izgara"></div>
+  </section>
+
+  <section class="bolum ilk" id="ilk-gun" aria-labelledby="ilk-baslik">
+    <div class="bolum-bas">
+      <h2 id="ilk-baslik">İlk gün ne olur?</h2>
+      <p>Yaklaşık bir saat sürer. Rahat bir tişört, eşofman, temiz bir spor ayakkabı ve su yeter.</p>
+      <p class="saglik">Kalp, tansiyon, şeker, eklem ya da bel rahatsızlığın varsa, hamileysen veya yakın zamanda ameliyat olduysan derse başlamadan önce hekimine danış.</p>
+    </div>
+    <ol class="adimlar" id="adimlar"></ol>
+  </section>
+
+  <section class="bolum" id="uyelik" aria-labelledby="uyelik-baslik">
+    <div class="bolum-bas">
+      <h2 id="uyelik-baslik">Üyelik</h2>
+      <p>Kayıt ücreti yok. Fark yalnız haftada kaç derse girdiğin. <span id="ornek-fiyat">Fiyatlar örnektir.</span></p>
+    </div>
+    <table class="fiyat">
+      <thead><tr><th scope="col">Üyelik</th><th scope="col">Aydan aya</th><th scope="col">3 ay peşin</th><th scope="col">Ders başına, yaklaşık</th></tr></thead>
+      <tbody id="fiyatlar"></tbody>
+    </table>
+  </section>
+
+  <section class="bolum" id="egitmenler" aria-labelledby="egitmen-baslik">
+    <div class="bolum-bas"><h2 id="egitmen-baslik">Kim ders veriyor?</h2></div>
+    <!-- Gerçek sitede her eğitmenin salonda çekilmiş, ders anlatırken bir fotoğrafı konur (4:5, webp, loading="lazy"). -->
+    <ul class="kadro" id="kadro"></ul>
+  </section>
+
+  <section class="bolum deneme" id="deneme" aria-labelledby="deneme-baslik">
+    <div>
+      <h2 id="deneme-baslik">Deneme dersi ücretsiz</h2>
+      <p>Bara dizdiğin hafta aşağıdaki mesaja yazılır. Göndermeden önce WhatsApp'ta değiştirebilirsin.</p>
+      <label for="isim">Adın (istersen)</label>
+      <input id="isim" type="text" autocomplete="given-name" maxlength="40">
+    </div>
+    <div>
+      <p class="mesaj" id="mesaj"></p>
+      <button type="button" class="dugme" data-gonder>Bu haftayla deneme iste</button>
+    </div>
+  </section>
+
+  <section class="bolum adres" id="adres" aria-labelledby="adres-baslik">
+    <div>
+      <h2 id="adres-baslik">Saatler ve adres</h2>
+      <address data-ayar="adres"></address>
+      <div class="iletisim">
+        <button type="button" class="dugme ince" data-is="harita">Yol tarifi al</button>
+        <button type="button" class="dugme ince" data-is="telefon">Salonu ara</button>
+        <button type="button" class="dugme ince" data-is="eposta">E-posta yaz</button>
+      </div>
+    </div>
+    <dl class="saatler" id="saatler"></dl>
+    <!-- Gerçek sitede buraya salonun kapısının sokaktan çekilmiş fotoğrafı konur, gelen kişi yeri tanısın. -->
+  </section>
+</main>
+
+<footer class="alt"><p data-ayar="ad">Ağırlık Atölyesi</p><p>Malatya</p></footer>
+
+<div class="dok" id="dok" hidden>
+  <a href="#platform" class="dok-ozet" aria-label="Bara dön"><svg id="dok-bar" aria-hidden="true"></svg><span id="dok-metin"></span></a>
+  <button type="button" class="dugme" data-gonder>Deneme iste</button>
+  <p class="dok-durum" id="dok-durum" aria-hidden="true"></p>
+</div>
+
+<script src="/ornek/spor/ayar.js?v=1"></script>
+<script src="/ornek/spor/temel.js?v=1"></script>
+<script src="/ornek/spor/sablon.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

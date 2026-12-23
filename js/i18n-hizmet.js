@@ -9,13 +9,13 @@ I18N.pages = {
   "web": {
     "tr": {
       "docTitle": "Malatya Web Sitesi Tasarımı ve Yaptırma | Harun Reşit Karaca",
-      "docDescription": "Malatya'da işletme, esnaf ve serbest meslek için web sitesi tasarımı. Kafe, avukat, oto servis, emlak gibi altı örneği gez, sürecin nasıl ilerlediğini gör.",
+      "docDescription": "Malatya'da işletme, esnaf ve serbest meslek için web sitesi tasarımı. Kafe, avukat, oto servis, emlak gibi dokuz örneği gez, sürecin nasıl ilerlediğini gör.",
       "whatsappText": "Merhaba Harun Bey, web sitesi yaptırmak istiyorum.",
       "mailSubject": "Web sitesi yaptırmak istiyorum"
     },
     "en": {
       "docTitle": "Website Design in Malatya | Harun Reşit Karaca",
-      "docDescription": "Websites for businesses and professionals in Malatya and across Türkiye. Explore six samples, from a café to an estate agent, and see how the process works.",
+      "docDescription": "Websites for businesses and professionals in Malatya and across Türkiye. Explore nine samples, from a café to an estate agent, and see how the process works.",
       "whatsappText": "Hello Harun, I would like a website.",
       "mailSubject": "I would like a website"
     }
@@ -71,6 +71,15 @@ Object.assign(I18N.en, {
   "web.o6t": "Estate agent",
   "web.o6d": "Drag the clock and watch the sun move through the flat.",
   "web.o6l": "Visit the estate agent site",
+  "web.o7t": "Dental clinic",
+  "web.o7d": "Patients tap the tooth that hurts and the booking message is ready.",
+  "web.o7l": "Visit the dental clinic site",
+  "web.o8t": "Boutique hotel",
+  "web.o8d": "Drag the sun, watch a day pass by the lake, then pick your dates.",
+  "web.o8l": "Visit the hotel site",
+  "web.o9t": "Gym",
+  "web.o9d": "Every class you pick loads a plate on the bar, building your week.",
+  "web.o9l": "Visit the gym site",
   "web.gercek": "There is real work online too: drshems.com, which I built for a dermatology practice in İzmir.",
   "web.gercekL": "See it in the showcase",
   "mob.db": "Order a coffee",

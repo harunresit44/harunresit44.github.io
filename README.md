@@ -31,7 +31,7 @@ benimsite/
 ├─ css/hizmet.css      Hizmet sayfalarının ortak stili; js/i18n-hizmet.js İngilizceleri
 ├─ js/telefon.js       Mobil uygulama sayfasındaki denenebilir telefon (+ css/telefon.css)
 ├─ js/sera.js          Arduino sayfasındaki sera simülasyonu (+ css/sera.css)
-├─ ornek/              Örnek siteler: kafe, avukat, kuafor, kayisi, oto, emlak (kurgu işletmeler, Google'a kapalı)
+├─ ornek/              Örnek siteler: kafe, avukat, kuafor, kayisi, oto, emlak, dis, otel, spor (kurgu işletmeler, Google'a kapalı)
 ├─ js/sayac.js         Çerezsiz ziyaret sayacı; sunucu tarafı sunucu/ klasöründe
 ├─ robots.txt          Tarama izni + sitemap adresi
 └─ sitemap.xml         Site haritası
@@ -248,7 +248,8 @@ Türkçe metinler `hizmetler/<ad>/index.html` içinde, İngilizceleri `js/i18n-h
 anahtarla. Sayfa başlığı, açıklaması ve hazır WhatsApp mesajı aynı dosyadaki `I18N.pages`'te. Üst menü,
 alt bilgi ve simgeler `index.html`'den kopyadır: orada değişirse üç sayfada da değiştir.
 
-Örnek siteler birbirinden bağımsızdır; ortak olan yalnız `ornek/ornek.css` ve `ornek/ornek.js`
+`dis`, `otel` ve `spor` kendi içinde tamdır (kaynağı `Desktop/site-templateler`): bilgileri `ayar.js`'te, şeridi `temel.js`'te.
+Diğer örnek siteler de birbirinden bağımsızdır; ortak olan yalnız `ornek/ornek.css` ve `ornek/ornek.js`
 ("örnek çalışma" şeridi). Hiçbir düğmeleri gerçek işlem yapmaz. Fotoğraflar Unsplash'ten, yazı tipleri
 açık lisanslı (SIL OFL). Birini değiştirince kart görüntüsünü yenile: yerel sunucu açıkken
 `node scripts/ornek-goruntu.mjs http://127.0.0.1:8000 <klasör>`, çıkanları

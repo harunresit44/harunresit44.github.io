@@ -8,10 +8,13 @@ const [, , kok, cikti, ...secili] = process.argv;
 // Görüntü alınmadan önce sayfada yapılacaklar
 const ONCE = {
   kayisi: "[0,1,2,1,0,2].forEach(i=>document.querySelectorAll('.tezgah button')[i].click())",
+  dis: "document.querySelector('[data-no=\"47\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))",
+  otel: "[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Gün batımı').click()",
+  spor: "[...document.querySelectorAll('main button')].slice(0,4).forEach(b=>b.click())",
   oto: "document.querySelectorAll('.dinle__sesler button')[2].click()",
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi", "oto", "emlak"]).map(async (ad, i) => {
+await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi", "oto", "emlak", "dis", "otel", "spor"]).map(async (ad, i) => {
   const port = 9511 + i;
   const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), "ornek-"))}`, "about:blank"], { stdio: "ignore" });
   let u;
@@ -30,7 +33,7 @@ await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await send("Page.navigate", { url: `${kok}/ornek/${ad}/` });
   await sleep(1500);
-  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>.giris,.vitrin,.etiket,.kapi,.gun{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
+  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant, .sablon-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>main>.giris,.vitrin,.etiket,.kapi,.gun{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
   if (ONCE[ad]) await send("Runtime.evaluate", { expression: ONCE[ad] });
   await sleep(1500);
   const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1200, height: 2500, scale: 1 } });

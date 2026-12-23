@@ -1,0 +1,72 @@
+/* Müşteri işinde önce bu dosya doldurulur.
+
+   MEVZUAT NOTU: Türkiye'de sağlık hizmeti tanıtımında fiyat, indirim, kampanya, "en iyi",
+   "ağrısız", "garantili" gibi ifadeler, hasta yorumu ve önce/sonra görseli risklidir.
+   Bu yüzden şablonda fiyat alanı bilerek yoktur. Yayından önce güncel mevzuatı ve bağlı
+   olunan diş hekimleri odasının görüşünü kontrol edin. */
+/* Klinik adı ve şehir, index.html içindeki title, description ve og: etiketlerinde de sabit yazılı:
+   müşteri işinde orayı da değiştirin. */
+window.AYAR = {
+  ornek: true,                       // gerçek müşteride false yapın
+  vitrin: "/hizmetler/web-sitesi/#ornekler",
+  istek: "/hizmetler/web-sitesi/#contact",
+  hazirlayan: "Harun Reşit Karaca",
+
+  ad: "Ada Diş Kliniği",
+  telefon: "+90 500 000 00 00",
+  whatsapp: "905000000000",          // ülke koduyla, yalnız rakam
+  eposta: "randevu@ornek.example",
+  adres: "Örnek Mahallesi, Deneme Caddesi No: 12, Kat 1, Malatya",
+  harita: "",                        // Google Haritalar paylaşım bağlantısı; boşsa adres aranır
+
+  // gun: 1 Pazartesi ... 7 Pazar. Kapalı günde ac ve kapa boş bırakılır.
+  saatler: [
+    { gun: 1, ac: "09.00", kapa: "18.30" },
+    { gun: 2, ac: "09.00", kapa: "18.30" },
+    { gun: 3, ac: "09.00", kapa: "18.30" },
+    { gun: 4, ac: "09.00", kapa: "18.30" },
+    { gun: 5, ac: "09.00", kapa: "18.30" },
+    { gun: 6, ac: "09.00", kapa: "14.00" },
+    { gun: 7, ac: "", kapa: "" }
+  ],
+
+  // Randevu formundaki seçenekler. disGerek: true ise diş seçilmeden mesaj gönderilmez
+  sikayetler: [
+    { metin: "Soğukta sızlıyor", disGerek: true },
+    { metin: "Çiğnerken ağrıyor", disGerek: true },
+    { metin: "Kırıldı", disGerek: true },
+    { metin: "Diş eti kanıyor", disGerek: false },
+    { metin: "Yalnız kontrol", disGerek: false }
+  ],
+
+  ulasim: [
+    { baslik: "Otobüsle", metin: "Deneme Caddesi durağında inin, klinik durağın karşısındaki binada, birinci katta." },
+    { baslik: "Arabayla", metin: "Binanın arkasındaki sokakta park yeri bulunur. Dolu olursa caddedeki açık otoparkı kullanın." },
+    { baslik: "Asansör", metin: "Binada asansör vardır. Tekerlekli sandalye ile gelecekseniz önceden haber verin." }
+  ],
+
+  // Portre yerine hafta şeridi gösterilir. gunler: 1 Pazartesi ... 6 Cumartesi
+  hekimler: [
+    { ad: "Dt. Elif Karataş", metin: "Dolgu, kanal tedavisi ve çocuk muayenesiyle ilgilenir.", gunler: [1, 2, 4, 5, 6] },
+    { ad: "Dt. Mert Aksoy", metin: "Diş çekimi, implant ve kaplama işleriyle ilgilenir.", gunler: [1, 3, 4, 5] }
+  ],
+
+  // Fiyat yazmayın (yukarıdaki mevzuat notu). Seans sayıları "genellikle" anlamındadır.
+  tedaviler: [
+    { ad: "Dolgu", metin: "Çürüyen kısım temizlenir, boşluk diş renginde bir malzemeyle kapatılır.", seans: "1 seans" },
+    { ad: "Kanal tedavisi", metin: "Dişin içindeki sinir dokusu temizlenir, kanal doldurulur. Amaç dişi ağızda tutmaktır.", seans: "1 ile 3 seans" },
+    { ad: "Diş taşı temizliği", metin: "Dişin ve diş eti kenarının üzerinde sertleşen tabaka alınır.", seans: "1 seans" },
+    { ad: "Diş çekimi", metin: "Kurtarılamayan diş yerinden alınır. Sonrasında neye dikkat edeceğiniz anlatılır.", seans: "1 seans ve kontrol" },
+    { ad: "Kaplama", metin: "Çok madde kaybetmiş dişin üstü, ölçüye göre hazırlanan bir başlıkla örtülür.", seans: "2 ile 3 seans" },
+    { ad: "İmplant", metin: "Eksik dişin yerine çene kemiğine bir vida yerleştirilir. Kemikle kaynaşınca üstüne diş takılır.", seans: "3 ya da daha çok, birkaç aya yayılır" },
+    { ad: "Çocuk muayenesi", metin: "Süt dişleri ve yeni çıkan dişler kontrol edilir, fırçalama birlikte gösterilir.", seans: "1 seans" }
+  ],
+
+  // Sıralı anlatım: ilk gelişte olanlar
+  ilkMuayene: [
+    { baslik: "Konuşuruz", metin: "Neyin, ne zamandır rahatsız ettiğini anlatırsınız. Kullandığınız ilaçları ve hastalıklarınızı söyleyin." },
+    { baslik: "Bakarız", metin: "Hekim yalnız söylediğiniz dişe değil, bütün ağza bakar." },
+    { baslik: "Gerekirse film", metin: "Gözle görülmeyen yer için röntgen istenebilir. Hamileyseniz baştan söyleyin." },
+    { baslik: "Planı anlatırız", metin: "Ne yapılacağını, kaç seans süreceğini ve seçeneklerinizi dinler, sonra karar verirsiniz." }
+  ]
+};

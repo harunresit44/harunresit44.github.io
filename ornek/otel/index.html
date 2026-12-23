@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Göl Evleri (örnek butik otel sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek butik otel sitesi. Göl Evleri gerçek bir işletme değildir." />
+  <!-- Gerçek sitede aşağıdaki satır silinecek -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="/ornek/otel/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/otel/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/otel/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/otel/stil.css?v=1">
+</head>
+<body>
+<a class="atla" href="#musaitlik">Müsaitliğe geç</a>
+
+<header class="sahne" id="sahne">
+
+  <nav class="ust" aria-label="Bölümler">
+    <a href="#evler">Evler</a>
+    <a href="#musaitlik">Müsaitlik</a>
+    <a href="#bilgiler">Bilinmesi gerekenler</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+
+  <div class="bas" id="bas">
+    <h1 data-ayar="ad">Göl Evleri</h1>
+    <p data-ayar="tanim">Göl kıyısında dört ahşap ev.</p>
+    <a class="dugme dugme-acik" href="#musaitlik">Tarih seçip yer sor</a>
+  </div>
+
+  <svg class="manzara" id="manzara" role="group" tabindex="-1" aria-label="Göl kıyısında dört ahşap ev, iskele, orman ve dağlar" preserveAspectRatio="xMidYMid slice"></svg>
+
+  <p class="etiket" id="etiket" hidden></p>
+  <div class="gok-cismi" id="cisim" aria-hidden="true" title="Saati değiştirmek için sürükleyin"></div>
+
+  <div class="zaman" id="zaman">
+    <div class="zaman-yazi">
+      <output class="saat" id="saat" for="kaydirici">07.30</output>
+      <p class="saat-metni" id="saat-metni"></p>
+    </div>
+    <div class="zaman-kontrol">
+      <label for="kaydirici">Günün saatini kaydırın</label>
+      <input type="range" id="kaydirici" min="6" max="24" step="0.25" value="7.5">
+      <div class="anlar" role="group" aria-label="Günün anları">
+        <button type="button" data-saat="7.5">Sabah</button>
+        <button type="button" data-saat="13">Öğle</button>
+        <button type="button" data-saat="19.25">Gün batımı</button>
+        <button type="button" data-saat="21.5">Gece</button>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="noscript">Manzara ve takvim için JavaScript gerekir.</p></noscript>
+</header>
+
+<main>
+  <section class="evler" id="evler" aria-labelledby="evler-baslik">
+    <div class="ic bolum-bas">
+      <h2 id="evler-baslik">Dört ev, aynı kıyı</h2>
+      <p>Bir evin üstüne gelin ya da dokunun, penceresi yansın. Aralarında yürüme mesafesi kırk adım kadar.</p>
+    </div>
+    <ul class="ev-liste" id="ev-liste"></ul>
+    <!-- Gerçek sitede: her evin iç ve dış fotoğrafı (yatay 4:3, webp, loading="lazy") bu listeye eklenir. -->
+  </section>
+
+  <section class="musaitlik" id="musaitlik" aria-labelledby="musaitlik-baslik">
+    <div class="ic">
+      <div class="bolum-bas">
+        <h2 id="musaitlik-baslik">Hangi geceler boş?</h2>
+        <p id="kural"></p>
+      </div>
+
+      <fieldset class="ev-sec" id="ev-sec"><legend>Ev</legend></fieldset>
+
+      <div class="rez">
+        <div class="takvim">
+          <div class="takvim-ust">
+            <button type="button" id="onceki" aria-label="Önceki ay">&#8249;</button>
+            <p class="takvim-durum" id="takvim-durum" role="status"></p>
+            <button type="button" id="sonraki" aria-label="Sonraki ay">&#8250;</button>
+          </div>
+          <div class="aylar" id="aylar"></div>
+          <ul class="lejant">
+            <li><span class="ornek-gun dolu"></span>Gecesi dolu (o sabah çıkış yapılabilir)</li>
+            <li><span class="ornek-gun secili"></span>Seçtiğiniz geceler</li>
+          </ul>
+          <p class="ipucu">Klavyeyle: ok tuşları gün değiştirir, Page Up ve Page Down ay değiştirir, Enter seçer.</p>
+        </div>
+
+        <form class="ozet" id="form" novalidate>
+          <dl>
+            <div><dt>Giriş</dt><dd id="oz-giris">Seçilmedi</dd></div>
+            <div><dt>Çıkış</dt><dd id="oz-cikis">Seçilmedi</dd></div>
+          </dl>
+          <p class="toplam" id="toplam">Takvimden giriş gününü seçin.</p>
+
+          <label for="kisi">Kaç kişi geleceksiniz?</label>
+          <select id="kisi"></select>
+          <label for="isim">Adınız</label>
+          <input id="isim" type="text" autocomplete="name" aria-describedby="hata">
+
+          <p class="hata" id="hata" role="alert"></p>
+          <button type="submit" class="dugme dugme-koyu">WhatsApp'tan yer sor</button>
+          <button type="button" class="temizle" id="temizle">Tarihleri temizle</button>
+          <p class="onay-notu">Bu bir ön talep. Rezervasyon ancak biz onayladığımızda kesinleşir.</p>
+          <details>
+            <summary>Gönderilecek mesajı gör</summary>
+            <pre id="mesaj"></pre>
+          </details>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bilgiler" id="bilgiler" aria-labelledby="bilgi-baslik">
+    <div class="ic bilgi-duzen">
+      <h2 id="bilgi-baslik">Gelmeden bilin</h2>
+      <dl id="bilgi-liste"></dl>
+    </div>
+  </section>
+</main>
+
+<footer class="iletisim" id="iletisim">
+  <div class="ic">
+    <h2>Sormak istediğiniz bir şey mi var?</h2>
+    <p data-ayar="saatler"></p>
+    <div class="iletisim-dugmeler">
+      <button type="button" class="dugme dugme-acik" data-is="whatsapp" data-mesaj="Merhaba, Göl Evleri hakkında bir şey soracaktım.">WhatsApp'tan yaz</button>
+      <button type="button" class="dugme dugme-cizgi" data-is="telefon">Telefonla ara</button>
+      <button type="button" class="dugme dugme-cizgi" data-is="eposta">E-posta gönder</button>
+      <button type="button" class="dugme dugme-cizgi" data-is="harita">Yol tarifi al</button>
+    </div>
+    <address>
+      <span data-ayar="adres"></span><br>
+      <span data-ayar="telefon"></span><br>
+      <span data-ayar="eposta"></span>
+    </address>
+  </div>
+</footer>
+
+<script src="/ornek/otel/ayar.js?v=1"></script>
+<script src="/ornek/otel/temel.js?v=1"></script>
+<script src="/ornek/otel/sablon.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

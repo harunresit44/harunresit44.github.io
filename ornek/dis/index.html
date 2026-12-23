@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ada Diş Kliniği (örnek diş kliniği sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek diş kliniği sitesi. Ada Diş Kliniği gerçek bir işletme değildir." />
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#e4eeea">
+  <link rel="icon" href="/ornek/dis/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/dis/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/dis/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/dis/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#sorun">Randevu formuna geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#sorun">
+      <img src="/ornek/dis/favicon.svg?v=1" alt="" width="36" height="36">
+      <span data-ayar="ad">Ada Diş Kliniği</span>
+    </a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#tedaviler">Tedaviler</a>
+      <a href="#ilk">İlk muayene</a>
+      <a href="#hekimler">Hekimler</a>
+      <a href="#ulasim">Saatler ve adres</a>
+    </nav>
+    <button type="button" class="ara" data-is="telefon">Telefonla ara</button>
+  </header>
+
+  <main>
+    <section class="sorun" id="sorun" aria-labelledby="baslik">
+      <div class="giris">
+        <h1 id="baslik">Nereniz ağrıyor?</h1>
+        <p>Dişinize dokunun, ne olduğunu işaretleyin. Kliniğe göndereceğiniz randevu mesajı hazır olsun.</p>
+      </div>
+
+      <div class="sema-alani">
+        <div class="yonler" aria-hidden="true"><span>Sizin sağınız</span><span>Sizin solunuz</span></div>
+        <p class="yon-notu">Karşınızdaki bir ağza bakar gibi: sağınız ekranın solunda.</p>
+        <button type="button" class="geri" id="geri" hidden>Tüm ağza dön</button>
+        <div class="sema" id="sema">
+          <svg id="agiz" role="group" aria-label="Diş şeması. Dişler arasında ok tuşlarıyla gezin, Enter ile seçin."></svg>
+          <div class="bolgeler" id="bolgeler" hidden></div>
+        </div>
+        <noscript><p>Diş şeması için tarayıcınızda JavaScript açık olmalı. Randevu için bizi arayabilirsiniz.</p></noscript>
+        <div class="secim">
+          <p id="secim-adi" role="status">Henüz diş seçmediniz.</p>
+          <p class="secim-notu" id="secim-notu" hidden></p>
+          <div class="secim-isleri">
+            <button type="button" class="ikincil" id="bilmiyorum" aria-pressed="false">Hangi diş olduğundan emin değilim</button>
+            <a class="devam" id="devam" href="#sikayet" hidden>Şikayeti seç</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="panel" id="form" novalidate>
+        <fieldset id="sikayet">
+          <legend>Ne oluyor?</legend>
+          <div class="secenekler" id="sikayetler"></div>
+          <p class="hata" id="hata" role="alert" hidden></p>
+        </fieldset>
+        <div class="acil">
+          <h2>Beklemeyin, acile başvurun</h2>
+          <p>Hızla büyüyen şişlik, ateş, nefes almada ya da yutmada güçlük varsa randevu beklemeden acil servise gidin veya 112'yi arayın.</p>
+        </div>
+        <fieldset>
+          <legend>Hangi saatler size uyar?</legend>
+          <div class="secenekler">
+            <label><input type="radio" name="zaman" value="" checked><span>Fark etmez</span></label>
+            <label><input type="radio" name="zaman" value="öğleden önce"><span>Öğleden önce</span></label>
+            <label><input type="radio" name="zaman" value="öğleden sonra"><span>Öğleden sonra</span></label>
+          </div>
+        </fieldset>
+        <div class="alan">
+          <label for="isim">Adınız (isterseniz)</label>
+          <input id="isim" name="isim" type="text" autocomplete="name" maxlength="60">
+        </div>
+
+        <div class="mesaj">
+          <h2>Kliniğe gidecek mesaj</h2>
+          <p id="mesaj-metni"></p>
+          <div class="mesaj-isleri">
+            <button type="submit" class="ana">WhatsApp'ta gönder</button>
+            <button type="button" class="ikincil" id="kopyala">Mesajı kopyala</button>
+          </div>
+          <p class="teshis">Bu bir teşhis değildir, hekim muayenede bakar.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="tedaviler" id="tedaviler" aria-labelledby="t-baslik">
+      <div class="bolum-basi">
+        <h2 id="t-baslik">Tedaviler</h2>
+        <p>Seans sayıları genellikle böyledir. Sizin için kaç seans süreceğini hekim muayeneden sonra söyler.</p>
+      </div>
+      <dl id="tedavi-listesi"></dl>
+    </section>
+
+    <section class="ilk" id="ilk" aria-labelledby="i-baslik">
+      <h2 id="i-baslik">İlk muayenede ne olur?</h2>
+      <ol id="adimlar"></ol>
+    </section>
+
+    <section class="hekimler" id="hekimler" aria-labelledby="h-baslik">
+      <h2 id="h-baslik">Hekimlerimiz</h2>
+      <!-- Gerçek işte: her hekimin adının yanına klinikte çekilmiş, doğal ışıkta portre fotoğrafı. -->
+      <ul id="hekim-listesi"></ul>
+    </section>
+
+    <section class="ulasim" id="ulasim" aria-labelledby="u-baslik">
+      <div>
+        <h2 id="u-baslik">Saatler</h2>
+        <table><tbody id="saatler"></tbody></table>
+      </div>
+      <div>
+        <h2>Adres ve ulaşım</h2>
+        <address data-ayar="adres"></address>
+        <dl id="yollar"></dl>
+        <div class="mesaj-isleri">
+          <button type="button" class="ana" data-is="harita">Yol tarifi al</button>
+          <button type="button" class="ikincil" data-is="telefon">Telefonla ara</button>
+          <button type="button" class="ikincil" data-is="eposta">E-posta yaz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Alt menü">
+      <a href="#tedaviler">Tedaviler</a>
+      <a href="#ilk">İlk muayene</a>
+      <a href="#hekimler">Hekimler</a>
+      <a href="#ulasim">Saatler ve adres</a>
+    </nav>
+    <p><strong data-ayar="ad"></strong> <span data-ayar="telefon"></span></p>
+    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
+  </footer>
+
+  <script src="/ornek/dis/ayar.js?v=1"></script>
+  <script src="/ornek/dis/temel.js?v=1"></script>
+  <script src="/ornek/dis/sablon.js?v=1"></script>
+    <script src="/js/sayac.js?v=1"></script>
+  </body>
+</html>

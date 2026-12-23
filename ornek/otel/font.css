@@ -1,0 +1,7 @@
+/* Yazı tipleri klasörden sunulur, dışarıya istek gitmez. Lisans: SIL OFL 1.1 (font/OFL.txt) */
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("font/figtree-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("font/figtree-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+20BA; }
+@font-face { font-family: "Spectral"; font-weight: 400; font-display: swap; src: url("font/spectral-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Spectral"; font-weight: 600; font-display: swap; src: url("font/spectral-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Spectral"; font-weight: 400; font-display: swap; src: url("font/spectral-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+20BA; }
+@font-face { font-family: "Spectral"; font-weight: 600; font-display: swap; src: url("font/spectral-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+20BA; }
