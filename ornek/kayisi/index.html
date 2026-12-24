@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#1c1815" />
     <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="stylesheet" href="/ornek/ornek.css?v=2" />
-    <link rel="stylesheet" href="/ornek/kayisi/kayisi.css?v=1" />
+    <link rel="stylesheet" href="/ornek/kayisi/kayisi.css?v=2" />
   </head>
   <body>
     <aside class="ornek-bant" aria-label="Bu bir örnek sitedir">
@@ -45,7 +45,26 @@
             <button class="mandal" id="siparis" type="button" disabled>Siparişi ver</button>
           </div>
         </div>
-        <p class="doldur__not">Fiyatlar örnektir. Gerçek sitede sipariş ve ödeme burada tamamlanır.</p>
+        <form class="kargo" id="kargo" hidden>
+          <div class="kargo__yaz">
+            <h3 tabindex="-1" id="kargo-baslik">Kutun nereye gidiyor?</h3>
+            <label for="k-kime">Kime</label>
+            <input id="k-kime" type="text" autocomplete="off" maxlength="40" placeholder="Örneğin anneme" />
+            <label for="k-sehir">Şehir</label>
+            <input id="k-sehir" type="text" autocomplete="off" maxlength="30" placeholder="Örneğin Ankara" />
+            <label for="k-not">Kutunun içine not <span>(istersen)</span></label>
+            <input id="k-not" type="text" autocomplete="off" maxlength="80" placeholder="Örneğin afiyet olsun" />
+          </div>
+          <div class="kargo__mesaj">
+            <b>Dükkâna gidecek mesaj</b>
+            <p id="k-mesaj" aria-live="polite"></p>
+            <div class="kargo__dugme">
+              <button class="mandal" id="k-gonder" type="submit">WhatsApp'tan gönder</button>
+              <button class="kargo__kopya" id="k-kopya" type="button">Mesajı kopyala</button>
+            </div>
+          </div>
+        </form>
+        <p class="doldur__not">Fiyatlar örnektir. Açık adres ve ödeme, dükkân mesajına cevap verince konuşulur.</p>
       </section>
 
       <section class="yol">
@@ -69,7 +88,7 @@
     </main>
 
     <script src="/ornek/ornek.js?v=1"></script>
-    <script src="/ornek/kayisi/kayisi.js?v=1"></script>
+    <script src="/ornek/kayisi/kayisi.js?v=2"></script>
     <script src="/js/sayac.js?v=1"></script>
   </body>
 </html>

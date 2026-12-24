@@ -58,8 +58,51 @@
     return b;
   });
 
+  /* Kargo etiketi: kutu dolunca açılır, sipariş mesajını yazar */
+  var kargo = document.getElementById("kargo");
+  var kime = document.getElementById("k-kime");
+  var sehir = document.getElementById("k-sehir");
+  var kart = document.getElementById("k-not");
+  var mesaj = document.getElementById("k-mesaj");
+  var ozet = "";
+
+  function yazMesaj() {
+    var a = kime.value.trim();
+    var b = sehir.value.trim();
+    var c = kart.value.trim();
+    mesaj.textContent =
+      "Merhaba, bir kutu kayısı istiyorum.\n" + ozet +
+      (a ? "\nKime: " + a : "") +
+      "\nŞehir: " + (b || "(yazılmadı)") +
+      (c ? "\nKutuya not: " + c : "");
+  }
   siparis.addEventListener("click", function () {
-    window.ornekSoyle("Kutun hazır. Gerçek sitede burada adres ve ödeme adımı açılır.");
+    kargo.hidden = false;
+    yazMesaj();
+    var az = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    kargo.scrollIntoView({ block: "center", behavior: az ? "auto" : "smooth" });
+    document.getElementById("kargo-baslik").focus({ preventScroll: true });
+  });
+  kargo.addEventListener("input", function () {
+    sehir.removeAttribute("aria-invalid");
+    yazMesaj();
+  });
+  kargo.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!sehir.value.trim()) {
+      sehir.setAttribute("aria-invalid", "true");
+      sehir.focus();
+      window.ornekSoyle("Önce kutunun gideceği şehri yaz.");
+      return;
+    }
+    window.ornekSoyle("Gerçek sitede WhatsApp bu mesajla açılır, sipariş dükkâna düşer.");
+  });
+  document.getElementById("k-kopya").addEventListener("click", function () {
+    if (!navigator.clipboard) return window.ornekSoyle("Mesajı seçip kopyalayabilirsin.");
+    navigator.clipboard.writeText(mesaj.textContent).then(
+      function () { window.ornekSoyle("Mesaj kopyalandı."); },
+      function () { window.ornekSoyle("Mesajı seçip kopyalayabilirsin."); }
+    );
   });
 
   function ciz() {
@@ -93,6 +136,9 @@
       ? satir.join("\n") + "\nToplam " + tutar + " ₺" + (dolu < 6 ? ", " + (6 - dolu) + " göz boş" : "")
       : "Kutun boş. Bir kayısı seçerek başla.";
     siparis.disabled = dolu < 6;
+    ozet = satir.join("\n") + "\nToplam " + tutar + " ₺";
+    if (dolu < 6) kargo.hidden = true;
+    else yazMesaj();
   }
   ciz();
 })();
