@@ -276,6 +276,7 @@ hakkımda bölümleri ve e-posta adresi boş görünür (giriş metni yine gör�
 
 `js/data.js` içindeki bir projede `scenes` varsa iş, tarayıcı + telefon
 ekranıyla gösterilir ve düğmelerle gezilir (`js/main.js` > `showcase`).
+Hem ana sayfadaki Çalışmalar'da hem web sitesi sayfasında (`#vitrin`) çıkar.
 Görseller canlı siteden alınmış ekran görüntüleridir:
 `assets/img/vaka/drshems-<sahne>-d.webp` (1200x750) ve `-m.webp` (390x844).
 O site değişirse görüntüleri yenile ve `shots` sayısını bir artır.

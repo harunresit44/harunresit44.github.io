@@ -37,7 +37,9 @@
 .ornek-cagri { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: clamp(28px, 4vw, 56px); border: 1px solid var(--line); border-radius: 14px; }
 .ornek-cagri h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.08; }
 .ornek-cagri p { max-width: 42ch; margin-bottom: 10px; color: var(--muted); }
-.ornekler__gercek { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+/* Yayındaki iş: görünüşü styles.css'teki .vaka'dan gelir */
+.vitrin { margin-top: clamp(32px, 4vw, 52px); }
+.vitrin .work { padding-bottom: 0; border-bottom: 0; }
 
 /* --- Kapsam --- */
 .kapsam { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 88px); margin: clamp(32px, 4vw, 52px) 0 0; }

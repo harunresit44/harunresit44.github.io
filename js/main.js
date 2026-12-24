@@ -213,7 +213,7 @@
       return project.scenes
         .map(function (s, i) {
           return (
-            '<img class="vaka__shot' + (i === scene ? " is-on" : "") + '" src="assets/img/vaka/' +
+            '<img class="vaka__shot' + (i === scene ? " is-on" : "") + '" src="/assets/img/vaka/' +
             esc(project.folder + "-" + s.id + "-" + kind) + ".webp?v=" + esc(project.shots || 1) + '" alt="" width="' + w + '" height="' + h +
             '" loading="lazy" decoding="async">'
           );
@@ -263,9 +263,9 @@
   }
 
   function initShowcase() {
-    var list = $("#work-list");
     var stage = $(".vaka__stage");
-    if (!list || !stage) return;
+    var list = stage && stage.closest("#work-list, #vitrin");
+    if (!list) return;
 
     list.addEventListener("click", function (e) {
       var tab = e.target.closest(".vaka__tab");
@@ -300,6 +300,10 @@
   }
 
   function renderWork() {
+    // Web sitesi sayfasında yalnız vitrinli iş, ana sayfadakiyle aynı görünür
+    var box = $("#vitrin");
+    if (box) box.innerHTML = DATA.projects.filter(function (p) { return p.scenes; }).map(showcase).join("");
+
     var list = $("#work-list");
     if (!list) return;
 
