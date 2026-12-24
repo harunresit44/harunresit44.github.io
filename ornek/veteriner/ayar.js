@@ -45,7 +45,7 @@ window.AYAR = {
     ] },
     { kod: "kopek", ad: "Köpek", benim: "köpeğim", ornekAd: "Karabaş",
       foto: "/ornek/veteriner/img/kopek.webp", fotoKucuk: "/ornek/veteriner/img/kopek-k.webp", alt: "Koyu fonda uzun kulaklı, kahverengi bir köpek", zemin: "#090b08", isik: "#090b08",
-      yasFoto: ["/ornek/veteriner/img/y-kopek-1.webp", "/ornek/veteriner/img/y-kopek-2.webp", "/ornek/veteriner/img/y-kopek-3.webp", "/ornek/veteriner/img/y-kopek-4.webp", "/ornek/veteriner/img/y-kopek-5.webp"],
+      yasFoto: ["/ornek/veteriner/img/y-kopek-1.webp", "/ornek/veteriner/img/y-kopek-2.webp", "/ornek/veteriner/img/y-kopek-3.webp", "/ornek/veteriner/img/y-kopek-4.webp", "/ornek/veteriner/img/y-kopek-yasli.webp"],
       bolgeler: [
       { kod: "kulak", ad: "Kulak", yer: [78, 45], gozlem: ["Kulağını kaşıyor", "Başını sık sık sallıyor", "Kulağı kötü kokuyor"] },
       { kod: "goz", ad: "Göz", yer: [53.5, 30.5], gozlem: ["Gözü sulanıyor", "Gözünü ovuşturuyor", "Gözünde çapak oluyor"] },
@@ -56,7 +56,7 @@ window.AYAR = {
     ] },
     { kod: "kus", ad: "Kuş", benim: "kuşum", ornekAd: "Limon",
       foto: "/ornek/veteriner/img/kus.webp", fotoKucuk: "/ornek/veteriner/img/kus-k.webp", alt: "Tünekte duran yeşil muhabbet kuşu", zemin: "#262528", isik: "#38393b",
-      yasFoto: ["/ornek/veteriner/img/y-kus-1.webp", "/ornek/veteriner/img/y-kus-1.webp", "/ornek/veteriner/img/kus.webp", "/ornek/veteriner/img/kus.webp"],
+      yasFoto: ["/ornek/veteriner/img/y-kus-yavru.webp", "/ornek/veteriner/img/y-kus-yavru.webp", "/ornek/veteriner/img/kus.webp", "/ornek/veteriner/img/kus.webp"],
       bolgeler: [
       { kod: "kulak", ad: "Kanat", yer: [52, 52], gozlem: ["Bir kanadını sarkıtıyor", "Uçmak istemiyor", "Kanadını açarken zorlanıyor"] },
       { kod: "goz", ad: "Göz", yer: [43.5, 24.5], gozlem: ["Gözünü kapalı tutuyor", "Gözü sulanıyor", "Gözünün çevresi şişmiş görünüyor"] },
@@ -83,7 +83,7 @@ window.AYAR = {
 
   hizmetler: [
     { kod: "muayene", foto: "/ornek/veteriner/img/h-muayene.webp", alt: "Ağzı kontrol edilen beyaz bir kedi", ad: "Muayene", metin: "Önce sizi dinleriz, sonra dostunuzu tartar, ateşine, kalbine, ağzına, kulağına ve derisine bakarız. Gerekirse kan tahlili ya da görüntüleme isteriz ve neden istediğimizi anlatırız.", not: "Ürkek hayvanlar için acele etmeyiz." },
-    { kod: "asi", foto: "/ornek/veteriner/img/h-asi.webp", alt: "Patisinden iğne yapılan bir köpek", ad: "Aşı takibi", metin: "Yapılan her aşı karnesine ve kayda işlenir. Sıradaki tarih yaklaşınca size hatırlatma mesajı göndeririz, takvimi aklınızda tutmak zorunda kalmazsınız.", not: "İç ve dış parazit uygulamaları da aynı takvimde durur." },
+    { kod: "asi", foto: "/ornek/veteriner/img/h-asi-takibi.webp", alt: "Muayene masasında sakin oturan yavru bir köpek", ad: "Aşı takibi", metin: "Yapılan her aşı karnesine ve kayda işlenir. Sıradaki tarih yaklaşınca size hatırlatma mesajı göndeririz, takvimi aklınızda tutmak zorunda kalmazsınız.", not: "İç ve dış parazit uygulamaları da aynı takvimde durur." },
     { kod: "ameliyat", foto: "/ornek/veteriner/img/h-ameliyat.webp", alt: "Ameliyat sonrası koruyucu yakalık takmış yavru kedi", ad: "Ameliyat", metin: "Kısırlaştırma, yumuşak doku ameliyatları ve diş işlemleri. Öncesinde ne yapılacağını, aç kalma süresini ve evde bakımı tek tek konuşuruz.", not: "Ameliyat sonrası kontrol günü baştan verilir." },
     { kod: "bakim", foto: "/ornek/veteriner/img/h-bakim.webp", alt: "Yıkandıktan sonra havluya sarılmış bir köpek", ad: "Tıraş ve bakım", metin: "Tüy tıraşı, keçe açma, yıkama, tırnak kesimi ve kulak temizliği. Makine sesinden korkan dostlarla ara vererek çalışırız.", not: "Randevu alırken tüyünün durumunu yazmanız yeter." }
   ],
