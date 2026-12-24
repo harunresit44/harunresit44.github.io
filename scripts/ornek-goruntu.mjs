@@ -9,6 +9,7 @@ const [, , kok, cikti, ...secili] = process.argv;
 const ONCE = {
   kayisi: "[0,1,2,1,0,2].forEach(i=>document.querySelectorAll('.tezgah button')[i].click())",
   dis: "document.querySelector('[data-no=\"47\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))",
+  veteriner: "document.querySelector('#isaretler [data-bolge=goz]').click();document.querySelector('#gozlemler input').click()",
   otel: "[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Gün batımı').click()",
   spor: "[...document.querySelectorAll('main button')].slice(0,4).forEach(b=>b.click())",
   oto: "document.querySelectorAll('.dinle__sesler button')[2].click()",
@@ -33,7 +34,7 @@ await Promise.all((secili.length ? secili : ["kafe", "avukat", "kuafor", "kayisi
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await send("Page.navigate", { url: `${kok}/ornek/${ad}/` });
   await sleep(1500);
-  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant, .sablon-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>main>.giris,.vitrin,.etiket,.kapi,.gun{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
+  await send("Runtime.evaluate", { expression: "document.querySelector('.ornek-bant, .sablon-bant').remove();document.querySelectorAll('img').forEach(i=>i.loading='eager');document.head.insertAdjacentHTML('beforeend','<style>body>.giris,.studyo,main>.giris,.vitrin,.etiket,.kapi,.gun{min-height:860px!important}.kapak img{height:460px!important}</style>')" });
   if (ONCE[ad]) await send("Runtime.evaluate", { expression: ONCE[ad] });
   await sleep(1500);
   const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1200, height: 2500, scale: 1 } });

@@ -246,8 +246,7 @@
   function ciz(zorla) {
     var W = Math.floor(kutu.clientWidth);
     if (!W) return;
-    var bas = $("sorun").getBoundingClientRect().top + window.scrollY + 56;
-    var b = Math.round(Math.max(208, Math.min(300, (window.innerHeight - bas - 250) / 2)));
+    var b = Math.round(Math.max(208, Math.min(290, (window.innerHeight - 320) / 2)));
     var anahtar = W + "/" + b + "/" + durum.ceyrek;
     if (!zorla && anahtar === sonOlcu) return;
     sonOlcu = anahtar;
@@ -441,12 +440,7 @@
     return false;
   }
 
-  /* saat tercihi, odadaki gün ışığını da değiştirir */
-  form.addEventListener("input", function () {
-    mesajYaz();
-    var z = secilen("zaman");
-    $("oda").setAttribute("data-isik", z === "öğleden sonra" ? "aksam" : z ? "sabah" : "");
-  });
+  form.addEventListener("input", mesajYaz);
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (hazirMi()) Sablon.whatsapp(mesaj());
@@ -462,43 +456,33 @@
   var GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
   var KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 
-  /* İlk muayene: adıma basınca sahnede ilgili köşe aydınlanır */
-  var sahne = $("kl-sahne"), adim = 1;
-  var KADRAJ = { 1: "200 66 440 350", 2: "230 60 440 350", 3: "540 40 440 350", 4: "560 140 440 350" };
-  var darMi = window.matchMedia("(max-width: 699px)");
-  function adimSec(n) {
-    adim = n;
-    sahne.setAttribute("data-adim", n);
-    sahne.setAttribute("viewBox", darMi.matches ? KADRAJ[n] : "-100 30 1200 480");
-    $("adimlar").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.adim === n); });
-  }
-  $("adimlar").innerHTML = A.ilkMuayene.map(function (a, i) {
-    return '<li><button type="button" data-adim="' + (i + 1) + '"><b aria-hidden="true">' + (i + 1) + "</b><strong>" + esc(a.baslik) + "</strong><span>" + esc(a.metin) + "</span></button></li>";
+  /* İlk muayene: ekranın ortasındaki adımın fotoğrafı görünür. Metinler hep açık, JS yalnız fotoğrafı değiştirir. */
+  $("ilk-foto").innerHTML = A.ilkMuayene.map(function (a, i) {
+    return '<img src="' + esc(a.foto) + '" alt="" width="1100" height="880" loading="lazy"' + (i ? "" : ' class="acik"') + ">";
   }).join("");
-  $("adimlar").addEventListener("click", function (e) {
-    var b = e.target.closest("button");
-    if (b) adimSec(+b.dataset.adim);
-  });
-  if (darMi.addEventListener) darMi.addEventListener("change", function () { adimSec(adim); });
-  adimSec(1);
-
-  /* Portre çerçevesi: gerçek sitede buraya hekimin klinikte, doğal ışıkta çekilmiş fotoğrafı gelir */
-  function portre(h, i) {
-    return '<svg class="hk-portre" viewBox="0 0 200 250" aria-hidden="true">' +
-      '<defs><linearGradient id="hk-g' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + (i % 2 ? "#4a95a9" : "#3b9a80") + '"/><stop offset="1" stop-color="' + (i % 2 ? "#154d5f" : "#0d5548") + '"/></linearGradient></defs>' +
-      '<path fill="url(#hk-g' + i + ')" d="M0 100C0 44 45 0 100 0s100 44 100 100v150H0z"/>' +
-      '<path fill="#fff" opacity=".14" d="M22 250L150 8c14 8 25 19 33 31L70 250z"/>' +
-      '<path fill="#fff" opacity=".08" d="M92 250L192 62c5 10 8 22 8 36L122 250z"/>' +
-      '<path fill="none" stroke="#fff" stroke-width="1.5" opacity=".8" d="M12 250V100c0-49 39-88 88-88s88 39 88 88v150"/>' +
-      '<text x="100" y="142">' + esc(h.harf) + "</text>" +
-      '<path class="hk-dis" d="M86 176c5-4 9 0 14 0s9-4 14 0c6 5 3 14 0 19-2 5-2 17-6 17s-3-11-8-11-4 11-8 11-4-12-6-17c-3-5-6-14 0-19z"/></svg>';
+  $("adimlar").innerHTML = A.ilkMuayene.map(function (a, i) {
+    return "<li" + (i ? "" : ' class="acik"') + "><strong>" + esc(a.baslik) + "</strong><p>" + esc(a.metin) + "</p></li>";
+  }).join("");
+  var adimEl = $("adimlar").children, adimFoto = $("ilk-foto").children;
+  function adimSec(n) {
+    for (var k = 0; k < adimEl.length; k++) {
+      adimEl[k].classList.toggle("acik", k === n);
+      adimFoto[k].classList.toggle("acik", k === n);
+    }
   }
+  if (window.IntersectionObserver) {
+    var gozcu = new IntersectionObserver(function (g) {
+      g.forEach(function (x) { if (x.isIntersecting) adimSec([].indexOf.call(adimEl, x.target)); });
+    }, { rootMargin: "-55% 0px -40% 0px" });
+    [].forEach.call(adimEl, function (el) { gozcu.observe(el); });
+  }
+
   $("hekim-listesi").innerHTML = A.hekimler.map(function (h, i) {
     var serit = KISA.map(function (g, k) {
       var var_ = h.gunler.indexOf(k + 1) > -1;
       return '<li class="' + (var_ ? "var" : "yok") + '"><span aria-hidden="true">' + g + '</span><span class="gizli">' + GUN[k] + (var_ ? " klinikte" : " yok") + "</span></li>";
     }).join("");
-    return "<li>" + portre(h, i) + "<div><h3>" + esc(h.ad) + "</h3><p>" + esc(h.metin) + '</p><ul class="hafta" aria-label="Klinikte olduğu günler">' + serit + "</ul></div></li>";
+    return '<li><img src="' + esc(h.foto) + '" alt="' + esc(h.ad) + '" width="800" height="960" loading="lazy"><div><h3>' + esc(h.ad) + "</h3><p>" + esc(h.metin) + '</p><ul class="hafta" aria-label="Klinikte olduğu günler">' + serit + "</ul></div></li>";
   }).join("");
 
   var bugun = (new Date().getDay() + 6) % 7 + 1;
@@ -512,6 +496,21 @@
     return "<tr" + (b ? ' class="bugun"' : "") + '><th scope="row">' + GUN[s.gun - 1] + (b ? " <em>bugün</em>" : "") + "</th><td>" +
       (s.ac ? esc(s.ac) + " ile " + esc(s.kapa) + " arası" : "Kapalı") + cubuk + "</td></tr>";
   }).join("");
+
+  /* Açılıştaki satır: şu an açık mı, değilse sıradaki açılış */
+  (function () {
+    var simdi = new Date(), saat = simdi.getHours() + simdi.getMinutes() / 60, metin = "", acik = false;
+    var gunBul = function (n) { return A.saatler.filter(function (s) { return s.gun === n; })[0] || {}; };
+    var b = gunBul(bugun);
+    if (b.ac && saat >= saatSayi(b.ac) && saat < saatSayi(b.kapa)) { acik = true; metin = "Şu an açık. Kapanış " + b.kapa; }
+    else if (b.ac && saat < saatSayi(b.ac)) metin = "Bugün " + b.ac + " ile " + b.kapa + " arası açık";
+    else for (var k = 1; k <= 7 && !metin; k++) {
+      var s = gunBul((bugun - 1 + k) % 7 + 1);
+      if (s.ac) metin = "Şu an kapalı. Sıradaki açılış: " + (k === 1 ? "yarın" : GUN[s.gun - 1]) + " " + s.ac;
+    }
+    $("acik-mi").textContent = metin;
+    $("acik-mi").classList.toggle("acik", acik);
+  })();
 
   $("yollar").innerHTML = A.ulasim.map(function (u) {
     return "<dt>" + esc(u.baslik) + "</dt><dd>" + esc(u.metin) + "</dd>";

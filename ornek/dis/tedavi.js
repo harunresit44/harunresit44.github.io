@@ -17,12 +17,12 @@
 
   var TANIM =
     '<defs>' +
-    '<linearGradient id="td-mine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f7f2"/><stop offset="1" stop-color="#cfddd6"/></linearGradient>' +
+    '<linearGradient id="td-mine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f5f5f6"/><stop offset="1" stop-color="#d6d8dc"/></linearGradient>' +
     '<linearGradient id="td-dentin" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#f8e6bd"/><stop offset=".5" stop-color="#f1d59c"/><stop offset="1" stop-color="#d9b674"/></linearGradient>' +
     '<linearGradient id="td-oz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec8b86"/><stop offset="1" stop-color="#c4505c"/></linearGradient>' +
     '<linearGradient id="td-eti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3aaa6"/><stop offset=".4" stop-color="#e0807f"/><stop offset="1" stop-color="#c0595f"/></linearGradient>' +
     '<linearGradient id="td-kemik" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efdcb6"/><stop offset="1" stop-color="#d9bd8b"/></linearGradient>' +
-    '<linearGradient id="td-dolgu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9fbf2"/><stop offset=".5" stop-color="#8fdcc9"/><stop offset="1" stop-color="#3fae98"/></linearGradient>' +
+    '<linearGradient id="td-dolgu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6eefa"/><stop offset=".5" stop-color="#a9bfdd"/><stop offset="1" stop-color="#5f7fab"/></linearGradient>' +
     '<linearGradient id="td-kanal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb37d"/><stop offset="1" stop-color="#e0662f"/></linearGradient>' +
     '<linearGradient id="td-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f7378"/><stop offset=".3" stop-color="#eef4f4"/><stop offset=".55" stop-color="#9db0b4"/><stop offset=".8" stop-color="#d5e0e1"/><stop offset="1" stop-color="#546a6f"/></linearGradient>' +
     '<clipPath id="td-kuron"><path d="M0 0H440V220Q220 242 0 220Z"/></clipPath>' +

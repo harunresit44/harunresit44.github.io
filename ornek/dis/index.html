@@ -7,58 +7,55 @@
   <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek diş kliniği sitesi. Ada Diş Kliniği gerçek bir işletme değildir." />
   <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#e4eeea">
-  <link rel="icon" href="/ornek/dis/favicon.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="/ornek/dis/font.css?v=1">
+  <meta name="theme-color" content="#c1b4ab">
+  <link rel="icon" href="/ornek/dis/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/webp" href="/ornek/dis/img/giris.webp" imagesrcset="/ornek/dis/img/giris-k.webp 780w, /ornek/dis/img/giris.webp 1300w" imagesizes="(max-width: 899px) 100vw, 50vw">
+  <link rel="stylesheet" href="/ornek/dis/font.css?v=2">
   <link rel="stylesheet" href="/ornek/dis/temel.css?v=1">
-  <link rel="stylesheet" href="/ornek/dis/stil.css?v=2">
+  <link rel="stylesheet" href="/ornek/dis/stil.css?v=3">
 </head>
 <body>
   <a class="atla" href="#sorun">Randevu formuna geç</a>
 
-  <header class="ust">
-    <a class="marka" href="#sorun">
-      <img src="/ornek/dis/favicon.svg?v=1" alt="" width="36" height="36">
-      <span data-ayar="ad">Ada Diş Kliniği</span>
-    </a>
-    <nav aria-label="Sayfa bölümleri">
-      <a href="#tedaviler">Tedaviler</a>
-      <a href="#ilk">İlk muayene</a>
-      <a href="#hekimler">Hekimler</a>
-      <a href="#ulasim">Saatler ve adres</a>
-    </nav>
-    <button type="button" class="ara" data-is="telefon">Telefonla ara</button>
-  </header>
+  <!-- Açılış: fotoğraftaki duvar sayfanın zeminine karışır. Yazı fotoğrafın üstüne binmez. -->
+  <div class="giris">
+    <header class="ust">
+      <a class="marka" href="#ust">
+        <img src="/ornek/dis/favicon.svg?v=2" alt="" width="42" height="42">
+        <span data-ayar="ad">Ada Diş Kliniği</span>
+      </a>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#sorun">Randevu</a>
+        <a href="#tedaviler">Tedaviler</a>
+        <a href="#ilk">İlk muayene</a>
+        <a href="#hekimler">Hekimler</a>
+        <a href="#ulasim">Saatler ve adres</a>
+      </nav>
+      <button type="button" class="dugme cizgili ara" data-is="telefon">Telefonla ara</button>
+    </header>
+    <div class="giris-yazi" id="ust">
+      <h1>Koltuğa oturmadan her şeyi bilin.</h1>
+      <p>Ağrıyan dişinizi gösterin, tedavinin nasıl yapıldığını izleyin, sizi karşılayacak hekimi önceden tanıyın.</p>
+      <div class="giris-is">
+        <a class="dugme dolu" href="#sorun">Ağrıyan dişi göster</a>
+        <a class="dugme cizgili" href="#hekimler">Hekimleri tanı</a>
+      </div>
+      <p class="acik-mi" id="acik-mi"></p>
+    </div>
+    <img class="giris-foto" src="/ornek/dis/img/giris.webp" srcset="/ornek/dis/img/giris-k.webp 780w, /ornek/dis/img/giris.webp 1300w" sizes="(max-width: 899px) 100vw, 50vw" alt="Işıklı mermer panelin önünde, krem rengi koltukta sırasını bekleyen bir kadın" width="1300" height="2129" fetchpriority="high">
+  </div>
 
   <main>
-    <div class="oda" id="oda">
-    <!-- Muayenehane ışığı: pencereden düşen gün ışığı ve reflektör. Yalnız süs. -->
-    <div class="oda-isik" aria-hidden="true"></div>
-    <svg class="oda-lamba" viewBox="0 0 260 200" aria-hidden="true">
-      <defs>
-        <linearGradient id="ol-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b7cfca"/></linearGradient>
-        <radialGradient id="ol-i"><stop offset="0" stop-color="#fffef2"/><stop offset=".6" stop-color="#fff3b8"/><stop offset="1" stop-color="#f2d97c"/></radialGradient>
-      </defs>
-      <path d="M262 8L190 26 140 74" fill="none" stroke="#9dbab4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M262 5L190 22 140 70" fill="none" stroke="#eef6f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="190" cy="25" r="11" fill="url(#ol-g)" stroke="#86a7a0" stroke-width="2"/>
-      <g transform="rotate(28 112 100)">
-        <rect x="42" y="66" width="140" height="62" rx="31" fill="url(#ol-g)" stroke="#86a7a0" stroke-width="2"/>
-        <rect x="56" y="104" width="112" height="20" rx="10" fill="url(#ol-i)" stroke="#c9b25c" stroke-width="1.5"/>
-        <path d="M68 77H150" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-        <rect x="24" y="90" width="22" height="12" rx="6" fill="#0e6f62"/><rect x="178" y="90" width="22" height="12" rx="6" fill="#0e6f62"/>
-      </g>
-    </svg>
     <section class="sorun" id="sorun" aria-labelledby="baslik">
-      <div class="giris">
-        <h1 id="baslik">Nereniz ağrıyor?</h1>
+      <div class="sorun-bas">
+        <h2 id="baslik">Nereniz ağrıyor?</h2>
         <p>Dişinize dokunun, ne olduğunu işaretleyin. Kliniğe göndereceğiniz randevu mesajı hazır olsun.</p>
       </div>
 
       <div class="sema-alani">
         <div class="yonler" aria-hidden="true"><span>Sizin sağınız</span><span>Sizin solunuz</span></div>
         <p class="yon-notu">Karşınızdaki bir ağza bakar gibi: sağınız ekranın solunda.</p>
-        <button type="button" class="geri" id="geri" hidden>Tüm ağza dön</button>
+        <button type="button" class="dugme cizgili geri" id="geri" hidden>Tüm ağza dön</button>
         <div class="sema" id="sema">
           <svg id="agiz" role="group" aria-label="Diş şeması. Dişler arasında ok tuşlarıyla gezin, Enter ile seçin."></svg>
           <div class="bolgeler" id="bolgeler" hidden></div>
@@ -68,8 +65,8 @@
           <p id="secim-adi" role="status">Henüz diş seçmediniz.</p>
           <p class="secim-notu" id="secim-notu" hidden></p>
           <div class="secim-isleri">
-            <button type="button" class="ikincil" id="bilmiyorum" aria-pressed="false">Hangi diş olduğundan emin değilim</button>
-            <a class="devam" id="devam" href="#sikayet" hidden>Şikayeti seç</a>
+            <button type="button" class="dugme cizgili" id="bilmiyorum" aria-pressed="false">Hangi diş olduğundan emin değilim</button>
+            <a class="dugme dolu devam" id="devam" href="#sikayet" hidden>Şikayeti seç</a>
           </div>
         </div>
       </div>
@@ -80,10 +77,6 @@
           <div class="secenekler" id="sikayetler"></div>
           <p class="hata" id="hata" role="alert" hidden></p>
         </fieldset>
-        <div class="acil">
-          <h2>Beklemeyin, acile başvurun</h2>
-          <p>Hızla büyüyen şişlik, ateş, nefes almada ya da yutmada güçlük varsa randevu beklemeden acil servise gidin veya 112'yi arayın.</p>
-        </div>
         <fieldset>
           <legend>Hangi saatler size uyar?</legend>
           <div class="secenekler">
@@ -98,200 +91,101 @@
         </div>
 
         <div class="mesaj">
-          <h2>Kliniğe gidecek mesaj</h2>
+          <h3>Kliniğe gidecek mesaj</h3>
           <p id="mesaj-metni"></p>
           <div class="mesaj-isleri">
-            <button type="submit" class="ana">WhatsApp'ta gönder</button>
-            <button type="button" class="ikincil" id="kopyala">Mesajı kopyala</button>
+            <button type="submit" class="dugme dolu">WhatsApp'ta gönder</button>
+            <button type="button" class="dugme cizgili" id="kopyala">Mesajı kopyala</button>
           </div>
           <p class="teshis">Bu bir teşhis değildir, hekim muayenede bakar.</p>
         </div>
+        <div class="acil">
+          <h3>Beklemeyin, acile başvurun</h3>
+          <p>Hızla büyüyen şişlik, ateş, nefes almada ya da yutmada güçlük varsa randevu beklemeden acil servise gidin veya 112'yi arayın.</p>
+        </div>
       </form>
     </section>
-    </div>
+
+    <figure class="oda-foto">
+      <img src="/ornek/dis/img/oda.webp" srcset="/ornek/dis/img/oda-k.webp 900w, /ornek/dis/img/oda.webp 2000w" sizes="100vw" alt="Pencereli, aydınlık muayene odasında hekimiyle konuşan bir hasta" width="2000" height="1200" loading="lazy">
+    </figure>
 
     <section class="tedaviler" id="tedaviler" aria-labelledby="t-baslik">
       <div class="bolum-basi">
         <h2 id="t-baslik">Dişinizde ne yapılacağını görün</h2>
         <p>Tedaviyi seçin, dişin kesitinde işlemin nasıl yapıldığını izleyin. Seans sayıları genellikle böyledir, sizinkini hekim muayeneden sonra söyler.</p>
       </div>
-      <div class="td-sekmeler" id="td-sekmeler" role="tablist" aria-label="Tedaviler"></div>
-      <div class="td-pano" id="td-pano" role="tabpanel">
-        <div class="td-tuval"><svg id="td-cizim" viewBox="0 0 440 470" role="img"></svg></div>
-        <div class="td-anlatim">
-          <h3 id="td-ad"></h3>
-          <p id="td-metin"></p>
-          <ol id="td-nasil"></ol>
-          <p class="td-seans"><span>Genellikle</span> <strong id="td-seans"></strong></p>
+      <div class="td-duzen">
+        <div class="td-sekmeler" id="td-sekmeler" role="tablist" aria-label="Tedaviler"></div>
+        <div class="td-pano" id="td-pano" role="tabpanel">
+          <div class="td-tuval"><svg id="td-cizim" viewBox="0 0 440 470" role="img"></svg></div>
+          <div class="td-anlatim">
+            <h3 id="td-ad"></h3>
+            <p id="td-metin"></p>
+            <ol id="td-nasil"></ol>
+            <p class="td-seans"><span>Genellikle</span> <strong id="td-seans"></strong></p>
+          </div>
         </div>
       </div>
       <noscript><p>Tedavi çizimleri için JavaScript açık olmalı.</p></noscript>
     </section>
 
+    <!-- İlk muayene: aşağı indikçe soldaki fotoğraf adıma göre değişir -->
     <section class="ilk" id="ilk" aria-labelledby="i-baslik">
-      <div class="bolum-basi">
+      <div class="ilk-foto" id="ilk-foto" aria-hidden="true"></div>
+      <div class="ilk-metin">
         <h2 id="i-baslik">İlk muayenede ne olur?</h2>
-        <p>Koltuğa oturmadan önce bilin. Bir adıma dokunun, odada nerede olduğunu gösterelim.</p>
+        <ol id="adimlar"></ol>
       </div>
-      <!-- Muayene odası çizimi. Gerçek sitede istenirse kliniğin kendi fotoğrafı konur. -->
-      <svg class="kl-sahne" id="kl-sahne" viewBox="-100 30 1200 480" data-adim="1" role="img" aria-label="Muayene odası: diş koltuğu, reflektör, pencere, röntgen ekranı ve tedavi planı ekranı">
-        <defs>
-          <linearGradient id="kl-duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbf9"/><stop offset="1" stop-color="#d4ebe4"/></linearGradient>
-          <linearGradient id="kl-zemin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4cfc7"/><stop offset="1" stop-color="#dcebe6"/></linearGradient>
-          <linearGradient id="kl-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ef"/><stop offset="1" stop-color="#eafaff"/></linearGradient>
-          <linearGradient id="kl-deri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd1b4"/><stop offset=".45" stop-color="#1f9e86"/><stop offset="1" stop-color="#0d6658"/></linearGradient>
-          <linearGradient id="kl-beyaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d6d1"/></linearGradient>
-          <linearGradient id="kl-huzme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></linearGradient>
-          <linearGradient id="kl-gunes" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-          <radialGradient id="kl-golge"><stop offset="0" stop-color="#0e3b38" stop-opacity=".32"/><stop offset="1" stop-color="#0e3b38" stop-opacity="0"/></radialGradient>
-          <radialGradient id="kl-hale"><stop offset="0" stop-color="#fff3a8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect x="-200" width="1400" height="430" fill="url(#kl-duvar)"/>
-        <rect x="-200" y="420" width="1400" height="120" fill="url(#kl-zemin)"/>
-        <path d="M-200 420H1200" stroke="#9dbdb4" stroke-width="3"/>
-        <path d="M120 540L230 420M400 540L450 420M660 540L620 420M900 540L790 420M-80 540L60 420M1120 540L970 420" stroke="#fff" stroke-width="2" opacity=".55"/>
-
-        <!-- pencere -->
-        <rect x="52" y="52" width="270" height="262" rx="8" fill="#fff"/>
-        <rect x="64" y="64" width="246" height="238" fill="url(#kl-gok)"/>
-        <circle cx="252" cy="112" r="26" fill="#fff3b0"/>
-        <path d="M64 238C110 190 150 214 184 196C230 172 270 214 310 200V302H64Z" fill="#9ccfae"/>
-        <path d="M64 270C120 232 176 276 226 254C262 240 290 252 310 246V302H64Z" fill="#5fb08a"/>
-        <path d="M112 302V250" stroke="#6d5642" stroke-width="7"/>
-        <circle cx="112" cy="234" r="28" fill="#2f8a68"/><circle cx="92" cy="250" r="18" fill="#2f8a68"/><circle cx="134" cy="248" r="20" fill="#3b9c77"/>
-        <circle cx="104" cy="228" r="5" fill="#f4a63a"/><circle cx="124" cy="242" r="5" fill="#f4a63a"/><circle cx="96" cy="254" r="4.5" fill="#f4a63a"/>
-        <path d="M187 64V302M64 150H310" stroke="#fff" stroke-width="9"/>
-        <path d="M64 70H310M64 84H310M64 98H310M64 112H310" stroke="#fff" stroke-width="5" opacity=".75"/>
-        <rect x="40" y="310" width="294" height="14" rx="4" fill="url(#kl-beyaz)"/>
-        <path d="M64 302L310 302 520 500 210 520Z" fill="url(#kl-gunes)" opacity=".7"/>
-
-        <!-- saksı -->
-        <g>
-          <path d="M70 420C40 370 48 338 76 330C86 360 84 392 74 420Z" fill="#2f8a68"/>
-          <path d="M76 420C70 350 98 320 122 322C118 366 100 400 80 420Z" fill="#3fa881"/>
-          <path d="M78 424C104 376 132 372 150 382C132 406 106 422 80 426Z" fill="#226e54"/>
-          <path d="M46 420H112L102 482H56Z" fill="url(#kl-beyaz)"/>
-        </g>
-
-        <!-- dolap -->
-        <rect x="360" y="318" width="190" height="104" rx="8" fill="url(#kl-beyaz)"/>
-        <rect x="354" y="308" width="202" height="16" rx="5" fill="#0e5b50"/>
-        <path d="M423 332V414M487 332V414" stroke="#a7c4bc" stroke-width="2.5"/>
-        <path d="M400 362H413M433 362H446M497 362H510" stroke="#4f7f76" stroke-width="5" stroke-linecap="round"/>
-        <rect x="380" y="272" width="22" height="36" rx="6" fill="#fff" stroke="#9dbab4"/><rect x="410" y="284" width="30" height="24" rx="5" fill="#7fd6c2"/>
-
-        <!-- röntgen ekranı -->
-        <g class="kl-film">
-          <rect x="612" y="70" width="250" height="150" rx="12" fill="#1c2f33"/>
-          <rect class="kl-ekran" x="622" y="80" width="230" height="130" rx="6" fill="#0b1b20"/>
-          <g class="kl-rontgen" fill="none" stroke="#cfeff2" stroke-width="2" stroke-linejoin="round">
-            <path d="M634 128C670 164 804 164 840 128M634 168C670 132 804 132 840 168" opacity=".35" stroke-width="10"/>
-            <path d="M652 104l4 26h12l4-26zM678 108l4 30h12l4-30zM704 110l5 34h12l5-34zM734 110l5 34h12l5-34zM766 110l4 34h12l5-34zM795 108l4 30h12l4-30zM821 104l4 26h12l4-26z"/>
-            <path d="M652 190l4-26h12l4 26M678 188l4-30h12l4 30M704 186l5-34h12l5 34M734 186l5-34h12l5 34M766 186l4-34h12l5 34M795 188l4-30h12l4 30M821 190l4-26h12l4 26"/>
-          </g>
-        </g>
-
-        <!-- plan ekranı -->
-        <g class="kl-plan">
-          <path d="M902 420V334" stroke="#7fa39b" stroke-width="10"/>
-          <ellipse cx="902" cy="424" rx="44" ry="9" fill="#8fb0a8"/>
-          <rect x="832" y="236" width="140" height="106" rx="12" fill="#1c2f33"/>
-          <rect class="kl-ekran" x="840" y="244" width="124" height="90" rx="6" fill="#e9f8f4"/>
-          <path d="M852 264l5 5 9-10M852 288l5 5 9-10M852 312l5 5 9-10" fill="none" stroke="#168a72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M876 264H950M876 288H938M876 312H946" stroke="#0e3b38" stroke-width="6" stroke-linecap="round" opacity=".75"/>
-        </g>
-
-        <!-- reflektör kolu -->
-        <path d="M566 388V150L520 66 454 110" fill="none" stroke="#86a7a0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M563 386V150L520 70 456 113" fill="none" stroke="#f2f9f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="566" cy="150" r="11" fill="url(#kl-beyaz)" stroke="#86a7a0" stroke-width="2"/><circle cx="520" cy="68" r="11" fill="url(#kl-beyaz)" stroke="#86a7a0" stroke-width="2"/>
-        <!-- hasta koltuğu -->
-        <ellipse cx="548" cy="482" rx="230" ry="30" fill="url(#kl-golge)"/>
-        <path d="M482 468C486 448 500 438 520 434H590C612 438 628 450 636 468C640 478 632 484 620 484H496C484 484 480 478 482 468Z" fill="url(#kl-beyaz)" stroke="#9dbab4" stroke-width="2"/>
-        <path d="M526 440L532 388H578L590 440Z" fill="url(#kl-beyaz)" stroke="#9dbab4" stroke-width="2"/>
-        <path d="M430 372C470 388 540 398 620 390L720 420C730 424 734 420 732 414L640 372C560 380 480 368 436 346Z" fill="#dfeeea" stroke="#9dbab4" stroke-width="2"/>
-        <!-- oturak ve ayaklık -->
-        <path d="M434 352C436 332 452 326 470 332C520 348 562 348 610 340C640 334 668 352 700 374L750 402C764 410 764 428 750 432C740 436 728 434 716 428L642 388C600 396 500 394 452 378C438 374 434 364 434 352Z" fill="url(#kl-deri)"/>
-        <path d="M456 340C516 362 570 362 616 353C644 350 666 366 694 384L746 412" fill="none" stroke="#a8f0df" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-        <!-- sırtlık -->
-        <path d="M470 372C440 380 420 370 406 346L338 236C326 216 334 204 348 198C364 192 376 198 386 214L452 316C462 330 482 336 496 340C506 356 494 366 470 372Z" fill="url(#kl-deri)"/>
-        <path d="M356 210L432 328C444 346 462 352 484 350" fill="none" stroke="#a8f0df" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-        <rect x="298" y="160" width="62" height="42" rx="20" transform="rotate(36 329 181)" fill="url(#kl-deri)"/>
-        <path d="M344 196L352 208" stroke="#8aa9a2" stroke-width="10"/>
-        <path d="M442 306C480 306 520 316 540 326" fill="none" stroke="#eef6f4" stroke-width="15" stroke-linecap="round"/>
-        <path d="M530 326L524 348" stroke="#9dbab4" stroke-width="7"/>
-
-        <!-- reflektör ışığı -->
-        <path class="kl-huzme" d="M404 146L466 136 500 340 350 250Z" fill="url(#kl-huzme)"/>
-        <circle class="kl-hale" cx="434" cy="140" r="78" fill="url(#kl-hale)"/>
-        <g transform="rotate(-14 432 128)">
-          <rect x="384" y="104" width="100" height="44" rx="22" fill="url(#kl-beyaz)" stroke="#86a7a0" stroke-width="2"/>
-          <rect class="kl-ampul" x="394" y="134" width="80" height="14" rx="7" fill="#fdeea0"/>
-          <path d="M402 113H456" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-        </g>
-
-        <!-- alet tepsisi -->
-        <path d="M566 300H676V264" fill="none" stroke="#86a7a0" stroke-width="8" stroke-linejoin="round"/>
-        <path d="M626 264H736L728 278H634Z" fill="url(#kl-beyaz)" stroke="#86a7a0" stroke-width="2"/>
-        <path d="M646 258L690 250M662 262L718 254" stroke="#5f7d80" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="694" cy="249" r="6" fill="#cfe6e8" stroke="#5f7d80" stroke-width="2.5"/>
-        <path d="M708 262L712 240H726L722 262Z" fill="#7fd6c2"/>
-
-        <!-- hekim taburesi -->
-        <ellipse cx="290" cy="478" rx="66" ry="11" fill="url(#kl-golge)"/>
-        <path d="M290 420V466M252 478L290 462L330 478" fill="none" stroke="#7fa39b" stroke-width="9" stroke-linecap="round"/>
-        <rect x="248" y="398" width="86" height="28" rx="14" fill="url(#kl-deri)"/>
-
-        <!-- konuşma balonları -->
-        <g class="kl-konus">
-          <path d="M366 122c0-30-28-46-64-46s-64 16-64 46 28 46 64 46c9 0 18-1 26-4l32 16-10-27c10-8 16-19 16-31z" fill="#fff" stroke="#0e3b38" stroke-width="3"/>
-          <circle cx="276" cy="122" r="7" fill="#168a72"/><circle cx="302" cy="122" r="7" fill="#168a72"/><circle cx="328" cy="122" r="7" fill="#168a72"/>
-          <path d="M250 300c0-22 22-36 52-36s52 14 52 36-22 36-52 36c-6 0-12-1-18-2l-24 16 6-24c-10-7-16-16-16-26z" fill="#0e3b38"/>
-          <path d="M280 293H326M280 309H312" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <ol id="adimlar"></ol>
     </section>
 
     <section class="hekimler" id="hekimler" aria-labelledby="h-baslik">
-      <h2 id="h-baslik">Hekimlerimiz</h2>
-      <!-- Gerçek sitede fotoğraf gelir: baş harfli çerçevenin yerine klinikte, doğal ışıkta çekilmiş portre. -->
+      <h2 id="h-baslik">Sizi karşılayacak hekimler</h2>
       <ul id="hekim-listesi"></ul>
     </section>
 
     <section class="ulasim" id="ulasim" aria-labelledby="u-baslik">
-      <div>
-        <h2 id="u-baslik">Saatler</h2>
-        <table><tbody id="saatler"></tbody></table>
-      </div>
-      <div>
-        <h2>Adres ve ulaşım</h2>
-        <address data-ayar="adres"></address>
-        <dl id="yollar"></dl>
-        <div class="mesaj-isleri">
-          <button type="button" class="ana" data-is="harita">Yol tarifi al</button>
-          <button type="button" class="ikincil" data-is="telefon">Telefonla ara</button>
-          <button type="button" class="ikincil" data-is="eposta">E-posta yaz</button>
+      <figure class="ulasim-foto">
+        <img src="/ornek/dis/img/bekleme.webp" alt="Bekleme alanı: zeytin ağacı ve ahşap ayaklı koltuklar" width="1200" height="533" loading="lazy">
+      </figure>
+      <div class="ulasim-ic">
+        <div>
+          <h2 id="u-baslik">Saatler</h2>
+          <table><tbody id="saatler"></tbody></table>
+        </div>
+        <div>
+          <h2>Adres ve ulaşım</h2>
+          <address data-ayar="adres"></address>
+          <dl id="yollar"></dl>
+          <div class="mesaj-isleri">
+            <button type="button" class="dugme dolu" data-is="harita">Yol tarifi al</button>
+            <button type="button" class="dugme cizgili" data-is="telefon">Telefonla ara</button>
+            <button type="button" class="dugme cizgili" data-is="eposta">E-posta yaz</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
+    <div>
+      <p class="alt-ad" data-ayar="ad"></p>
+      <p data-ayar="telefon"></p>
+    </div>
     <nav aria-label="Alt menü">
+      <a href="#sorun">Randevu</a>
       <a href="#tedaviler">Tedaviler</a>
       <a href="#ilk">İlk muayene</a>
       <a href="#hekimler">Hekimler</a>
       <a href="#ulasim">Saatler ve adres</a>
     </nav>
-    <p><strong data-ayar="ad"></strong> <span data-ayar="telefon"></span></p>
-    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
+    <p class="alt-not">Fotoğraflar temsilidir. Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
   </footer>
 
-  <script src="/ornek/dis/ayar.js?v=2"></script>
+  <script src="/ornek/dis/ayar.js?v=3"></script>
   <script src="/ornek/dis/temel.js?v=1"></script>
-  <script src="/ornek/dis/sablon.js?v=2"></script>
-  <script src="/ornek/dis/tedavi.js?v=1"></script>
-    <script src="/js/sayac.js?v=1"></script>
-  </body>
+  <script src="/ornek/dis/sablon.js?v=3"></script>
+  <script src="/ornek/dis/tedavi.js?v=2"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
 </html>

@@ -45,10 +45,11 @@ window.AYAR = {
     { baslik: "Asansör", metin: "Binada asansör vardır. Tekerlekli sandalye ile gelecekseniz önceden haber verin." }
   ],
 
-  // Portre yerine baş harfler gösterilir, gerçek sitede fotoğraf gelir. gunler: 1 Pazartesi ... 6 Cumartesi
+  // foto: dikey portre (4:5). Örnekteki kişiler stok fotoğraftır, gerçek sitede hekimin kendi fotoğrafı konur.
+  // gunler: 1 Pazartesi ... 6 Cumartesi
   hekimler: [
-    { ad: "Dt. Elif Karataş", harf: "EK", metin: "Dolgu, kanal tedavisi ve çocuk muayenesiyle ilgilenir.", gunler: [1, 2, 4, 5, 6] },
-    { ad: "Dt. Mert Aksoy", harf: "MA", metin: "Diş çekimi, implant ve kaplama işleriyle ilgilenir.", gunler: [1, 3, 4, 5] }
+    { ad: "Dt. Elif Karataş", foto: "/ornek/dis/img/hekim-1.webp", metin: "Dolgu, kanal tedavisi ve çocuk muayenesiyle ilgilenir.", gunler: [1, 2, 4, 5, 6] },
+    { ad: "Dt. Mert Aksoy", foto: "/ornek/dis/img/hekim-2.webp", metin: "Diş çekimi, implant ve kaplama işleriyle ilgilenir.", gunler: [1, 3, 4, 5] }
   ],
 
   // Fiyat yazmayın (yukarıdaki mevzuat notu). Seans sayıları "genellikle" anlamındadır.
@@ -78,9 +79,9 @@ window.AYAR = {
 
   // Sıralı anlatım: ilk gelişte olanlar
   ilkMuayene: [
-    { baslik: "Konuşuruz", metin: "Neyin, ne zamandır rahatsız ettiğini anlatırsınız. Kullandığınız ilaçları ve hastalıklarınızı söyleyin." },
-    { baslik: "Bakarız", metin: "Hekim yalnız söylediğiniz dişe değil, bütün ağza bakar." },
-    { baslik: "Gerekirse film", metin: "Gözle görülmeyen yer için röntgen istenebilir. Hamileyseniz baştan söyleyin." },
-    { baslik: "Planı anlatırız", metin: "Ne yapılacağını, kaç seans süreceğini ve seçeneklerinizi dinler, sonra karar verirsiniz." }
+    { foto: "/ornek/dis/img/adim-1.webp", baslik: "Konuşuruz", metin: "Neyin, ne zamandır rahatsız ettiğini anlatırsınız. Kullandığınız ilaçları ve hastalıklarınızı söyleyin." },
+    { foto: "/ornek/dis/img/adim-2.webp", baslik: "Bakarız", metin: "Hekim yalnız söylediğiniz dişe değil, bütün ağza bakar." },
+    { foto: "/ornek/dis/img/adim-3.webp", baslik: "Gerekirse film", metin: "Gözle görülmeyen yer için röntgen istenebilir. Hamileyseniz baştan söyleyin." },
+    { foto: "/ornek/dis/img/adim-4.webp", baslik: "Planı anlatırız", metin: "Ne yapılacağını, kaç seans süreceğini ve seçeneklerinizi dinler, sonra karar verirsiniz." }
   ]
 };

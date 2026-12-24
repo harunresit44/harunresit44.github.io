@@ -1,5 +1,5 @@
 /* Yazı tipleri klasörden sunulur. Lisans: SIL OFL 1.1 (font/OFL.txt) */
-@font-face { font-family: "Fraunces"; font-weight: 900; font-display: swap; src: url("font/fraunces-latin-900.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
-@font-face { font-family: "Fraunces"; font-weight: 900; font-display: swap; src: url("font/fraunces-latin-ext-900.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
-@font-face { font-family: "Cabin"; font-weight: 400 600; font-display: swap; src: url("font/cabin-latin-degisken.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
-@font-face { font-family: "Cabin"; font-weight: 400 600; font-display: swap; src: url("font/cabin-latin-ext-degisken.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url("font/young-serif-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url("font/young-serif-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
+@font-face { font-family: "Albert Sans"; font-weight: 400 700; font-display: swap; src: url("font/albert-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+20BA; }
+@font-face { font-family: "Albert Sans"; font-weight: 400 700; font-display: swap; src: url("font/albert-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC; }
