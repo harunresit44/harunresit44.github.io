@@ -9,13 +9,13 @@ I18N.pages = {
   "web": {
     "tr": {
       "docTitle": "Malatya Web Sitesi Tasarımı ve Yaptırma | Harun Reşit Karaca",
-      "docDescription": "Malatya'da işletme, esnaf ve serbest meslek için web sitesi tasarımı. Diş kliniği, restoran, kuaför, toptancı gibi on üç örneği gez, sürecin nasıl ilerlediğini gör.",
+      "docDescription": "Malatya'da işletme, esnaf ve serbest meslek için web sitesi tasarımı. Diş kliniği, restoran, kuaför, toptancı gibi on yedi örneği gez, sürecin nasıl ilerlediğini gör.",
       "whatsappText": "Merhaba Harun Bey, web sitesi yaptırmak istiyorum.",
       "mailSubject": "Web sitesi yaptırmak istiyorum"
     },
     "en": {
       "docTitle": "Website Design in Malatya | Harun Reşit Karaca",
-      "docDescription": "Websites for businesses and professionals in Malatya and across Türkiye. Explore thirteen samples, from a café to an estate agent, and see how the process works.",
+      "docDescription": "Websites for businesses and professionals in Malatya and across Türkiye. Explore seventeen samples, from a café to an estate agent, and see how the process works.",
       "whatsappText": "Hello Harun, I would like a website.",
       "mailSubject": "I would like a website"
     }
@@ -92,6 +92,18 @@ Object.assign(I18N.en, {
   "web.o13t": "Vet clinic",
   "web.o13d": "Pick your pet, tap where it hurts and the booking message writes itself.",
   "web.o13l": "Visit the vet site",
+  "web.o14t": "Home repairs",
+  "web.o14d": "Tap the trouble spot in the house, pick the job and your message is ready.",
+  "web.o14l": "Visit the home repairs site",
+  "web.o15t": "Machine shop",
+  "web.o15d": "Enter the part's sizes, watch the drawing take shape and ask for a quote.",
+  "web.o15l": "Visit the machine shop site",
+  "web.o16t": "Hair and beauty",
+  "web.o16d": "Drag the scissors to see how much comes off, then pick a time.",
+  "web.o16l": "Visit the beauty salon site",
+  "web.o17t": "Local eatery",
+  "web.o17d": "Every dish you pick lands on the table, then you book it.",
+  "web.o17l": "Visit the eatery site",
   "web.ct": "What is your business?",
   "web.cd": "If it is not here, that is fine. Tell me about it and we can talk through what your site should be.",
   "web.gercek": "This one is real, and it is online",

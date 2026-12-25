@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaylım Makine (örnek sanayi sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek sanayi sitesi. Yaylım Makine gerçek bir işletme değildir." />
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#1b1e21">
+  <link rel="icon" href="/ornek/sanayi/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/sanayi/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/sanayi/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/sanayi/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#ciz">Ölçü girmeye geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#ciz">
+      <img src="/ornek/sanayi/favicon.svg?v=1" alt="" width="36" height="36">
+      <span data-ayar="ad">Yaylım Makine</span>
+    </a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#malzemeler">Malzemeler</a>
+      <a href="#isler">Yaptığımız işler</a>
+      <a href="#tezgahlar">Makine parkı</a>
+      <a href="#yol">Çalışma biçimi</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <button type="button" class="dugme cizgili" data-is="telefon">Telefonla ara</button>
+  </header>
+
+  <main>
+    <section class="ciz" id="ciz" aria-labelledby="baslik">
+      <div class="giris">
+        <h1 id="baslik">Ölçüsünü verin, resmini çizelim.</h1>
+        <p data-ayar="tanitim"></p>
+      </div>
+      <noscript><p class="js-yok">Çizim aracı için tarayıcınızda JavaScript açık olmalı. Teklif için bizi arayabilirsiniz.</p></noscript>
+
+      <fieldset class="bicimler">
+        <legend>Parçanın biçimi</legend>
+        <div id="bicim-sec"></div>
+      </fieldset>
+
+      <div class="atolye">
+        <div class="resim" id="resim">
+          <svg id="teknik" role="img" aria-label="Teknik resim"></svg>
+        </div>
+
+        <form class="olculer" id="olculer" novalidate>
+          <h2>Ölçüler <small>milimetre</small></h2>
+          <div id="alanlar"></div>
+          <p class="uyari" id="uyari" role="status"></p>
+          <div class="alan">
+            <label for="malzeme">Malzeme</label>
+            <select id="malzeme"></select>
+            <span class="ipucu" id="malzeme-notu"></span>
+          </div>
+          <div class="alan">
+            <label for="adet">Adet</label>
+            <input id="adet" type="text" inputmode="numeric" autocomplete="off" value="1">
+          </div>
+        </form>
+
+        <dl class="antet" id="antet"></dl>
+
+        <figure class="gorunum">
+          <canvas id="golge" tabindex="0" role="img" aria-label="Parçanın gölgeli görünüşü. Ok tuşlarıyla çevirin."></canvas>
+          <figcaption>
+            <span id="golge-not">Sürükleyerek ya da ok tuşlarıyla çevirin.</span>
+            <button type="button" id="bakis">İlk açıya dön</button>
+          </figcaption>
+          <p class="agirlik"><span>Yaklaşık ağırlık</span> <output id="agirlik"></output> <span id="agirlik-toplam"></span></p>
+        </figure>
+      </div>
+
+      <div class="teklif" aria-labelledby="teklif-baslik">
+        <div class="teklif-sol">
+          <h2 id="teklif-baslik">Teklif isteği</h2>
+          <p>Birden fazla parça varsa her birini listeye ekleyin, hepsi tek mesajda gitsin.</p>
+          <button type="button" class="dugme cizgili" id="ekle">Bu parçayı listeye ekle</button>
+          <ul class="liste" id="liste" aria-label="Listedeki parçalar"></ul>
+          <div class="alan">
+            <label for="not">Not (tolerans, yüzey, diş, boya)</label>
+            <textarea id="not" rows="3" maxlength="300"></textarea>
+          </div>
+          <div class="alan">
+            <label for="kimden">Adınız ve firmanız (isterseniz)</label>
+            <input id="kimden" type="text" autocomplete="organization" maxlength="80">
+          </div>
+        </div>
+        <div class="teklif-sag">
+          <h3>Gidecek mesaj</h3>
+          <p class="liste-notu" id="liste-notu" hidden>Ekrandaki parça listede değil.</p>
+          <pre id="mesaj" tabindex="0" aria-label="Gidecek mesaj"></pre>
+          <div class="dugmeler">
+            <button type="button" class="dugme ana" id="gonder-wa">WhatsApp'tan teklif iste</button>
+            <button type="button" class="dugme cizgili" id="gonder-eposta">E-postayla iste</button>
+            <button type="button" class="dugme cizgili" id="kopyala">Mesajı kopyala</button>
+          </div>
+          <p class="ipucu">Bu çizim teklif isteği içindir, imalat resmi yerine geçmez. Fiyat ve termin teklifte yazılır.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="malzemeler" id="malzemeler" aria-labelledby="m-baslik">
+      <h2 id="m-baslik">Malzemeler</h2>
+      <table>
+        <thead><tr><th scope="col">Malzeme</th><th scope="col">Yoğunluk</th><th scope="col">Nerede kullanılır</th></tr></thead>
+        <tbody id="malzeme-tablo"></tbody>
+      </table>
+    </section>
+
+    <section class="isler" id="isler" aria-labelledby="i-baslik">
+      <h2 id="i-baslik">Yaptığımız işler</h2>
+      <dl id="is-listesi"></dl>
+    </section>
+
+    <section class="tezgahlar" id="tezgahlar" aria-labelledby="p-baslik">
+      <h2 id="p-baslik">Makine parkı</h2>
+      <!-- Gerçek işte: tezgâhların atölyede, gündüz ışığında çekilmiş fotoğrafları buraya konabilir. -->
+      <ul id="tezgah-listesi"></ul>
+    </section>
+
+    <section class="yol" id="yol" aria-labelledby="y-baslik">
+      <h2 id="y-baslik">Sipariş nasıl yürür?</h2>
+      <ol id="adimlar"></ol>
+      <dl class="kosullar">
+        <div id="adet-kutu"><dt>Adet</dt><dd data-ayar="adetBilgisi"></dd></div>
+        <div id="termin-kutu"><dt>Termin</dt><dd data-ayar="terminBilgisi"></dd></div>
+      </dl>
+    </section>
+
+    <section class="belgeler" id="belgeler" aria-labelledby="b-baslik">
+      <h2 id="b-baslik">Belgeler</h2>
+      <ul id="belge-listesi"></ul>
+    </section>
+
+    <section class="resim-yolla" aria-labelledby="r-baslik">
+      <div>
+        <h2 id="r-baslik">Teknik resminiz hazır mı?</h2>
+        <p>Buradaki biçimlere uymayan parçalar için resmi doğrudan gönderin. PDF, DXF, STEP ya da ölçüleri yazılı bir fotoğraf yeterli.</p>
+      </div>
+      <ul>
+        <li>Malzeme ve adet</li>
+        <li>Varsa tolerans, yüzey işlemi, ısıl işlem</li>
+        <li>İstediğiniz teslim tarihi</li>
+      </ul>
+      <div class="dugmeler">
+        <button type="button" class="dugme ana" id="resim-eposta">Resmi e-postayla gönder</button>
+        <button type="button" class="dugme cizgili" id="resim-wa">WhatsApp'tan gönder</button>
+      </div>
+      <p class="ek-notu">Dosyayı açılan mesaja siz eklersiniz.</p>
+    </section>
+
+    <section class="iletisim" id="iletisim" aria-labelledby="c-baslik">
+      <div>
+        <h2 id="c-baslik">Atölye</h2>
+        <address data-ayar="adres"></address>
+        <div class="dugmeler">
+          <button type="button" class="dugme ana" data-is="telefon">Telefonla ara</button>
+          <button type="button" class="dugme cizgili" data-is="harita">Yol tarifi al</button>
+          <button type="button" class="dugme cizgili" data-is="eposta">E-posta yaz</button>
+        </div>
+      </div>
+      <div>
+        <h3>Çalışma saatleri</h3>
+        <table><tbody id="saatler"></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Alt menü">
+      <a href="#malzemeler">Malzemeler</a>
+      <a href="#isler">Yaptığımız işler</a>
+      <a href="#tezgahlar">Makine parkı</a>
+      <a href="#yol">Çalışma biçimi</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <p><strong data-ayar="ad"></strong> <span data-ayar="telefon"></span></p>
+    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi uygulamanızdan gider.</p>
+  </footer>
+
+  <script src="/ornek/sanayi/ayar.js?v=1"></script>
+  <script src="/ornek/sanayi/temel.js?v=1"></script>
+  <script src="/ornek/sanayi/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

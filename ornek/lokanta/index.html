@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dut Altı Lokantası (örnek lokanta sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek lokanta sitesi. Dut Altı Lokantası gerçek bir işletme değildir." />
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f3f4f1">
+  <link rel="icon" href="/ornek/lokanta/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/lokanta/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/lokanta/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/lokanta/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#menu">Menüye geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#kur">
+      <img src="/ornek/lokanta/favicon.svg?v=1" alt="" width="40" height="40">
+      <span data-ayar="ad"></span>
+    </a>
+    <p class="durum" id="durum"></p>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#menu">Menü</a>
+      <a href="#ayirt">Yer ayırt</a>
+      <a href="#yer">Saatler ve adres</a>
+    </nav>
+    <button type="button" class="ikincil ara" data-is="telefon">Ara</button>
+  </header>
+
+  <main>
+    <div class="sofra" id="kur">
+      <div class="giris">
+        <h1>Masayı kurun</h1>
+        <p>Kaç kişi olduğunuzu seçin, menüden istediklerinizi masaya koyun. Yer ayırtmak için yemek seçmek şart değil.</p>
+      </div>
+
+      <section class="sahne" id="sahne" aria-labelledby="sahne-baslik">
+        <h2 class="gizli" id="sahne-baslik">Masanız</h2>
+        <div class="sahne-ust">
+          <div class="kisi" id="kisi" role="group" aria-label="Kişi sayısı">
+            <button type="button" id="azalt" aria-label="Bir kişi eksilt">&#8722;</button>
+            <p id="kisi-yazi" role="status"></p>
+            <button type="button" id="artir" aria-label="Bir kişi ekle">+</button>
+          </div>
+          <button type="button" class="temizle" id="temizle" hidden>Masayı boşalt</button>
+        </div>
+        <div class="tezgah" id="tezgah">
+          <div class="masa" id="masa">
+            <svg id="masa-cizim" aria-hidden="true" focusable="false"></svg>
+            <div id="tabaklar" role="group" aria-label="Masadaki yemekler. Bir tabağa basarsanız bir tanesi kalkar."></div>
+          </div>
+        </div>
+        <p class="sahne-not" id="sahne-not" role="status"></p>
+        <noscript><p class="sahne-not">Masayı kurmak için tarayıcınızda JavaScript açık olmalı. Yer ayırtmak için bizi arayın.</p></noscript>
+      </section>
+
+      <section class="menu" id="menu" aria-labelledby="menu-baslik">
+        <h2 id="menu-baslik">Menü</h2>
+        <p class="menu-not" id="menu-not"></p>
+        <div id="gunun"></div>
+        <nav class="bolum-atla" id="bolum-atla" aria-label="Menü bölümleri"></nav>
+        <div id="liste"></div>
+      </section>
+    </div>
+
+    <section class="ayirt" id="ayirt" aria-labelledby="ayirt-baslik">
+      <form id="form" novalidate>
+        <h2 id="ayirt-baslik">Yer ayırtın</h2>
+        <fieldset class="tur" id="tur" hidden>
+          <legend>Ne istiyorsunuz?</legend>
+          <div class="secenekler">
+            <label><input type="radio" name="tur" value="masa" checked><span>Masada yiyeceğim</span></label>
+            <label><input type="radio" name="tur" value="paket"><span>Paket istiyorum</span></label>
+          </div>
+        </fieldset>
+        <p class="paket-kosulu" id="paket-kosulu" hidden></p>
+
+        <div id="masa-alanlari">
+          <fieldset id="gun-alani">
+            <legend>Hangi gün?</legend>
+            <div class="secenekler gunler" id="gunler"></div>
+          </fieldset>
+          <div class="alan" id="saat-alani">
+            <label for="saat">Saat kaçta?</label>
+            <select id="saat"></select>
+          </div>
+        </div>
+        <div class="alan" id="adres-alani" hidden>
+          <label for="adres">Teslim adresi</label>
+          <textarea id="adres" rows="2" maxlength="200" autocomplete="street-address" aria-describedby="hata"></textarea>
+        </div>
+        <div class="alan">
+          <label for="isim">Adınız</label>
+          <input id="isim" type="text" autocomplete="name" maxlength="60" aria-describedby="hata">
+        </div>
+        <div class="alan">
+          <label for="not">Alerjiniz ya da notunuz varsa yazın</label>
+          <textarea id="not" rows="2" maxlength="200"></textarea>
+        </div>
+      </form>
+
+      <div class="adisyon">
+        <h3>Gidecek mesaj</h3>
+        <p id="mesaj-metni"></p>
+        <p class="hata" id="hata" role="alert" hidden></p>
+        <div class="isler">
+          <button type="submit" class="ana" form="form">WhatsApp'ta gönder</button>
+          <button type="button" class="ikincil" id="kopyala">Mesajı kopyala</button>
+        </div>
+        <p class="kucuk" id="kesinlesir">Masanız, size dönüş yapıldığında kesinleşir.</p>
+      </div>
+    </section>
+
+    <section class="bilgi" id="bilgi" aria-labelledby="bilgi-baslik">
+      <h2 id="bilgi-baslik">Gelmeden bilin</h2>
+      <dl id="bilgiler"></dl>
+    </section>
+
+    <section class="yer" id="yer" aria-labelledby="yer-baslik">
+      <div>
+        <h2 id="yer-baslik">Saatler</h2>
+        <table><tbody id="saatler"></tbody></table>
+      </div>
+      <div>
+        <h2>Neredeyiz</h2>
+        <address data-ayar="adres"></address>
+        <!-- Gerçek işte: adresin altına dükkanın kapısının gündüz çekilmiş bir fotoğrafı. -->
+        <div class="isler">
+          <button type="button" class="ana" data-is="harita">Yol tarifi al</button>
+          <button type="button" class="ikincil" data-is="telefon">Telefonla ara</button>
+          <button type="button" class="ikincil" data-is="eposta">E-posta yaz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong data-ayar="ad"></strong> <span data-ayar="telefon"></span></p>
+    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
+  </footer>
+
+  <div class="cubuk" id="cubuk" hidden>
+    <p id="cubuk-yazi"></p>
+    <a class="cubuk-masa" href="#sahne">Masayı gör</a>
+    <a class="cubuk-git" href="#ayirt">Yer ayırt</a>
+  </div>
+
+  <script src="/ornek/lokanta/ayar.js?v=1"></script>
+  <script src="/ornek/lokanta/temel.js?v=1"></script>
+  <script src="/ornek/lokanta/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

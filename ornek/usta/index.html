@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Çınarlı Ev Servisi (örnek ev hizmetleri sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek ev hizmetleri sitesi. Çınarlı Ev Servisi gerçek bir işletme değildir." />
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/ornek/usta/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/usta/font.css?v=1">
+  <link rel="stylesheet" href="/ornek/usta/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/usta/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#isler">İş listesine geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#ust">
+      <img src="/ornek/usta/favicon.svg?v=1" alt="" width="40" height="40">
+      <span data-ayar="ad">Çınarlı Ev Servisi</span>
+    </a>
+    <p class="durum" id="durum"></p>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#semtler">Geldiğimiz yerler</a>
+      <a href="#yurur">Nasıl yürür</a>
+      <a href="#yer">Saatler ve adres</a>
+    </nav>
+    <div class="ust-isler">
+      <button type="button" class="ana" data-is="telefon">Ara <span class="ust-no" data-ayar="telefon"></span></button>
+    </div>
+  </header>
+
+  <main id="ust">
+    <div class="giris">
+      <h1>Evde ne oldu?</h1>
+      <p>İş olan yere dokunun, listeden seçin. Sonunda WhatsApp mesajınız hazır olur.</p>
+      <ul class="cevaplar" id="cevaplar"></ul>
+    </div>
+
+    <div class="atolye">
+      <section class="sahne" id="sahne" aria-labelledby="sahne-baslik">
+        <h2 class="gizli" id="sahne-baslik">Evin kesiti</h2>
+        <div class="ev-kutu" id="ev-kutu">
+          <svg id="ev" viewBox="0 0 800 800" aria-hidden="true" focusable="false"></svg>
+          <div class="noktalar" id="noktalar"></div>
+          <button type="button" class="geri" id="geri" hidden>Bütün ev</button>
+        </div>
+        <div class="odalar" id="odalar" role="group" aria-label="Evin bölümleri"></div>
+        <p class="sahne-not" id="sahne-not" role="status"></p>
+        <noscript><p class="sahne-not">Evden seçim yapmak için tarayıcınızda JavaScript açık olmalı. Bizi arayabilirsiniz.</p></noscript>
+      </section>
+
+      <div class="panel">
+        <ul class="cevaplar dar" id="cevaplar-dar" aria-label="Kısa bilgiler"></ul>
+        <section class="isler-bolumu" id="isler" aria-labelledby="isler-baslik" tabindex="-1">
+          <h2 id="isler-baslik">Evin geneli</h2>
+          <p class="fiyat-not" id="fiyat-not" hidden></p>
+          <div id="is-listesi"></div>
+        </section>
+
+        <section class="gonder" id="gonder" aria-labelledby="gonder-baslik">
+          <h2 id="gonder-baslik">Ne zaman, nereye?</h2>
+          <form id="form" novalidate>
+            <fieldset>
+              <legend>Ne kadar acil?</legend>
+              <div class="secenekler">
+                <label><input type="radio" name="acil" value="bugun"><span>Bugün</span></label>
+                <label><input type="radio" name="acil" value="hafta" checked><span>Bu hafta</span></label>
+                <label><input type="radio" name="acil" value="acelesiz"><span>Acelesi yok</span></label>
+              </div>
+            </fieldset>
+            <div class="alan" id="semt-alani">
+              <label for="semt" id="semt-etiket">Semt ya da mahalle</label>
+              <select id="semt" hidden></select>
+              <input id="semt-yaz" type="text" autocomplete="address-level3" maxlength="60" aria-labelledby="semt-etiket">
+              <p class="hata" id="semt-hata" hidden></p>
+            </div>
+            <fieldset>
+              <legend>Nasıl bir yer?</legend>
+              <div class="secenekler">
+                <label><input type="radio" name="tur" value="daire" checked><span>Daire</span></label>
+                <label><input type="radio" name="tur" value="mustakil"><span>Müstakil ev</span></label>
+                <label><input type="radio" name="tur" value="isyeri"><span>İş yeri</span></label>
+              </div>
+            </fieldset>
+            <div class="kat-satiri" id="kat-alani">
+              <div class="alan">
+                <label for="kat">Kaçıncı kat?</label>
+                <select id="kat"></select>
+              </div>
+              <label class="kutucuk"><input type="checkbox" id="asansor"><span>Asansör var</span></label>
+            </div>
+            <div class="alan">
+              <label for="not">Eklemek istediğiniz</label>
+              <textarea id="not" rows="2" maxlength="300"></textarea>
+            </div>
+            <label class="kutucuk"><input type="checkbox" id="foto"><span>WhatsApp'ta fotoğraf ekleyeceğim</span></label>
+          </form>
+          <div class="mesaj">
+            <h3>Gidecek mesaj</h3>
+            <p id="mesaj-metni"></p>
+            <p class="hata" id="hata" role="alert" hidden></p>
+            <div class="dugmeler">
+              <button type="submit" class="ana" form="form">WhatsApp'ta gönder</button>
+              <button type="button" class="ikincil" id="kopyala">Mesajı kopyala</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="once" id="once" aria-labelledby="once-baslik" hidden>
+      <h2 id="once-baslik">Usta gelmeden önce yapılacaklar</h2>
+      <div id="once-liste"></div>
+    </section>
+
+    <section class="semtler" id="semtler" aria-labelledby="semtler-baslik">
+      <div>
+        <h2 id="semtler-baslik">Geldiğimiz yerler</h2>
+        <p id="semt-not"></p>
+      </div>
+      <ul id="semt-listesi"></ul>
+    </section>
+
+    <section class="yurur" id="yurur" aria-labelledby="yurur-baslik">
+      <h2 id="yurur-baslik">İş nasıl yürür?</h2>
+      <ol id="adimlar"></ol>
+      <p class="ucret" id="ucret" hidden></p>
+    </section>
+
+    <section class="guvence" id="guvence" aria-labelledby="guvence-baslik">
+      <h2 id="guvence-baslik">İşten sonra</h2>
+      <dl id="guvence-liste"></dl>
+    </section>
+
+    <section class="yer" id="yer" aria-labelledby="yer-baslik">
+      <div>
+        <h2 id="yer-baslik">Saatler</h2>
+        <p class="acil-not" id="acil-not" hidden></p>
+        <table><tbody id="saatler"></tbody></table>
+      </div>
+      <div>
+        <h2>Ulaşın</h2>
+        <p class="numara" data-ayar="telefon"></p>
+        <address data-ayar="adres"></address>
+        <!-- Gerçek işte: servis aracının ya da ustanın iş başında çekilmiş bir fotoğrafı. -->
+        <div class="dugmeler">
+          <button type="button" class="ana" data-is="telefon">Telefonla ara</button>
+          <button type="button" class="ikincil" data-is="harita">Yol tarifi al</button>
+          <button type="button" class="ikincil" data-is="eposta">E-posta yaz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong data-ayar="ad"></strong></p>
+    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
+  </footer>
+
+  <div class="cubuk" id="cubuk">
+    <button type="button" class="ikincil" data-is="telefon">Ara</button>
+    <button type="button" class="ana" id="cubuk-wa" data-is="whatsapp">WhatsApp'tan yaz</button>
+  </div>
+
+  <script src="/ornek/usta/ayar.js?v=1"></script>
+  <script src="/ornek/usta/temel.js?v=1"></script>
+  <script src="/ornek/usta/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>

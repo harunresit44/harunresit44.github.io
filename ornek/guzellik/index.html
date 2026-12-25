@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mavi Tarak Saç Evi (örnek güzellik salonu sitesi) | Harun Reşit Karaca</title>
+  <meta name="description" content="Harun Reşit Karaca'nın hazırladığı örnek güzellik salonu sitesi. Mavi Tarak Saç Evi gerçek bir işletme değildir." />
+  <!-- Örnek site olduğu için arama motoruna kapalı. Gerçek sitede bu satırı silin. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#a9bfe8">
+  <link rel="icon" href="/ornek/guzellik/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/ornek/guzellik/temel.css?v=1">
+  <link rel="stylesheet" href="/ornek/guzellik/stil.css?v=1">
+</head>
+<body>
+  <a class="atla" href="#randevu">Randevu oluşturmaya geç</a>
+
+  <header class="ust">
+    <a class="marka" href="#randevu">
+      <img src="/ornek/guzellik/favicon.svg?v=1" alt="" width="36" height="36">
+      <span data-ayar="ad">Mavi Tarak Saç Evi</span>
+    </a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#islemler">İşlemler</a>
+      <a href="#ekip">Kim bakacak</a>
+      <a href="#ilk">İlk gelişiniz</a>
+      <a href="#ulasim">Saatler ve adres</a>
+    </nav>
+    <button type="button" class="ikincil ara" data-is="telefon">Telefonla ara</button>
+  </header>
+
+  <main>
+    <section class="atolye" id="randevu" aria-labelledby="baslik">
+      <div class="giris">
+        <h1 id="baslik">Ne kadar kısalsın?</h1>
+        <p id="giris-metni">Makası sürükleyin, kesilecek kısmı görün. İşlemleri ve saati seçince randevu mesajınız hazır olur.</p>
+      </div>
+
+      <div class="sahne" id="sahne">
+        <div class="kip" id="kip" role="group" aria-label="Hangi saç" hidden>
+          <button type="button" data-kip="uzun" aria-pressed="true">Uzun saç</button>
+          <button type="button" data-kip="kisa" aria-pressed="false">Kısa saç ve sakal</button>
+        </div>
+        <div class="tuval-kutu" id="tuval-kutu">
+          <canvas id="tuval" role="img" aria-label="Arkadan yandan görünen baş ve saç çizimi"></canvas>
+          <div class="kesim" id="kesim">
+            <span class="kesim-cizgi" aria-hidden="true"></span>
+            <span class="kesim-yazi" id="kesim-yazi" aria-hidden="true"></span>
+            <div class="makas" id="makas" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Kesilecek boy">
+              <svg viewBox="0 0 48 32" width="44" height="30" aria-hidden="true">
+                <path d="M14 9 45 23.5c1 .5.6 1.8-.6 1.6L12 19Z" fill="currentColor" opacity=".75"/>
+                <path d="M14 23 45 8.500c1-.5.6-1.8-.6-1.6L12 13Z" fill="currentColor"/>
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="8" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="21" cy="16" r="1.8" fill="#fff"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="tirnak" id="tirnak" hidden></div>
+        <div class="gun-sutunu" id="gun-sutunu" hidden></div>
+        <p class="sahne-notu" id="sahne-notu">Çizim bir fikir verir. Gerçek boy saçın yapısına göre salonda belirlenir.</p>
+        <noscript><p class="sahne-notu">Çizim ve saat seçimi için tarayıcınızda JavaScript açık olmalı. Randevu için bizi arayabilirsiniz.</p></noscript>
+      </div>
+
+      <div class="akis">
+        <div id="sac-secimleri">
+          <fieldset class="secim-grubu" id="g-tip">
+            <legend>Saç tipiniz</legend>
+            <div class="haplar" id="tipler"></div>
+          </fieldset>
+          <fieldset class="secim-grubu" id="g-boy">
+            <legend id="boy-baslik">Şimdiki boy</legend>
+            <div class="haplar" id="boylar"></div>
+          </fieldset>
+          <fieldset class="secim-grubu" id="g-uc">
+            <legend>Uçlar nasıl olsun?</legend>
+            <div class="haplar" id="uclar"></div>
+          </fieldset>
+          <fieldset class="secim-grubu" id="g-yan" hidden>
+            <legend>Yanlar</legend>
+            <div class="haplar" id="yanlar"></div>
+          </fieldset>
+          <fieldset class="secim-grubu" id="g-sakal" hidden>
+            <legend>Sakal</legend>
+            <div class="haplar" id="sakallar"></div>
+          </fieldset>
+          <fieldset class="secim-grubu" id="g-renk">
+            <legend>Saç renginiz</legend>
+            <div class="haplar renkler" id="renkler"></div>
+          </fieldset>
+        </div>
+
+        <fieldset class="secim-grubu" id="g-islem">
+          <legend>Ne yaptıracaksınız?</legend>
+          <div id="islem-secimi"></div>
+          <p class="notu" id="alerji" hidden>Boyadan önce alerji denemesi yaptırın. Deneme boyadan en az 48 saat önce yapılır, bunun için salona yazın. Daha önce boyaya tepki verdiyseniz mutlaka söyleyin.</p>
+        </fieldset>
+
+        <fieldset class="secim-grubu" id="g-kisi">
+          <legend>Kime gideceksiniz?</legend>
+          <div class="haplar" id="kisiler"></div>
+          <p class="notu" id="kisi-notu" hidden></p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="zaman" id="zaman" aria-labelledby="zaman-baslik">
+      <div class="zaman-ic">
+        <div class="zaman-secim">
+          <h2 id="zaman-baslik">Ne zaman?</h2>
+          <p class="toplam" id="toplam" role="status"></p>
+          <fieldset>
+            <legend class="gizli">Gün</legend>
+            <div class="gunler" id="gunler"></div>
+          </fieldset>
+          <div class="serit" id="serit" aria-hidden="true"></div>
+          <fieldset>
+            <legend class="gizli">Başlangıç saati</legend>
+            <div class="saatler" id="saat-secimi"></div>
+          </fieldset>
+          <p class="zaman-notu" id="saat-notu">Bu sayfa dolu saatleri bilmez. Uygunluğu salon onaylar.</p>
+        </div>
+
+        <div class="fis">
+          <h3>Salona gidecek mesaj</h3>
+          <p id="mesaj" aria-live="polite"></p>
+          <div class="fis-isleri">
+            <button type="button" class="ana" id="gonder">WhatsApp'ta gönder</button>
+            <button type="button" class="ikincil" id="kopyala">Mesajı kopyala</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="islemler" id="islemler" aria-labelledby="i-baslik">
+      <div class="bolum-basi">
+        <h2 id="i-baslik">İşlemler, süreleri ve fiyatları</h2>
+        <p id="fiyat-notu">Süre ve fiyat saçın boyuna ve yoğunluğuna göre değişebilir.</p>
+      </div>
+      <div class="menu" id="menu"></div>
+    </section>
+
+    <section class="ekip" id="ekip" aria-labelledby="e-baslik">
+      <h2 id="e-baslik">Kim bakacak, hangi gün salonda?</h2>
+      <!-- Gerçek işte: her çalışanın adının yanına salonda, doğal ışıkta çekilmiş bir portre. -->
+      <div class="ekip-tablo" id="ekip-tablo"></div>
+      <ul class="kisi-listesi" id="kisi-listesi"></ul>
+    </section>
+
+    <section class="ilk" id="ilk" aria-labelledby="k-baslik">
+      <div class="ilk-kolon">
+        <h2 id="k-baslik">İlk kez geliyorsanız</h2>
+        <dl id="ilk-listesi"></dl>
+      </div>
+      <div class="ilk-kolon">
+        <h2>Randevu kuralı</h2>
+        <dl id="kural-listesi"></dl>
+      </div>
+      <div class="ilk-kolon" id="urun-kolonu">
+        <h2>Kullandıklarımız</h2>
+        <ul id="urun-listesi"></ul>
+      </div>
+    </section>
+
+    <section class="ulasim" id="ulasim" aria-labelledby="u-baslik">
+      <div>
+        <h2 id="u-baslik">Çalışma saatleri</h2>
+        <table><tbody id="saat-tablosu"></tbody></table>
+      </div>
+      <div>
+        <h2>Adres, ulaşım ve park</h2>
+        <address data-ayar="adres"></address>
+        <dl id="yollar"></dl>
+        <div class="dugmeler">
+          <button type="button" class="ana" data-is="harita">Yol tarifi al</button>
+          <button type="button" class="ikincil" data-is="telefon">Telefonla ara</button>
+          <button type="button" class="ikincil" data-is="eposta">E-posta yaz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong data-ayar="ad"></strong> <span data-ayar="telefon"></span></p>
+    <p>Bu sayfa bilgi toplamaz ve saklamaz. Mesaj, siz gönderirseniz kendi WhatsApp uygulamanızdan gider.</p>
+  </footer>
+
+  <script src="/ornek/guzellik/ayar.js?v=1"></script>
+  <script src="/ornek/guzellik/temel.js?v=1"></script>
+  <script src="/ornek/guzellik/sablon.js?v=1"></script>
+  <script src="/js/sayac.js?v=1"></script>
+</body>
+</html>
