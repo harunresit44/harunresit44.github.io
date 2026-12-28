@@ -24,17 +24,9 @@ const DATA = {
     github: "https://github.com/harunresit44",
     linkedin: "https://www.linkedin.com/in/harunrstkaraca/",
 
-    /* WhatsApp — numara sayfa kaynağında düz metin olarak DURMUYOR.
-       Parçalara bölünmüş halde duruyor, bağlantı ancak tarayıcıda
-       JavaScript çalışınca birleşiyor. Numara toplayan botların
-       büyük çoğunluğu sayfayı JS çalıştırmadan tarar, bu onları eler.
-       Dürüst olalım: JS çalıştıran birine karşı gizlenemez —
-       bu bir engel, kesin koruma değil.
-       İstemezsen whatsapp: null yap, bağlantı hiç görünmez. */
-    whatsapp: {
-      countryCode: "90",
-      parts: ["553", "722", "99", "20"],
-    },
+    /* WhatsApp kapalı: numara siteden kaldırıldı, null iken bağlantılar
+       hiç görünmez (js/main.js > renderContact). */
+    whatsapp: null,
   },
 
   /* --- Hakkımda ---------------------------------------------

@@ -106,9 +106,8 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
 
 - **TR / EN**: Sağ üstteki düğme. Seçim hatırlanır. İngilizce sürümün adresi: `/?lang=en`
 - **Koyu / açık tema**: Site her zaman açık açılır; ziyaretçi koyuya geçerse hatırlanır.
-- **WhatsApp**: Numara sayfa kaynağında bütün halde **yok**; `data.js`'te parçalı durur,
-  bağlantı tarayıcıda birleştirilir. Numara toplayan botların çoğunu eler (JS çalıştıran
-  birine karşı kesin koruma değildir).
+- **WhatsApp**: Kapalı. Telefon numarası siteden kaldırıldı; `data.js`'te `whatsapp: null` iken
+  WhatsApp bağlantıları hiç görünmez. İletişim e-posta üzerinden.
 - **Mobil uyumlu**: 760 px altında hamburger menü. 320 px'e kadar yatay taşma yok.
 - Klavyeyle gezilebilir, görünür odak halkası, `prefers-reduced-motion` desteklenir.
 - **Dönen nesneler**: Girişte ESP32, laptop, telefon ve Arduino sırayla döner. Hizmetler'de
