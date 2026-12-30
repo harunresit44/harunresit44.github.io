@@ -22,7 +22,7 @@ const I18N = {
 
     "nav.web": "Websites",
     "nav.mob": "Mobile apps",
-    "nav.ard": "Arduino",
+    "nav.ard": "Embedded systems",
     "nav.work": "Work",
     "nav.about": "About",
     "nav.contact": "Contact",
@@ -51,7 +51,7 @@ const I18N = {
     "footer.sayac": "No cookies. Visits are counted without identifying anyone.",
     "alt.web": "Websites",
     "alt.mob": "Mobile apps",
-    "alt.ard": "Arduino and ESP32",
+    "alt.ard": "Embedded systems",
   },
 
   /* --- JavaScript'in ürettiği metinler (HTML'de karşılığı yok) --- */
@@ -68,7 +68,7 @@ const I18N = {
       // index.html'deki <title> ve description ile aynı kalmalı
       docTitle: "Malatya Web Sitesi ve Mobil Uygulama Geliştirme | Harun Reşit Karaca",
       docDescription:
-        "Malatya'da web sitesi tasarımı, mobil uygulama geliştirme ve Arduino projeleri. Bilgisayar mühendisi Harun Reşit Karaca ile iletişime geçin.",
+        "Malatya'da web sitesi tasarımı, mobil uygulama geliştirme ve gömülü sistem projeleri. Bilgisayar mühendisi Harun Reşit Karaca ile iletişime geçin.",
     },
     en: {
       viewCode: "View code on GitHub",
@@ -81,7 +81,7 @@ const I18N = {
       mailSubject: "Hello Harun",
       docTitle: "Website & Mobile App Development in Malatya | Harun Reşit Karaca",
       docDescription:
-        "Website design, mobile app development and Arduino projects in Malatya, Türkiye. Get in touch with computer engineer Harun Reşit Karaca.",
+        "Website design, mobile app development and embedded systems projects in Malatya, Türkiye. Get in touch with computer engineer Harun Reşit Karaca.",
     },
   },
 };

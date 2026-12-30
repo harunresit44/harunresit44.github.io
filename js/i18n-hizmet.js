@@ -36,16 +36,16 @@ I18N.pages = {
   },
   "ard": {
     "tr": {
-      "docTitle": "Malatya Arduino ve ESP32 Projeleri, Robotik Kodlama | Harun Reşit Karaca",
-      "docDescription": "Arduino ve ESP32 ile işi kendi yapan cihazlar, ürün fikrin için ilk örnekler ve robotik kodlama dersleri. Akıllı seranın sıcaklığını değiştir, ne olduğunu gör.",
-      "whatsappText": "Merhaba Harun Bey, Arduino/ESP32 ile ilgili yazıyorum.",
-      "mailSubject": "Arduino/ESP32 projesi"
+      "docTitle": "Malatya Gömülü Sistem ve Akıllı Cihaz Projeleri, Robotik Kodlama | Harun Reşit Karaca",
+      "docDescription": "Arduino ve ESP32 ile işi kendi yapan gömülü sistemler, ürün fikrin için ilk örnekler ve robotik kodlama dersleri. Akıllı seranın sıcaklığını değiştir, ne olduğunu gör.",
+      "whatsappText": "Merhaba Harun Bey, gömülü sistem projesi ile ilgili yazıyorum.",
+      "mailSubject": "Gömülü sistem projesi"
     },
     "en": {
-      "docTitle": "Arduino and ESP32 Projects, Robotics Lessons in Malatya | Harun Reşit Karaca",
+      "docTitle": "Embedded Systems and Smart Devices in Malatya | Harun Reşit Karaca",
       "docDescription": "Devices that work on their own, first versions of product ideas and robotics coding lessons with Arduino and ESP32. Change the temperature in the smart greenhouse and see what happens.",
-      "whatsappText": "Hello Harun, I am writing about an Arduino/ESP32 project.",
-      "mailSubject": "Arduino/ESP32 project"
+      "whatsappText": "Hello Harun, I am writing about an embedded systems project.",
+      "mailSubject": "Embedded systems project"
     }
   }
 };
@@ -147,7 +147,7 @@ Object.assign(I18N.en, {
   "ard.k2c": "You check the temperature from your phone while you are away",
   "alt.web": "Websites",
   "alt.mob": "Mobile apps",
-  "alt.ard": "Arduino and ESP32",
+  "alt.ard": "Embedded systems",
   "web.k1t": "Phone first",
   "web.k1d": "Most visitors will open your site on a phone. I design the small screen first and the large one after.",
   "web.k2t": "WhatsApp in one tap",
@@ -242,7 +242,7 @@ Object.assign(I18N.en, {
   "ard.q4t": "Who are the lessons for?",
   "ard.q4d": "For children who are just starting and for students who have tried it before. We find the right level in the first lesson.",
   "ard.h1": "Devices that measure, decide and act.",
-  "ard.lead": "Devices that do the job on their own, first working versions of your product idea, and robotics coding lessons with Arduino and ESP32.",
+  "ard.lead": "Embedded systems that do the job on their own, first working versions of your product idea, and robotics coding lessons.",
   "ard.kapsam": "What I do",
   "ard.surec": "How it works",
   "ard.son": "What should we measure, what should we switch on?"

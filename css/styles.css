@@ -961,6 +961,16 @@ a {
   }
 }
 
+@media (max-width: 820px) {
+  .nav {
+    gap: 10px;
+  }
+
+  .nav__link {
+    font-size: 0.82rem;
+  }
+}
+
 /* 760 değeri js/main.js içindeki menü kırılma noktasıyla aynı kalmalı */
 @media (max-width: 760px) {
   .header__inner {

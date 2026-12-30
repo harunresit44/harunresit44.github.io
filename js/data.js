@@ -77,8 +77,8 @@ const DATA = {
     },
     {
       title: {
-        tr: "Arduino ve Akıllı Cihazlar",
-        en: "Arduino & Smart Devices",
+        tr: "Gömülü Sistemler ve Akıllı Cihazlar",
+        en: "Embedded Systems & Smart Devices",
       },
       description: {
         tr: "Ölçen ve işi kendi yapan cihazlar: toprak kuruyunca sulayan bahçe, ısınınca açılan fan, telefonuna haber veren depo. Öğrenciler için robotik kodlama dersleri de veriyorum.",
