@@ -110,7 +110,7 @@ etiketin içine koy, İngilizcesini `i18n.js` → `en` listesine ekle.
   WhatsApp bağlantıları hiç görünmez. İletişim e-posta üzerinden.
 - **Mobil uyumlu**: 760 px altında hamburger menü. 320 px'e kadar yatay taşma yok.
 - Klavyeyle gezilebilir, görünür odak halkası, `prefers-reduced-motion` desteklenir.
-- **Dönen nesneler**: Girişte ESP32, laptop, telefon ve Arduino sırayla döner. Hizmetler'de
+- **Dönen nesneler**: Girişte laptop, telefon, Arduino ve ESP32 sırayla döner. Hizmetler'de
   bilgisayarda solda, telefonda her hizmetin üstünde o hizmetin nesnesi döner. "Hareketi azalt"
   ya da veri tasarrufu açıksa yalnız durağan görseller görünür. Hangi hizmette hangi nesnenin
   döneceği `data.js` içinde hizmetin `obj` alanıdır (`"web"`, `"mob"`, `"ard"`, `"esp"`).
@@ -142,7 +142,7 @@ Akıcılık kuralları (bozulursa takılma geri gelir):
 4. `js/sahne.js` içindeki `V` sürümünü (görseller 30 gün önbellekte) ve `index.html`'deki
    `sahne.js?v=` değerini artır.
 
-**Güvenli düşüş:** ESP32 görseli yüklenemezse sahne kendini siler. Tarayıcı videoyu oynatmazsa
+**Güvenli düşüş:** Girişteki ilk nesnenin görseli yüklenemezse sahne kendini siler. Tarayıcı videoyu oynatmazsa
 (ör. iPhone düşük güç modu) durağan görsel kalır.
 
 **Kapatmak için:** `index.html`'den `css/sahne.css` ve `js/sahne.js` satırlarını sil (isteğe bağlı

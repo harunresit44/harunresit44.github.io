@@ -1,7 +1,7 @@
 /* =============================================================
    SAHNE: girişte ve Hizmetler'de dönen nesneler
    -------------------------------------------------------------
-   - Giriş: ESP32, laptop, telefon ve Arduino sırayla döner.
+   - Giriş: laptop, telefon, Arduino ve ESP32 sırayla döner.
    - Hizmetler (bilgisayar): solda, sırası gelen hizmetin nesnesi döner.
    - Hizmetler (telefon): her hizmetin üstünde kendi nesnesi döner.
    - Hakkımda (geniş ekran): yazının sağındaki boşlukta aynı sıra, Arduino'dan başlayarak.
@@ -29,7 +29,7 @@
   var V = "?v=5"; // görseller 30 gün önbellekte: video/görsel değişince artır
   var FILES = { esp: "esp32", web: "laptop", mob: "telefon", ard: "arduino" };
   // Hizmet sayfası kendi nesnesini söyler: <section class="hero" data-sahne="ard,esp">
-  var HERO = (hero.getAttribute("data-sahne") || "esp,web,mob,ard").split(",");
+  var HERO = (hero.getAttribute("data-sahne") || "web,mob,ard,esp").split(",");
   var ABOUT = home ? ["ard", "mob", "esp", "web"] : HERO.slice().reverse();
   var SWAP_MS = 1100; // css/sahne.css'teki değişim süresinden biraz uzun
 
