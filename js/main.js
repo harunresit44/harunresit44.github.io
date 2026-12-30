@@ -195,7 +195,8 @@
           "</p>" +
           tagLine(service.tags) +
           (service.page
-            ? '<p class="service__more"><a class="btn btn--cizgi" href="' + esc(safeUrl(service.page)) + '">' + esc(t(service.more)) + "</a></p>"
+            ? '<div class="service__resim"><img src="assets/img/kapi/' + esc(service.obj) + '.webp?v=1" alt="" width="960" height="600" loading="lazy" decoding="async"></div>' +
+              '<p class="service__more"><a class="btn" href="' + esc(safeUrl(service.page)) + '">' + esc(t(service.more)) + "</a></p>"
             : "") +
           "</article>"
         );

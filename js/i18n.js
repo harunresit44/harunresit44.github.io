@@ -20,7 +20,9 @@ const I18N = {
     "a11y.themeToggle": "Toggle theme",
     "a11y.menuToggle": "Toggle menu",
 
-    "nav.services": "Services",
+    "nav.web": "Websites",
+    "nav.mob": "Mobile apps",
+    "nav.ard": "Arduino",
     "nav.work": "Work",
     "nav.about": "About",
     "nav.contact": "Contact",
@@ -30,6 +32,9 @@ const I18N = {
       "From Malatya, for businesses and individuals. From design to launch, from code to circuit board.",
     "btn.brief": "Tell me about your project",
     "btn.whatsapp": "Message on WhatsApp",
+    "btn.ornek": "Browse the sample sites",
+    "btn.dene": "Try the sample app",
+    "btn.sera": "Try the smart greenhouse",
 
     "services.title": "Services",
 

@@ -253,6 +253,11 @@ Diğer örnek siteler de birbirinden bağımsızdır; ortak olan yalnız `ornek/
 açık lisanslı (SIL OFL). Birini değiştirince kart görüntüsünü yenile: yerel sunucu açıkken
 `node scripts/ornek-goruntu.mjs http://127.0.0.1:8000 <klasör>`, çıkanları
 `assets/img/vaka/ornek-<ad>.webp` olarak koy ve sayfadaki `?v=` sayısını artır.
+Örnek sayısı değişince `js/data.js` içindeki "17 örnek siteyi gez" yazısını da güncelle.
+
+Ana sayfadaki üç hizmet görseli (`assets/img/kapi/`) bu sayfalardan çekilir. Yenilemek için yerel
+sunucu açıkken `node scripts/kapi-goruntu.mjs http://127.0.0.1:8000`, sonra `kapi/...webp?v=`
+sayısını `index.html` ve `js/main.js` içinde artır.
 
 ## Bilinen sınır
 

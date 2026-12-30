@@ -58,8 +58,8 @@ const DATA = {
         tr: "İşletmeler, esnaf ve bireyler için hızlı açılan, her ekrana uyum sağlayan ve Google'da bulunmaya hazır web siteleri. Tanıtım sitesi, kurumsal site, kişisel portfolyo ve ürün katalogları.",
         en: "Fast, mobile-friendly and search-ready websites for businesses and individuals: landing pages, corporate sites, personal portfolios and product catalogues.",
       },
-      page: "/hizmetler/web-sitesi/",
-      more: { tr: "Süreci ve örnek siteleri gör", en: "See the process and sample sites" },
+      page: "/hizmetler/web-sitesi/#ornekler",
+      more: { tr: "17 örnek siteyi gez", en: "Browse 17 sample sites" }, // örnek eklenince sayıyı güncelle
       obj: "web", // dönen nesne: "web" (laptop), "mob" (telefon), "ard" (Arduino), "esp" (ESP32); js/sahne.js
     },
     {
@@ -71,7 +71,7 @@ const DATA = {
         tr: "iPhone ve Android için uygulamalar. Sipariş, randevu, üyelik, bildirim. Var olan web siteni uygulamaya da dönüştürürüm.",
         en: "Apps for iPhone and Android: orders, bookings, memberships and notifications. I can also turn your existing website into an app.",
       },
-      page: "/hizmetler/mobil-uygulama/",
+      page: "/hizmetler/mobil-uygulama/#dene",
       more: { tr: "Örnek uygulamayı dene", en: "Try the sample app" },
       obj: "mob",
     },
@@ -84,7 +84,7 @@ const DATA = {
         tr: "Ölçen ve işi kendi yapan cihazlar: toprak kuruyunca sulayan bahçe, ısınınca açılan fan, telefonuna haber veren depo. Öğrenciler için robotik kodlama dersleri de veriyorum.",
         en: "Devices that measure and act on their own: a garden that waters itself, a fan that starts in the heat, a storeroom that alerts your phone. I also teach robotics coding to students.",
       },
-      page: "/hizmetler/arduino/",
+      page: "/hizmetler/arduino/#sera-bolum",
       more: { tr: "Akıllı serayı dene", en: "Try the smart greenhouse" },
       obj: "ard",
     },

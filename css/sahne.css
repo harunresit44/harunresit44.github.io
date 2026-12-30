@@ -195,6 +195,11 @@ main,
     border-left: 2px solid transparent;
   }
 
+  /* Soldaki dönen nesneye tıklayan da hizmetin sayfasına gitsin */
+  html.has-sahne .service__more .btn::after {
+    left: calc(100% - min(var(--max), 100vw - 2 * var(--gutter)));
+  }
+
   html.has-sahne .service__title {
     font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   }
@@ -203,7 +208,7 @@ main,
     transition: opacity 0.6s ease;
   }
 
-  html.has-sahne .service:not(.is-active) > :not(.service__more) {
+  html.has-sahne .service:not(.is-active) > :not(.service__more, .service__resim) {
     opacity: 0.62;
   }
 }
